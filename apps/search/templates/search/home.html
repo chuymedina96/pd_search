@@ -1,0 +1,42 @@
+{% extends 'search/base.html' %}
+{% load static %}
+{% block content %}
+<header>
+   <div class="overlay"></div>
+   <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
+      <source src="{% static 'search/media/black.mp4' %}" type="video/mp4">
+   </video>
+   <div class="container h-100">
+      <div class="d-flex h-100 text-center align-items-center">
+         <div class="w-100 text-white engine-pos">
+            <h1 class="text-center">SearchCPD</h1>
+            <h4 class="title">
+               <p href="" class="typewrite" data-period="3000"
+                  data-type='[ "Hold Police Officers Accountable", "Search for any CPD officer by badge number", "Post true anonymous complaints", "Algorithmically address police brutality", "Let us create a better Chicago" ]'>
+               </p>
+               <span class="wrap"></span>
+            </h4>
+            <div class="container">
+               <section class="search-sec">
+                  <form action="#" method="post" novalidate="novalidate">
+                     <div class="row">
+                        <div class="col-lg-12">
+                           <div class="row">
+                              <div class="col-lg-9 col-md-9 col-sm-12 p-0">
+                                 <input type="text" class="form-control search-slt" placeholder="Enter Officer Badge Number">
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-12 p-0">
+                                 <button type="button" class="btn btn-danger wrn-btn">Search</button>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </form>
+               </section>
+            </div>
+         </div>
+      </div>
+   </div>
+</header>
+{% endblock content %}
+

@@ -1,0 +1,21 @@
+{% extends 'search/base.html' %}
+{% load static %}
+{% block content %}
+<header>
+   <div class="overlay"></div>
+   <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
+      <source src="{% static 'search/media/black.mp4' %}" type="video/mp4">
+   </video>
+   <div class="container h-100">
+      <div class="d-flex h-100 text-center align-items-center">
+         <div class="w-100 text-white engine-pos">
+            <h1 class="text-center">About SearchCPD</h1>
+            <div class="container">
+               <p>SearchCPD is a grassroots initiative and open source software tool to hold our public servants accountable for wrong doing as every citizen is. SearchCPD utilizes emerging technologies to best pin point officers who may lead to tragedy. The goal for this project is to have enough data so we can run custom search algorithms and pin-point potential officers who may abuse their power down the road. We seek to end police brutality through the transmotive power of computer programming, computer science, data science, artificial intelligence, and our network of supporters and partnerships with other organizations that are already doing work around police brutality. Are you interested in adopting the same kind of tool in your city? Contact us and we can help you!</p>
+            </div>
+         </div>
+      </div>
+   </div>
+</header>
+{% endblock content %}
+

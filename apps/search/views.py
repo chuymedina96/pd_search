@@ -1,0 +1,97 @@
+from django.shortcuts import render, HttpResponse, redirect
+from django.http import HttpResponse
+import csv
+from django.contrib import messages
+from .models import *
+
+# Create your views here.
+def home(request):
+    return render(request, "search/home.html", {"title": "Home"})
+
+
+def about(request):
+    return render(request, "search/about.html", {"title": "About"})
+
+
+def populate():
+    with open('/Users/chuy/Documents/projects/python/django/cpd_search_app/pd_searchv3/apps/search/cpd.csv', 'r') as csvfile:
+
+        cop_data = csv.DictReader(csvfile) 
+        
+        for line in cop_data: 
+            Officer.objects.create(firstName = line['FIRST_NAME'], middleIn=line['MI'],lastName = line['LAST_NAME'], badge=line['STAR1'], unit=line['CPD_UNIT'], rank=line['RANK'])
+
+
+def searchresult(request):
+    return render(request, "view-cops/view.html")
+
+
+def viewOfficer(request, officer_id):
+
+    officer = Officer.objects.get(id=officer_id)
+
+    context={
+        'officer': officer
+    }
+
+    return render (request, "search/view.html", context)
+
+
+def postreview(request):
+
+    message         = request.POST['message']
+    officer_id      = request.POST['cop']
+
+    userMessage = Review.objects.create(text=message, officer=Officer.objects.get(id=officer_id))
+    userMessage.save()
+    messages.success(request, "Thank you for your review. Your review has been saved in the database")
+
+    return redirect(f"/officers/{officer_id}")
+
+
+def display_cops(request):
+
+    html_output = ''
+    names = []
+    full_time = 0
+    part_time = 0
+    salary_total = 0.00
+    six_figs = 0
+    
+    with open('/Users/chuy/Documents/projects/python/django/cpd_search_app/pd_searchv3/apps/search/cpd.csv', 'r') as csvfile:
+
+        cop_data = csv.DictReader(csvfile)
+        
+        for line in cop_data:
+            names.append(f"{line['Name']} {line['Job Titles']} {line['Full or Part-Time']} {line['Salary or Hourly']} {line['Typical Hours']} {line['Annual Salary']} {line['Hourly Rate']}")
+            if(line['Full or Part-Time'] == "F"):
+                full_time += 1
+                salary_total += float(line['Annual Salary'])
+                if(float(line['Annual Salary']) >= 100000.00):
+                    six_figs += 1
+            if(line['Full or Part-Time'] == "P"):
+                part_time += 1
+    # print(names)
+    
+    context = {
+        'Name' : line['Name'],
+        'Job_Titles' : line['Job Titles'],
+        'Full_or_Part-Time' : line['Full or Part-Time'],
+        'Salary_or_Hourly' : line['Salary or Hourly'],
+        'Typical_Hours' : line['Typical Hours'],
+        'Annual_Salary' : line['Annual Salary'],
+        'Hourly_Rate' :line['Hourly Rate'],
+        'officers' : Officer.objects.all() 
+        
+    }
+    # for name in names:
+    #     print(name)
+    #     print(len(names))
+    #     print(full_time)
+    #     print(part_time)
+    #     print("Average salary of full time cops: " + str(round(salary_total/len(names),2)))
+    #     print(f"Cops making six figures or more: {str(six_figs)} ({str(int(round(six_figs/len(names),#2)*100))}% of all cops)")
+
+
+    
+    return render(request, "search/cpd_cops.html", context)

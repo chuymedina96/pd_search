@@ -1,0 +1,33 @@
+from django.db import models
+
+# Create your models here.
+
+class Officer(models.Model):
+    firstName   = models.CharField(max_length=255)
+    lastName    = models.CharField(max_length=255)
+    middleIn    = models.CharField(max_length=255, blank=True)
+    badge       = models.CharField(max_length=255, blank=True)
+    unit        = models.CharField(max_length=255)
+    created_at  = models.DateTimeField(auto_now_add=True)
+    updated_at  = models.DateTimeField(auto_now=True)
+
+    def __repr__(self):
+        return f"Officer: {self.id}, Name: {self.firstName} {self.middleIn} {self.lastName}, Badge Number: {self.badge}, Unit: {self.unit}"
+
+class Review(models.Model):
+    text        = models.TextField(max_length=255)
+    stars       = models.IntegerField(null=True)
+    officer     = models.ForeignKey(Officer, related_name='reviews', on_delete=models.PROTECT)
+    created_at  = models.DateTimeField(auto_now_add=True)
+    updated_at  = models.DateTimeField(auto_now=True)
+
+    def __repr__(self):
+        return f"Review: {self.id}, Officer Parent: {self.officer.id} Review-text: {self.text}"
+
+class Comment(models.Model):
+    text        = models.TextField()
+    review      = models.ForeignKey(Review, related_name='comments', on_delete=models.PROTECT) # add review attribute to class
+    created_at  = models.DateTimeField(auto_now_add=True)
+    updated_at  = models.DateTimeField(auto_now=True)
+    def __repr__(self):
+        return f"Comment: {self.id}, Review Parent: {self.review.id}"
