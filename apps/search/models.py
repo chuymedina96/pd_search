@@ -8,11 +8,12 @@ class Officer(models.Model):
     middleIn    = models.CharField(max_length=255, blank=True)
     badge       = models.CharField(max_length=255, blank=True)
     unit        = models.CharField(max_length=255)
+    rank        = models.CharField(max_length=255)
     created_at  = models.DateTimeField(auto_now_add=True)
     updated_at  = models.DateTimeField(auto_now=True)
 
     def __repr__(self):
-        return f"Officer: {self.id}, Name: {self.firstName} {self.middleIn} {self.lastName}, Badge Number: {self.badge}, Unit: {self.unit}"
+        return f"Officer: {self.id}, Name: {self.firstName} {self.middleIn} {self.lastName}, Badge Number: {self.badge}, Unit: {self.unit}, Rank: {self.rank}"
 
 class Review(models.Model):
     text        = models.TextField(max_length=255)

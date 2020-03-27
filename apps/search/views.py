@@ -6,14 +6,18 @@ from .models import *
 
 # Create your views here.
 def home(request):
-    return render(request, "search/home.html", {"title": "Home"})
+
+    context={
+        "officers": Officer.objects.all(),
+        "title": "Home"
+    }
+    return render(request, "search/home.html", context)
 
 
 def about(request):
     return render(request, "search/about.html", {"title": "About"})
 
-
-def populate():
+def populate(request):
     with open('/Users/chuy/Documents/projects/python/django/cpd_search_app/pd_searchv3/apps/search/cpd.csv', 'r') as csvfile:
 
         cop_data = csv.DictReader(csvfile) 

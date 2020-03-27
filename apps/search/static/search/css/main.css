@@ -65,7 +65,16 @@ header .overlay {
 .engine-pos{
     margin-top: -200px;
 }
-
+img{
+    height: 200px;
+    width: 200px;
+    margin-left: 20px;
+}
+.officer-id{
+    border: 2px grey solid;
+    background-color: red;
+    color: white;
+}
 /* Mobile */
 @media (pointer: coarse) and (hover: none) {
     header {
