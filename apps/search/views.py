@@ -27,7 +27,17 @@ def populate(request):
 
 
 def searchresult(request):
-    return render(request, "view-cops/view.html")
+
+    q = request.POST['q']
+
+    if Officer.objects.get(badge=q):
+        officer = Officer.objects.get(badge=q)
+        officer_id = officer.id
+        return redirect(f"/officers/{officer_id}")
+
+    else:
+        messages.error(request, "Sorry, but the db cant do that right now my G.")
+        return redirect("/")
 
 
 def viewOfficer(request, officer_id):
