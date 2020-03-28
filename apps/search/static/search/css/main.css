@@ -75,6 +75,22 @@ img{
     background-color: red;
     color: white;
 }
+.officer-info{
+    margin: 0 auto;
+    text-align: center;
+}
+.top-margin{
+    margin-top: 20px;
+    margin-bottom: 30px;
+    font-family: Verdana;
+}
+.value-box{
+    padding:10px;
+    background-color: white;
+    color:black;
+    font-family: Verdana;
+    border: 2px solid #f2000d;
+}
 /* Mobile */
 @media (pointer: coarse) and (hover: none) {
     header {
@@ -83,4 +99,42 @@ img{
     header video {
         display: none;
     }
+}
+
+
+.h7 {
+    font-size: 0.8rem;
+}
+
+.gedf-wrapper {
+    margin-top: 0.97rem;
+}
+
+@media (min-width: 992px) {
+    .gedf-main {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+    .gedf-card {
+        margin-bottom: 2.77rem;
+    }
+}
+@media (max-width: 992px) {
+    .gedf-main {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+    .gedf-card {
+        margin-bottom: 2.77rem;
+    }
+}
+
+/**Reset Bootstrap*/
+/* .dropdown-toggle::after {
+    content: none;
+    display: none;
+} */
+.card img{
+    height:30px;
+    width: 30px;
 }

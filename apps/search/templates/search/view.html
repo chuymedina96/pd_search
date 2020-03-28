@@ -1,63 +1,59 @@
 {% extends 'search/base.html'%}
 {% load static %}
 {% block content %}
-<div class="container officer-id">
-    <div class="row text-center">
-        <div class='col-md-12'>
-            <h2>Review Record for Officer: {{officer.firstName}} {{officer.middleIn}} {{officer.lastName}}</h2>
-        </div>
-
-    </div>
-    <div class="row text-center">
-        <div class='col-md-12'>
-            <img src="{% static 'search/media/placeholder.jpg' %}">
-        </div>
-    </div>
-    <div class="row">
-        <div class='col-md-12 text-center'>
-            <h3>Name: {{officer.firstName}} {{officer.lastName}}</h3>
-            <h3>Rank: {{officer.rank}}</h3>
-            <h3>Badge: {{officer.badge}}</h3>
-            <h3>Unit: {{officer.unit}}</h3>
-        </div>
-    </div>
-</div>
-
-
-
-{% endblock content%}
-
-
-
-{% comment %} <br><br>
-        <h1 class="officer-name">Review Record for Officer: <span class="span-name">{{officer.firstName}} {{officer.lastName}}</span></h1>
-        <br><br>
-        <div class="row cop-id">
-            <div class="col-md-3 text-center">
-                <img src="{% static 'search/media/placeholder.jpg' %}"><br><br>
-                <span class="fa fa-star checked"></span>
-                <span class="fa fa-star checked"></span>
-                <span class="fa fa-star checked"></span>
-                <span class="fa fa-star"></span>
-                <span class="fa fa-star"></span>
+<header>
+   <div class="overlay"></div>
+   <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
+      <source src="{% static 'search/media/black.mp4' %}" type="video/mp4">
+   </video>
+   <div class="container h-100">
+    {% if messages %}
+        {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{message}}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+        {% endfor %}
+    {% endif %}
+        <div class="d-flex h-100 text-center align-items-center animated fadeInUp">
+            <div class="w-100 text-white engine-pos">
+                <h1 class="text-center top-margin">Review Record for Officer: <span class="value-box">{{officer.firstName}} {{officer.middleIn}} {{officer.lastName}}</span></h1>
+                <div class="container">
+                    <section class="search-sec">
+                        <img src="{% static 'search/media/placeholder.jpg' %}">
+                            <h3 class="top-margin"><span class="value-box">Name: {{officer.firstName}} {{officer.lastName}}</span></h3>
+                            <h3 class="top-margin"><span class="value-box">Rank: {{officer.rank}}</span></h3>
+                            <h3 class="top-margin"><span class="value-box">Badge#: {{officer.badge}}</span></h3>
+                            <h3 class="top-margin"><span class="value-box">Unit: {{officer.unit}}</span></h3>
+                    </section>
+                </div>
             </div>
-            <div class="col-md-7">
-                <h2 class="cop-name">Officer ID: <span class="span-name">{{ officer.id}}</span> </h2>
-                <h2 class="cop-name">Officer name: <span class="span-name">{{officer.firstName}} {{officer.lastName}}</span></h2>
-                <h2 class="cop-name">Officer title: <span class="span-name">{{officer.rank}}</span></h2>
-                <h2 class="cop-name">Badge Number: {{officer.badge}}</h2>
-            </div>
-        </div><br><br>
-<div class="row">
-    <div class="col-md-6 review-section">
-        <div class="card">
-            <div class="card-body">
-                <form action ="/postreview/" method="POST" id="post-message">
-                    {% csrf_token %}
-                    <h3 class="review-title">Write a review or complaint</h3>
-                    <input type="hidden" name="cop" value="{{officer.id}}" />
-                    <textarea class="form-control" type="text" name="message" placeholder="Write review or complaint"></textarea><br>
-                    <h4 class="rating-title">Please rate this officer's overall behavior during your encounter.(1 being worse. 10 being best)</h4>
+        </div>
+   </div>
+</header>
+
+<div class="container">
+    <div class="card gedf-card">
+        <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="posts-tab" data-toggle="tab" href="#posts" role="tab" aria-controls="posts" aria-selected="true">Make
+                        a publication</a>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="posts" role="tabpanel" aria-labelledby="posts-tab">
+                    <div class="form-group">
+                        <form action ="/postreview/" method="POST" id="post-message">
+                            {% csrf_token %}
+                            <label class="sr-only" for="message">post</label>
+                            <input type="hidden" name="cop" value="{{officer.id}}" />
+                            <textarea class="form-control" name="message" id="message" rows="3" placeholder="How did your interaction with this officer go?"></textarea>
+                            <h4>Please rate this officer's overall behavior during your encounter.(1 being worse. 10 being best)</h4>
                             <select class="form-control" id="select" name="author">
                                 <option value="1">1</option>
                                 <option value="2">2</option>
@@ -70,24 +66,45 @@
                                 <option value="9">9</option>
                                 <option value="10">10</option>
                             </select><br>
-                    <button type="submit" class="btn btn-primary btn-md btn-block">Post</button>
-                </form>
-            </div><hr>
-        </div>
-    </div>
-</div><br>
-    <div class="row">
-        <div class="col-md-6 review-section">
-            {% for review in officer.reviews.all %}
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Submitted on {{review.created_at}}</h5>
-                        <p class="card-text">{{review.text}}</p>
-                        <a class="card-link">media</a>
-                        <a class="card-link">media</a><br><br><br>
+                            <div class="form-group">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="customFile">
+                                    <label class="custom-file-label" for="customFile">Upload media</label>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="btn btn-primary">share</button>
+                            </div>
+                        </form><br>
                     </div>
                 </div>
-            {% endfor %}
+            </div>
         </div>
     </div>
-<div> {% endcomment %}
+    {% for review in officer.reviews.all %}
+        <div class="card gedf-card">
+            {% comment %} <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="ml-2">
+                            <div class="h5 m-0">@LeeCross</div>
+                            <div class="h7 text-muted">Miracles Lee Cross</div>
+                        </div>
+                    </div>
+                </div>
+            </div> {% endcomment %}
+            <div class="card-body">
+                <div class="text-muted h7 mb-2"> <i class="fa fa-clock-o"></i>{{review.created_at}}</div>
+                <a class="card-link" href="#">
+                    <h5 class="card-title">Lorem ipsum dolor sit amet, consectetur adip.</h5>
+                </a>
+                <p class="card-text">{{review.text}}</p>
+            </div>
+            <div class="card-footer">
+                <a href="#" class="card-link"><i class="fa fa-gittip"></i> Like</a>
+                <a href="#" class="card-link"><i class="fa fa-comment"></i> Comment</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock content%}
