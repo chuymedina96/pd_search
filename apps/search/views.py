@@ -1,4 +1,4 @@
-from django.shortcuts import render, HttpResponse, redirect
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
 import csv
 from django.contrib import messages
@@ -30,13 +30,13 @@ def searchresult(request):
 
     q = request.POST['q']
 
-    if Officer.objects.get(badge=q):
+    if Officer.objects.filter(badge=q).exists():
         officer = Officer.objects.get(badge=q)
         officer_id = officer.id
         return redirect(f"/officers/{officer_id}")
 
     else:
-        messages.error(request, "Sorry, but the db cant do that right now my G.")
+        messages.error(request, "I'm afraid there isn't a badge number like that in the database!")
         return redirect("/")
 
 
