@@ -7,22 +7,23 @@
       <source src="{% static 'search/media/black.mp4' %}" type="video/mp4">
    </video>
    <div class="container h-100">
-    {% if messages %}
-        {% for message in messages %}
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{message}}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-        {% endfor %}
-    {% endif %}
+        {% if messages %}
+            {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{message}}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+            {% endfor %}
+        {% endif %}
         <div class="d-flex h-100 text-center align-items-center animated fadeInUp">
             <div class="w-100 text-white engine-pos">
                 <h1 class="text-center top-margin">Review Record for Officer: <span class="value-box">{{officer.firstName}} {{officer.middleIn}} {{officer.lastName}}</span></h1>
                 <div class="container">
                     <section class="search-sec">
                         <img src="{% static 'search/media/placeholder.jpg' %}">
+                            <h3 class="top-margin"><span class="value-box">Rating: 3.23/10</span></h3>
                             <h3 class="top-margin"><span class="value-box">Name: {{officer.firstName}} {{officer.lastName}}</span></h3>
                             <h3 class="top-margin"><span class="value-box">Rank: {{officer.rank}}</span></h3>
                             <h3 class="top-margin"><span class="value-box">Badge#: {{officer.badge}}</span></h3>
@@ -50,11 +51,13 @@
                     <div class="form-group">
                         <form action ="/postreview/" method="POST" id="post-message">
                             {% csrf_token %}
+                            <h5>Title of your review</h5>
+                             <input type="text" class="form-control search-slt" name ="title" placeholder="Title your post"><br>
                             <label class="sr-only" for="message">post</label>
                             <input type="hidden" name="cop" value="{{officer.id}}" />
-                            <textarea class="form-control" name="message" id="message" rows="3" placeholder="How did your interaction with this officer go?"></textarea>
-                            <h4>Please rate this officer's overall behavior during your encounter.(1 being worse. 10 being best)</h4>
-                            <select class="form-control" id="select" name="author">
+                            <textarea class="form-control" name="message" id="message" rows="3" placeholder="How did your interaction with this officer go?"></textarea><br>
+                            <h5>Please rate this officer's overall behavior during your encounter.(1 being worse. 10 being best)</h5>
+                            <select class="form-control" id="select" name="rating">
                                 <option value="1">1</option>
                                 <option value="2">2</option>
                                 <option value="3">3</option>
@@ -81,7 +84,7 @@
             </div>
         </div>
     </div>
-    {% for review in officer.reviews.all %}
+    {% for review in reviews %}
         <div class="card gedf-card">
             {% comment %} <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
@@ -96,8 +99,9 @@
             <div class="card-body">
                 <div class="text-muted h7 mb-2"> <i class="fa fa-clock-o"></i>{{review.created_at}}</div>
                 <a class="card-link" href="#">
-                    <h5 class="card-title">Lorem ipsum dolor sit amet, consectetur adip.</h5>
+                    <h5 class="card-title">{{review.title}}</h5>
                 </a>
+                <p class="card-text">Rating: {{review.rating}}</p>
                 <p class="card-text">{{review.text}}</p>
             </div>
             <div class="card-footer">

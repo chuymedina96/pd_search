@@ -44,19 +44,36 @@ def viewOfficer(request, officer_id):
 
     officer = Officer.objects.get(id=officer_id)
 
+    reviews = officer.reviews.all().order_by('-created_at')
+
+    # ratings = reviews.ratings.all()
+
+    def average(list):
+        avg = list[0]
+        sum =0
+        for i in range(0, len(list),1):
+            sum = sum + list[i]
+            avg = sum / len(list)
+        return avg
+
+        print(average[1,2,3,4])
+
     context={
-        'officer': officer
+        'officer': officer,
+        'reviews': reviews,
+        # 'rating' : ratings
     }
 
     return render (request, "search/view.html", context)
 
 
 def postreview(request):
-
+    title           = request.POST['title']
     message         = request.POST['message']
+    rating          = request.POST['rating']
     officer_id      = request.POST['cop']
 
-    userMessage = Review.objects.create(text=message, officer=Officer.objects.get(id=officer_id))
+    userMessage = Review.objects.create(title=title, text=message, rating=rating, officer=Officer.objects.get(id=officer_id))
     userMessage.save()
     messages.success(request, "Thank you for your review. Your review has been saved in the database")
 

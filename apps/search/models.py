@@ -16,8 +16,9 @@ class Officer(models.Model):
         return f"Officer: {self.id}, Name: {self.firstName} {self.middleIn} {self.lastName}, Badge Number: {self.badge}, Unit: {self.unit}, Rank: {self.rank}"
 
 class Review(models.Model):
+    title       = models.CharField(max_length=255)
     text        = models.TextField(max_length=255)
-    stars       = models.IntegerField(null=True)
+    rating      = models.IntegerField(null=True)
     officer     = models.ForeignKey(Officer, related_name='reviews', on_delete=models.PROTECT)
     created_at  = models.DateTimeField(auto_now_add=True)
     updated_at  = models.DateTimeField(auto_now=True)
