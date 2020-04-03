@@ -101,7 +101,6 @@ img{
     }
 }
 
-
 .h7 {
     font-size: 0.8rem;
 }
@@ -126,6 +125,13 @@ img{
     }
     .gedf-card {
         margin-bottom: 2.77rem;
+    }
+}
+@media (max-width: 500px){
+    .top-margin{
+        font-size: 24px;
+        margin-top: 40px;
+        margin-bottom: 40px;
     }
 }
 

@@ -46,21 +46,33 @@ def viewOfficer(request, officer_id):
 
     reviews = officer.reviews.all().order_by('-created_at')
 
-    # ratings = reviews.ratings.all()
+    if Review.objects.filter(officer=officer_id).exists():
 
-    def average(list):
-        avg = list[0]
-        sum =0
-        for i in range(0, len(list),1):
-            sum = sum + list[i]
-            avg = sum / len(list)
-        return avg
+        officerReview = Review.objects.filter(officer=officer_id)
 
-        print(average[1,2,3,4])
+        reviewList=[]
+
+        for review in officerReview:
+            reviewList.append(review.rating)
+
+        def average(list):
+            avg = list[0]
+            sum =0
+            for i in range(0, len(list),1):
+                sum = sum + list[i]
+                avg = sum / len(list)
+            return avg
+
+        avgRating = average(reviewList)
+
+    else:
+        avgRating = "N/A"
+
 
     context={
         'officer': officer,
         'reviews': reviews,
+        'avgRating': avgRating
         # 'rating' : ratings
     }
 

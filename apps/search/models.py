@@ -1,4 +1,5 @@
 from django.db import models
+from PIL import Image
 
 # Create your models here.
 
@@ -19,12 +20,13 @@ class Review(models.Model):
     title       = models.CharField(max_length=255)
     text        = models.TextField(max_length=255)
     rating      = models.IntegerField(null=True)
+    # image       = models.ImageField(default="default.jpg", upload_to="profile_pics")
     officer     = models.ForeignKey(Officer, related_name='reviews', on_delete=models.PROTECT)
     created_at  = models.DateTimeField(auto_now_add=True)
     updated_at  = models.DateTimeField(auto_now=True)
 
     def __repr__(self):
-        return f"Review: {self.id}, Officer Parent: {self.officer.id} Review-text: {self.text}"
+        return f"Review: {self.id}, Officer ID: {self.officer.id} Rating: {self.rating}Review-text: {self.text}, Officer Parent: {self.officer}"
 
 class Comment(models.Model):
     text        = models.TextField()
