@@ -20,13 +20,23 @@ class Review(models.Model):
     title       = models.CharField(max_length=255)
     text        = models.TextField(max_length=255)
     rating      = models.IntegerField(null=True)
-    # image       = models.ImageField(default="default.jpg", upload_to="profile_pics")
+    videofile   = models.FileField(upload_to='officer_videos', null=True, verbose_name="", blank=True)
     officer     = models.ForeignKey(Officer, related_name='reviews', on_delete=models.PROTECT)
     created_at  = models.DateTimeField(auto_now_add=True)
     updated_at  = models.DateTimeField(auto_now=True)
 
+    # def save(self, *args, **kwargs):
+    #     super(Profile, self).save(*args, **kwargs)
+
+    #     img = Image.open(self.image.path)
+
+    #     if img.height > 300 or img.width > 300:
+    #         output_size = (300,300)
+    #         img.thumbnail(output_size)
+    #         img.save(self.image.path)
+
     def __repr__(self):
-        return f"Review: {self.id}, Officer ID: {self.officer.id} Rating: {self.rating}Review-text: {self.text}, Officer Parent: {self.officer}"
+        return f"Review: {self.id}, Officer ID: {self.officer.id} Rating: {self.rating} Review-text: {self.text}, Officer Parent: {self.officer}"
 
 class Comment(models.Model):
     text        = models.TextField()

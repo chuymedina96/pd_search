@@ -49,7 +49,7 @@
             <div class="tab-content" id="myTabContent">
                 <div class="tab-pane fade show active" id="posts" role="tabpanel" aria-labelledby="posts-tab">
                     <div class="form-group">
-                        <form action ="/postreview/" method="POST" id="post-message">
+                        <form action ="/postreview/" method="POST" enctype="multipart/form-data" id="post-message">
                             {% csrf_token %}
                             <h5>Title of your review</h5>
                              <input type="text" class="form-control search-slt" name ="title" placeholder="Title your post"><br>
@@ -71,12 +71,12 @@
                             </select><br>
                             <div class="form-group">
                                 <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="customFile">
+                                    <input type="file" class="custom-file-input" id="customFile" name="video">
                                     <label class="custom-file-label" for="customFile">Upload media</label>
                                 </div>
                             </div>
                             <div class="btn-group">
-                                <button type="submit" class="btn btn-primary">share</button>
+                                <button type="submit" class="btn btn-danger">share</button>
                             </div>
                         </form><br>
                     </div>
@@ -96,13 +96,17 @@
                     </div>
                 </div>
             </div> {% endcomment %}
-            <div class="card-body">
+            <div class="card-body" id ="card-body">
                 <div class="text-muted h7 mb-2"> <i class="fa fa-clock-o"></i>{{review.created_at}}</div>
-                <a class="card-link" href="#">
-                    <h5 class="card-title">{{review.title}}</h5>
-                </a>
+                <h5 class="card-title">{{review.title}}</h5>
                 <p class="card-text">Rating: {{review.rating}}</p>
                 <p class="card-text">{{review.text}}</p>
+                <br><br>
+                <video width='400' controls>
+                    <source src="{{ review.videofile }}" type='video/mp4'>
+                    Your browser does not support the video tag.
+                </video>
+                <br><br>
             </div>
             <div class="card-footer">
                 <a href="#" class="card-link"><i class="fa fa-gittip"></i> Like</a>

@@ -144,3 +144,12 @@ img{
     height:30px;
     width: 30px;
 }
+.card-link{
+    color: red;
+}
+.card-title{
+    color: red;
+}
+#card-body{
+    border: 2px solid red;
+}

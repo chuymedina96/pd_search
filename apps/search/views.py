@@ -3,6 +3,8 @@ from django.http import HttpResponse
 import csv
 from django.contrib import messages
 from .models import *
+from django.core.files.storage import FileSystemStorage
+import os
 
 # Create your views here.
 def home(request):
@@ -61,7 +63,7 @@ def viewOfficer(request, officer_id):
             for i in range(0, len(list),1):
                 sum = sum + list[i]
                 avg = sum / len(list)
-            return avg
+            return round(avg)
 
         avgRating = average(reviewList)
 
@@ -80,12 +82,18 @@ def viewOfficer(request, officer_id):
 
 
 def postreview(request):
-    title           = request.POST['title']
-    message         = request.POST['message']
-    rating          = request.POST['rating']
-    officer_id      = request.POST['cop']
+    title               = request.POST['title']
+    message             = request.POST['message']
+    rating              = request.POST['rating']
+    officer_id          = request.POST['cop']
 
-    userMessage = Review.objects.create(title=title, text=message, rating=rating, officer=Officer.objects.get(id=officer_id))
+    #Video upload
+    video               = request.FILES['video']
+    fs                  = FileSystemStorage()
+    filename            = fs.save(video.name, video)
+    uploaded_file_url   = fs.url(filename)
+
+    userMessage = Review.objects.create(title=title, text=message, rating=rating, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
     userMessage.save()
     messages.success(request, "Thank you for your review. Your review has been saved in the database")
 
