@@ -21,13 +21,14 @@
             <div class="w-100 text-white engine-pos">
                 <h1 class="text-center top-margin">Review Record for Officer: <span class="value-box">{{officer.firstName}} {{officer.middleIn}} {{officer.lastName}}</span></h1>
                 <div class="container">
+                    <!-- Officer Profile Section -->
                     <section class="search-sec">
                         <img src="{% static 'search/media/placeholder.jpg' %}">
-                            <h3 class="top-margin"><span class="value-box">Rating: {{avgRating}} / 10</span></h3>
-                            <h3 class="top-margin"><span class="value-box">Name: {{officer.firstName}} {{officer.lastName}}</span></h3>
-                            <h3 class="top-margin"><span class="value-box">Rank: {{officer.rank}}</span></h3>
-                            <h3 class="top-margin"><span class="value-box">Badge#: {{officer.badge}}</span></h3>
-                            <h3 class="top-margin"><span class="value-box">Unit: {{officer.unit}}</span></h3>
+                        <h3 class="top-margin"><span class="value-box">Rating: {{avgRating}} / 10</span></h3>
+                        <h3 class="top-margin"><span class="value-box">Name: {{officer.firstName}} {{officer.lastName}}</span></h3>
+                        <h3 class="top-margin"><span class="value-box">Rank: {{officer.rank}}</span></h3>
+                        <h3 class="top-margin"><span class="value-box">Badge#: {{officer.badge}}</span></h3>
+                        <h3 class="top-margin"><span class="value-box">Unit: {{officer.unit}}</span></h3>
                     </section>
                 </div>
             </div>
