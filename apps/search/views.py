@@ -86,18 +86,41 @@ def postreview(request):
     message             = request.POST['message']
     rating              = request.POST['rating']
     officer_id          = request.POST['cop']
+    photo               = request.FILES['photo']
+    
+
+
+    # if request.POST['photo'] is True:
+    #     photo   = request.POST['photo']
+
+    #     userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
+    #     userMessage.save()
+    #     messages.success(request, "Thank you for your review. Your review has been saved in the database")
+
+    #     return redirect(f"/officers/{officer_id}")
+
+
 
     #Video upload
-    video               = request.FILES['video']
-    fs                  = FileSystemStorage()
-    filename            = fs.save(video.name, video)
-    uploaded_file_url   = fs.url(filename)
+    if("video" in request.FILES):
+        video               = request.FILES['video']
+        fs                  = FileSystemStorage()
+        filename            = fs.save(video.name, video)
+        uploaded_file_url   = fs.url(filename)
 
-    userMessage = Review.objects.create(title=title, text=message, rating=rating, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
-    userMessage.save()
-    messages.success(request, "Thank you for your review. Your review has been saved in the database")
+        userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
+        userMessage.save()
+        messages.success(request, "Thank you for your review. Your review has been saved in the database")
 
-    return redirect(f"/officers/{officer_id}")
+        return redirect(f"/officers/{officer_id}")
+
+    else:
+
+        userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, officer=Officer.objects.get(id=officer_id))
+        userMessage.save()
+        messages.success(request, "Thank you for your review. Your review has been saved in the database")
+
+        return redirect(f"/officers/{officer_id}")
 
 
 def display_cops(request):

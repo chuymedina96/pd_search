@@ -140,10 +140,7 @@ img{
     content: none;
     display: none;
 } */
-.card img{
-    height:30px;
-    width: 30px;
-}
+
 .card-link{
     color: red;
 }

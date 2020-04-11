@@ -20,18 +20,19 @@ class Review(models.Model):
     title       = models.CharField(max_length=255)
     text        = models.TextField(max_length=255)
     rating      = models.IntegerField(null=True)
+    image       = models.ImageField(upload_to='officer_pics', null=True, verbose_name="", blank=True)
     videofile   = models.FileField(upload_to='officer_videos', null=True, verbose_name="", blank=True)
     officer     = models.ForeignKey(Officer, related_name='reviews', on_delete=models.PROTECT)
     created_at  = models.DateTimeField(auto_now_add=True)
     updated_at  = models.DateTimeField(auto_now=True)
 
     # def save(self, *args, **kwargs):
-    #     super(Profile, self).save(*args, **kwargs)
+    #     super(Review, self).save(*args, **kwargs)
 
     #     img = Image.open(self.image.path)
 
     #     if img.height > 300 or img.width > 300:
-    #         output_size = (300,300)
+    #         output_size = (600,600)
     #         img.thumbnail(output_size)
     #         img.save(self.image.path)
 

@@ -28,7 +28,7 @@
                         <h3 class="top-margin"><span class="value-box">Name: {{officer.firstName}} {{officer.lastName}}</span></h3>
                         <h3 class="top-margin"><span class="value-box">Rank: {{officer.rank}}</span></h3>
                         <h3 class="top-margin"><span class="value-box">Badge#: {{officer.badge}}</span></h3>
-                        <h3 class="top-margin"><span class="value-box">Unit: {{officer.unit}}</span></h3>
+                        <h3 class="top-margin"><span class="value-box">CPD Unit: {{officer.unit}}</span></h3>
                     </section>
                 </div>
             </div>
@@ -72,8 +72,14 @@
                             </select><br>
                             <div class="form-group">
                                 <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="customFile" name="photo">
+                                    <label class="custom-file-label" for="customFile">Upload a Photo</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="custom-file">
                                     <input type="file" class="custom-file-input" id="customFile" name="video">
-                                    <label class="custom-file-label" for="customFile">Upload media</label>
+                                    <label class="custom-file-label" for="customFile">Upload a Video</label>
                                 </div>
                             </div>
                             <div class="btn-group">
@@ -97,17 +103,20 @@
                     </div>
                 </div>
             </div> {% endcomment %}
-            <div class="card-body" id ="card-body">
+            <div class="card-body" id="card-body">
                 <div class="text-muted h7 mb-2"> <i class="fa fa-clock-o"></i>{{review.created_at}}</div>
                 <h5 class="card-title">{{review.title}}</h5>
                 <p class="card-text">Rating: {{review.rating}}</p>
                 <p class="card-text">{{review.text}}</p>
-                <br><br>
-                <video width='400' controls>
-                    <source src="{{ review.videofile }}" type='video/mp4'>
-                    Your browser does not support the video tag.
-                </video>
-                <br><br>
+                <br>
+                {% if review.videofile %}
+                    <video class="embed-responsive" width='400' controls>
+                        <source class="embed-responsive-item" src="{{ review.videofile }}" type='video/mp4'>
+                        Your browser does not support the video tag.
+                    </video>
+                    <br><br>
+                {% endif %}
+                <img class="img-responsive" src="{{ review.image.url }}"></img>
             </div>
             <div class="card-footer">
                 <a href="#" class="card-link"><i class="fa fa-gittip"></i> Like</a>
