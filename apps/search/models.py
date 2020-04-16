@@ -26,15 +26,15 @@ class Review(models.Model):
     created_at  = models.DateTimeField(auto_now_add=True)
     updated_at  = models.DateTimeField(auto_now=True)
 
-    # def save(self, *args, **kwargs):
-    #     super(Review, self).save(*args, **kwargs)
+    def save(self, *args, **kwargs):
+        super(Review, self).save(*args, **kwargs)
 
-    #     img = Image.open(self.image.path)
+        img = Image.open(self.image.path)
 
-    #     if img.height > 300 or img.width > 300:
-    #         output_size = (600,600)
-    #         img.thumbnail(output_size)
-    #         img.save(self.image.path)
+        if img.height > 100 or img.width > 100:
+            output_size = (500,564)
+            img.thumbnail(output_size)
+            img.save(self.image.path)
 
     def __repr__(self):
         return f"Review: {self.id}, Officer ID: {self.officer.id} Rating: {self.rating} Review-text: {self.text}, Officer Parent: {self.officer}"
