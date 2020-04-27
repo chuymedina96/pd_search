@@ -101,28 +101,34 @@ def postreview(request):
 
         return redirect(f"/officers/{officer_id}")
 
+    elif("photo" in request.FILES) and ("video" not in request.FILES):
+        photo   = request.FILES['photo']
 
+        userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, officer=Officer.objects.get(id=officer_id))
+        userMessage.save()
+        messages.success(request, "Thank you for your review. Your review has been saved in the database")
 
-    # #Video upload
-    # if("video" in request.FILES):
-    #     video               = request.FILES['video']
-    #     fs                  = FileSystemStorage()
-    #     filename            = fs.save(video.name, video)
-    #     uploaded_file_url   = fs.url(filename)
+        return redirect(f"/officers/{officer_id}")
 
-    #     userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
-    #     userMessage.save()
-    #     messages.success(request, "Thank you for your review. Your review has been saved in the database")
+    elif("photo" not in request.FILES) and ("video" in request.FILES):
+        video   = request.FILES['video']
+        fs                  = FileSystemStorage()
+        filename            = fs.save(video.name, video)
+        uploaded_file_url   = fs.url(filename)
 
-    #     return redirect(f"/officers/{officer_id}")
+        userMessage = Review.objects.create(title=title, text=message, rating=rating, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
+        userMessage.save()
+        messages.success(request, "Thank you for your review. Your review has been saved in the database")
 
-    # else:
+        return redirect(f"/officers/{officer_id}")
 
-    #     userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, officer=Officer.objects.get(id=officer_id))
-    #     userMessage.save()
-    #     messages.success(request, "Thank you for your review. Your review has been saved in the database")
+    elif("photo" not in request.FILES) and ("video" not in request.FILES):
 
-    #     return redirect(f"/officers/{officer_id}")
+        userMessage = Review.objects.create(title=title, text=message, rating=rating, officer=Officer.objects.get(id=officer_id))
+        userMessage.save()
+        messages.success(request, "Thank you for your review. Your review has been saved in the database")
+
+        return redirect(f"/officers/{officer_id}")
 
 
 def display_cops(request):
