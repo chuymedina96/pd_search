@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 import csv
 from django.contrib import messages
-from .models import Review, Officer
+from .models import *
 from django.core.files.storage import FileSystemStorage
 import os
 
@@ -20,7 +20,7 @@ def about(request):
     return render(request, "search/about.html", {"title": "About"})
 
 def populate(request):
-    with open('/Users/chuym/Documents/Projects/Python/pd_search/apps/search/cpd.csv', 'r') as csvfile:
+    with open('/Users/chuym/Documents/Projects/Python/windows_pd_search/pd_search/apps/search', 'r') as csvfile:
 
         cop_data = csv.DictReader(csvfile) 
         
