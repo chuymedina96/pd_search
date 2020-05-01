@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 import csv
 from django.contrib import messages
-from .models import *
+from .models import Review, Officer
 from django.core.files.storage import FileSystemStorage
 import os
 
