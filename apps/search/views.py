@@ -20,7 +20,7 @@ def about(request):
     return render(request, "search/about.html", {"title": "About"})
 
 def populate(request):
-    with open('/Users/chuym/Documents/Projects/Python/pd_search/apps/search/cpd.csv', 'r') as csvfile:
+    with open('/Users/chuym/Documents/Projects/Python/windows_pd_search/pd_search/apps/search', 'r') as csvfile:
 
         cop_data = csv.DictReader(csvfile) 
         
