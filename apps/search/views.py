@@ -5,6 +5,12 @@ from django.contrib import messages
 from .models import *
 from django.core.files.storage import FileSystemStorage
 import os
+from django.urls import reverse
+from django.http import JsonResponse
+
+import stripe
+stripe.api_key = "sk_live_FPcSyaHcJM1AGXMwhdBMxp4Z00pOv59ozv"
+
 
 # Create your views here.
 def home(request):
@@ -19,12 +25,65 @@ def home(request):
 def about(request):
     return render(request, "search/about.html", {"title": "About"})
 
+
+def rated(request):
+
+    # rated_officers  = []
+    # officers        = Officer.objects.all()
+
+    # for officer in officers:
+    #     if officer.reviews.all:
+    #         rated_officers.append(officer)
+
+    # reviews     = Review.objects.all()
+
+    context={
+        'officers': Officer.objects.all(),
+        'reviews': Review.objects.all()[:5],
+        'title': "Officers Rated"
+        
+
+    }
+    return render(request, "search/officers-rated.html", context)
+
+
+def donations_page(request):
+    return render(request, "search/donate.html", {"title": "Donate!"}) 
+
+
+def charge(request):
+
+	if request.method == 'POST':
+		print('Data:', request.POST)
+
+		amount = int(request.POST['amount'])
+
+		customer = stripe.Customer.create(
+			email=request.POST['email'],
+			name=request.POST['nickname'],
+			source=request.POST['stripeToken']
+			)
+
+		charge = stripe.Charge.create(
+			customer=customer,
+			amount=amount*100,
+			currency='usd',
+			description="Donation"
+			)
+
+	return redirect(reverse('success', args=[amount]))
+
+def successMsg(request, args):
+	amount = args
+	return render(request, 'search/success.html', {'amount':amount})
+
+
 def populate(request):
-    with open('/Users/chuym/Documents/Projects/Python/windows_pd_search/pd_search/apps/search', 'r') as csvfile:
+    with open('/Users/chuy/Documents/projects/python/django/cpd_search_app/pd_searchv3/apps/search/cpd.csv', 'r') as csvfile:
 
         cop_data = csv.DictReader(csvfile) 
         
-        for line in cop_data: 
+        for line in cop_data:
             Officer.objects.create(firstName = line['FIRST_NAME'], middleIn=line['MI'],lastName = line['LAST_NAME'], badge=line['STAR1'], unit=line['CPD_UNIT'], rank=line['RANK'])
 
 
@@ -47,6 +106,8 @@ def viewOfficer(request, officer_id):
     officer = Officer.objects.get(id=officer_id)
 
     reviews = officer.reviews.all().order_by('-created_at')
+
+    review_set = reviews[:5]
 
     if Review.objects.filter(officer=officer_id).exists():
 
@@ -174,6 +235,4 @@ def display_cops(request):
     #     print("Average salary of full time cops: " + str(round(salary_total/len(names),2)))
     #     print(f"Cops making six figures or more: {str(six_figs)} ({str(int(round(six_figs/len(names),#2)*100))}% of all cops)")
 
-
-    
     return render(request, "search/cpd_cops.html", context)

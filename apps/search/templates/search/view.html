@@ -70,6 +70,7 @@
                                 <option value="9">9</option>
                                 <option value="10">10</option>
                             </select><br>
+                            <p>Optional:</p>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                   <span class="input-group-text" id="inputGroupFileAddon01">Upload</span>
@@ -142,4 +143,10 @@
         </div>
     {% endfor %}
 </div>
+{% include './components/modals.html'%}
+<script>
+setTimeout(function () {
+   $('#exampleModalCenter2').modal('show');
+}, 3000);
+</script>
 {% endblock content%}

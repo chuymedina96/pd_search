@@ -1,0 +1,12 @@
+{% extends 'search/donate_template.html' %}
+{% load static %}
+{% block content %}
+	<div id="box">
+		<img id="succes-icon" src="{% static 'search/media/searchcpd_pic.jpg' %}">
+		<h4>Thank you for your contribution of ${{amount}}!</h4>
+		<p>Your support helps us fulfill the dream of holding out public servants accountable! We really appreciate it!</p>
+		<hr>
+		<a class="myButton" href="{% url 'root' %}">&#x2190;Back to search engine page</a>
+	</div>
+
+{% endblock content %}
