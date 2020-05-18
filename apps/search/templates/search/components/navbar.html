@@ -1,9 +1,10 @@
+{% load static %}
 <nav class="navbar navbar-expand-lg navbar-light">
     <div class="container">
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand" href="{% url 'root'%}">SearchCPD</a>
+        <a class="navbar-brand" href="{% url 'root'%}"><img id="navbar-image" src="{% static 'search/media/cpdp.png' %}"></a>
         <ul class="nav navbar-right">
             <li><a href="{% url 'donate' %}"><button class="btn btn-danger">Donate</button></a></li>
         </ul>

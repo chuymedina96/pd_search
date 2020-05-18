@@ -10,6 +10,7 @@
       <div class="d-flex h-100 text-center align-items-center">
          <div class="w-100 text-white engine-pos">
             <h1 class="text-center">View Rated Officers so far below</h1>
+            <a href="#card-body"><button class="btn btn-danger">View rated</button></a>
          </div>
       </div>
    </div>
@@ -24,7 +25,6 @@
                   <h5 class="card-title">ID: {{officer.id}}</h5>
                   <h5 class="card-title">Badge Number: {{officer.badge}}</h5>
                   <h5 class="card-title">CPD unit: {{officer.unit}}</h5>
-                  <h5 class="card-title">Average Rating: </h5>
                   <a href="/officers/{{officer.id}}"><button class="btn btn-danger">View</button></a>
                   {% comment %} <p class="card-text">Rating: {{review.rating}}</p> {% endcomment %}
                   <br>
@@ -34,5 +34,16 @@
       {% endif %}
    {% endfor %}
 </div>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
 {% endblock content %}
 

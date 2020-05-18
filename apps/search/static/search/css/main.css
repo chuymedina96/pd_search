@@ -68,7 +68,7 @@ header .overlay {
 img{
     height: 200px;
     width: 200px;
-    margin-left: 20px;
+    
 }
 .officer-id{
     border: 2px grey solid;
@@ -79,10 +79,14 @@ img{
     margin: 0 auto;
     text-align: center;
 }
+.typewrite{
+    font-size: 22px;
+}
 .top-margin{
     margin-top: 30px;
     margin-bottom: 30px;
     font-family: Verdana;
+    font-size: 25px;
 }
 .value-box{
     padding:10px;
@@ -90,6 +94,13 @@ img{
     color:black;
     font-family: Verdana;
     border: 2px solid #f2000d;
+}
+.position-view{
+    margin-top:15px;
+}
+#navbar-image{
+    width: 120px;
+    height:50px;
 }
 /* Mobile */
 @media (pointer: coarse) and (hover: none) {
@@ -130,10 +141,30 @@ img{
 @media (max-width: 500px){
 
     .top-margin{
-        font-size: 24px;
+        font-size: 18px;
         margin-top: 40px;
         margin-bottom: 40px;
     }
+    
+}
+@media (max-width: 320px){
+    .position-view{
+        margin-top:35px;
+    }
+    .top-margin{
+        font-size: 15px;
+    }
+    
+    
+}
+@media (max-width: 360px){
+    .position-view{
+        margin-top:35px;
+    }
+    .top-margin{
+        font-size: 16px;
+    }
+    
     
 }
 

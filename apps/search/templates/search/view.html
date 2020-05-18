@@ -18,13 +18,13 @@
             {% endfor %}
         {% endif %}
         <div class="d-flex h-100 text-center align-items-center animated fadeInUp">
-            <div class="w-100 text-white engine-pos">
-                <h1 class="text-center top-margin">Review Record for Officer: <span class="value-box">{{officer.firstName}} {{officer.middleIn}} {{officer.lastName}}</span></h1>
+            <div class="w-100 text-white engine-pos position-view">
+                <h1 class="text-center top-margin">Officer: <span class="value-box">{{officer.firstName}} {{officer.middleIn}} {{officer.lastName}}</span></h1>
                 <div class="container">
                     <!-- Officer Profile Section -->
                     <section class="search-sec">
                         <img src="{% static 'search/media/placeholder.jpg' %}">
-                        <h3 class="top-margin"><span class="value-box">Rating: {{avgRating}} / 10</span></h3>
+                        <h3 class="top-margin"><span class="value-box">Avg Rating: {{avgRating}} out of 10</span></h3>
                         <h3 class="top-margin"><span class="value-box">Name: {{officer.firstName}} {{officer.lastName}}</span></h3>
                         <h3 class="top-margin"><span class="value-box">Rank: {{officer.rank}}</span></h3>
                         <h3 class="top-margin"><span class="value-box">Badge#: {{officer.badge}}</span></h3>
@@ -42,7 +42,8 @@
             <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
                 <li class="nav-item">
                     <a class="nav-link active" id="posts-tab" data-toggle="tab" href="#posts" role="tab" aria-controls="posts" aria-selected="true">Make
-                        a publication</a>
+                        a publication
+                    </a>
                 </li>
             </ul>
         </div>
