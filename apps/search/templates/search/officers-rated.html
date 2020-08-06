@@ -28,16 +28,16 @@
    </div>
 </header>
 <div class="container">
-   {% for officer in officers %}
-      {% if officer.reviews.all %}
+   {% for review in reviews %}
+      {% if review.officer %}
          <div class="card gedf-card">
             <div class="card-body" id="card-body">
                <div class="container">
-                  <h5 class="card-title">Name: {{officer.firstName}} {{officer.lastName}}</h5>
-                  <h5 class="card-title">Officer ID: {{officer.id}}</h5>
-                  <h5 class="card-title">Badge Number: {{officer.badge}}</h5>
-                  <h5 class="card-title">CPD unit: {{officer.unit}}</h5>
-                  <a href="/officers/{{officer.id}}"><button class="btn btn-danger">View</button></a>
+                  <h5 class="card-title">Name: {{review.officer.firstName}} {{review.officer.lastName}}</h5>
+                  <h5 class="card-title">Officer ID: {{review.officer.id}}</h5>
+                  <h5 class="card-title">Badge Number: {{review.officer.badge}}</h5>
+                  <h5 class="card-title">CPD unit: {{review.officer.unit}}</h5>
+                  <a href="/officers/{{review.officer.id}}"><button class="btn btn-danger">View</button></a>
                   {% comment %} <p class="card-text">Rating: {{review.rating}}</p> {% endcomment %}
                   <br>
                </div>

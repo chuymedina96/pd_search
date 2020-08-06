@@ -29,17 +29,22 @@ def about(request):
 def rated(request):
 
     # rated_officers  = []
-    # officers        = Officer.objects.all()
 
-    # for officer in officers:
-    #     if officer.reviews.all:
-    #         rated_officers.append(officer)
+    # officer=[]
+
+    # for review in Review.objects.all():
+    #     if review.officer == True:
+    #         rated_officers.append(review.officer.id)
+
+    # for officer in rated_officers:
+    #     if officer
+        
 
     # reviews     = Review.objects.all()
 
     context={
         'officers': Officer.objects.all(),
-        'reviews': Review.objects.all()[:5],
+        'reviews': Review.objects.all(),
         'title': "Officers Rated"
         
 
