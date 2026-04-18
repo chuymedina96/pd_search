@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SearchCPD 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 00:00+0000\n"
+"POT-Creation-Date: 2026-04-18 22:55+0000\n"
 "PO-Revision-Date: 2026-04-18 00:00+0000\n"
 "Last-Translator: Jesus Medina\n"
 "Language-Team: Spanish\n"
@@ -14,431 +14,1979 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-# ── Base / Footer ────────────────────────────────────────────────────
-msgid "Civic accountability for Chicago."
-msgstr "Rendición de cuentas cívicas para Chicago."
+# ── About page ───────────────────────────────────────────────────────
+#: apps/search/templates/search/about.html:7
+msgid "About SearchCPD"
+msgstr "Acerca de SearchCPD"
 
-msgid "Home"
-msgstr "Inicio"
+#: apps/search/templates/search/about.html:8
+msgid ""
+"A civic technology project rooted in transparency and public accountability"
+msgstr ""
+"Un proyecto de tecnología cívica basado en la transparencia y la rendición "
+"de cuentas pública"
 
-msgid "About"
-msgstr "Acerca de"
+#: apps/search/templates/search/about.html:16
+msgid "Our Mission"
+msgstr "Nuestra Misión"
 
-msgid "Rated Officers"
-msgstr "Oficiales Evaluados"
+#: apps/search/templates/search/about.html:17
+msgid "Transparency as a civic right"
+msgstr "La transparencia como derecho cívico"
 
-msgid "Donate"
-msgstr "Donar"
+#: apps/search/templates/search/about.html:19
+msgid ""
+"SearchCPD is a free, open-source platform that gives Chicago residents "
+"direct access to public Chicago Police Department records — including "
+"officer rosters, badge numbers, unit assignments, and community-submitted "
+"reviews."
+msgstr ""
+"SearchCPD es una plataforma gratuita y de código abierto que brinda a los "
+"residentes de Chicago acceso directo a los registros públicos del "
+"Departamento de Policía de Chicago — incluyendo listas de oficiales, números "
+"de placa, asignaciones de unidad y reseñas enviadas por la comunidad."
 
-msgid "Contribute on GitHub"
-msgstr "Contribuir en GitHub"
+#: apps/search/templates/search/about.html:22
+msgid ""
+"We believe that access to public information is a cornerstone of a "
+"functioning democracy. When residents can look up the officers who serve "
+"their communities, it creates a more informed relationship between the "
+"public and law enforcement — one built on mutual accountability rather than "
+"opacity."
+msgstr ""
+"Creemos que el acceso a la información pública es un pilar fundamental de "
+"una democracia funcional. Cuando los residentes pueden buscar a los "
+"oficiales que sirven en sus comunidades, se crea una relación más informada "
+"entre el público y las fuerzas del orden — basada en la rendición de cuentas "
+"mutua en lugar de la opacidad."
 
-msgid "Open source."
-msgstr "Código abierto."
+#: apps/search/templates/search/about.html:25
+msgid ""
+"In 2017, the U.S. Department of Justice released a\n"
+"        <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-"
+"justice-department-report.html\"\n"
+"           target=\"_blank\" rel=\"noopener\">report finding systemic "
+"issues</a>\n"
+"        within the Chicago Police Department. SearchCPD was built in "
+"response to the clear need\n"
+"        for civilian tools that surface this kind of information in an "
+"accessible, structured way."
+msgstr ""
+"En 2017, el Departamento de Justicia de EE. UU. publicó un\n"
+"        <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-"
+"justice-department-report.html\"\n"
+"           target=\"_blank\" rel=\"noopener\">informe que encontró problemas "
+"sistémicos</a>\n"
+"        dentro del Departamento de Policía de Chicago. SearchCPD fue creado "
+"en respuesta a la clara necesidad\n"
+"        de herramientas civiles que hagan accesible este tipo de información "
+"de manera estructurada."
 
-# ── Navbar ───────────────────────────────────────────────────────────
-msgid "Insights"
-msgstr "Perspectivas"
+#: apps/search/templates/search/about.html:32
+msgid "How It Works"
+msgstr "Cómo Funciona"
 
-msgid "View Officers Rated"
-msgstr "Ver Oficiales Evaluados"
+#: apps/search/templates/search/about.html:33
+msgid "Built on public data"
+msgstr "Basado en datos públicos"
 
-# ── Home page ────────────────────────────────────────────────────────
-msgid "Chicago Civic Accountability Platform"
-msgstr "Plataforma de Rendición de Cuentas Cívicas de Chicago"
+#: apps/search/templates/search/about.html:35
+msgid ""
+"Officer records on SearchCPD are drawn from publicly available City of "
+"Chicago datasets. Community members can supplement the record by submitting "
+"their own anonymous reviews — describing their experiences, uploading "
+"supporting media, and providing a rating. All submitted content is used to "
+"compute an aggregate community score per officer."
+msgstr ""
+"Los registros de oficiales en SearchCPD provienen de conjuntos de datos "
+"públicos de la Ciudad de Chicago. Los miembros de la comunidad pueden "
+"complementar el registro enviando sus propias reseñas anónimas — "
+"describiendo sus experiencias, subiendo medios de apoyo y proporcionando una "
+"calificación. Todo el contenido enviado se utiliza para calcular una "
+"puntuación comunitaria agregada por oficial."
 
-msgid "Search Chicago Police Records"
-msgstr "Buscar Registros de la Policía de Chicago"
+#: apps/search/templates/search/about.html:38
+msgid ""
+"Over time, this data supports pattern analysis that can help community "
+"organizations, journalists, and city officials identify trends and take "
+"informed action."
+msgstr ""
+"Con el tiempo, estos datos respaldan el análisis de patrones que puede "
+"ayudar a organizaciones comunitarias, periodistas y funcionarios de la "
+"ciudad a identificar tendencias y tomar medidas informadas."
 
-msgid "Look up any CPD officer by badge number or name. Review complaint histories, community ratings, and disciplinary data — free and open to the public."
-msgstr "Busca a cualquier oficial del CPD por número de placa o nombre. Consulta el historial de quejas, calificaciones comunitarias y datos disciplinarios — gratis y abierto al público."
+#: apps/search/templates/search/about.html:41
+msgid "Who We Are"
+msgstr "Quiénes Somos"
 
-msgid "Badge number or officer name…"
-msgstr "Número de placa u oficial…"
+#: apps/search/templates/search/about.html:42
+msgid "Community-funded, open source"
+msgstr "Financiado por la comunidad, código abierto"
 
-msgid "Search"
-msgstr "Buscar"
+#: apps/search/templates/search/about.html:44
+msgid ""
+"SearchCPD is an independent, nonpartisan project — not affiliated with any "
+"political party, government agency, or advocacy group. It is sustained "
+"entirely by community donations and volunteer contributions."
+msgstr ""
+"SearchCPD es un proyecto independiente y no partidista — no afiliado a "
+"ningún partido político, agencia gubernamental o grupo de defensa. Se "
+"sostiene únicamente con donaciones comunitarias y contribuciones voluntarias."
 
-msgid "Try <em>\"Johnson\"</em>, <em>\"John Smith\"</em>, or a badge number like <em>\"12345\"</em>"
-msgstr "Prueba <em>\"Johnson\"</em>, <em>\"John Smith\"</em> o un número de placa como <em>\"12345\"</em>"
+#: apps/search/templates/search/about.html:47
+msgid ""
+"The codebase is publicly available. If you're a developer, designer, data "
+"scientist, or researcher who believes in civic technology, we welcome your "
+"contributions."
+msgstr ""
+"El código fuente está disponible públicamente. Si eres desarrollador, "
+"diseñador, científico de datos o investigador que cree en la tecnología "
+"cívica, damos la bienvenida a tus contribuciones."
 
-msgid "Public Records"
-msgstr "Registros Públicos"
-
-msgid "Search the full CPD roster by name or badge. Every officer's unit, rank, and complaint history — in seconds."
-msgstr "Busca en el listado completo del CPD por nombre o placa. La unidad, rango e historial de quejas de cada oficial — en segundos."
-
-msgid "Anonymous Reviews"
-msgstr "Reseñas Anónimas"
-
-msgid "Residents can submit complaints and ratings without revealing their identity. Your voice matters."
-msgstr "Los residentes pueden enviar quejas y calificaciones sin revelar su identidad. Tu voz importa."
-
-msgid "Accountability Data"
-msgstr "Datos de Rendición de Cuentas"
-
-msgid "Algorithmic scoring surfaces officers with patterns of misconduct before incidents escalate."
-msgstr "La puntuación algorítmica identifica oficiales con patrones de mala conducta antes de que los incidentes escalen."
-
-msgid "SearchCPD is a free, nonpartisan, community-funded project."
-msgstr "SearchCPD es un proyecto gratuito, no partidista y financiado por la comunidad."
-
+#: apps/search/templates/search/about.html:50
+#: apps/search/templates/search/components/modals.html:61
+#: apps/search/templates/search/home.html:73
 msgid "Support the Project"
 msgstr "Apoya el Proyecto"
 
+#: apps/search/templates/search/about.html:52
+#: apps/search/templates/search/base.html:52
+#: apps/search/templates/search/donate.html:116
+#: apps/search/templates/search/officers-rated.html:21
+#: apps/search/templates/search/officers-rated.html:125
+msgid "Contribute on GitHub"
+msgstr "Contribuir en GitHub"
+
+#: apps/search/templates/search/about.html:58
+msgid "What SearchCPD Is"
+msgstr "Qué Es SearchCPD"
+
+#: apps/search/templates/search/about.html:60
+msgid "A free public records search tool"
+msgstr "Una herramienta gratuita de búsqueda de registros públicos"
+
+#: apps/search/templates/search/about.html:61
+msgid "A platform for anonymous community reviews"
+msgstr "Una plataforma para reseñas comunitarias anónimas"
+
+#: apps/search/templates/search/about.html:62
+msgid "An open-source civic technology project"
+msgstr "Un proyecto de tecnología cívica de código abierto"
+
+#: apps/search/templates/search/about.html:63
+msgid "A resource for journalists, researchers, and residents"
+msgstr "Un recurso para periodistas, investigadores y residentes"
+
+#: apps/search/templates/search/about.html:68
+msgid "What SearchCPD Is Not"
+msgstr "Qué No Es SearchCPD"
+
+#: apps/search/templates/search/about.html:70
+msgid "A law enforcement agency or legal authority"
+msgstr "Una agencia de orden público o autoridad legal"
+
+#: apps/search/templates/search/about.html:71
+msgid "Affiliated with any government body"
+msgstr "Afiliado a ningún organismo gubernamental"
+
+#: apps/search/templates/search/about.html:72
+msgid "A substitute for legal counsel"
+msgstr "Un sustituto del asesoramiento legal"
+
+#: apps/search/templates/search/about.html:73
+msgid "A platform for harassment or personal attacks"
+msgstr "Una plataforma para acoso o ataques personales"
+
+#: apps/search/templates/search/about.html:78
+msgid "Interested in Your City?"
+msgstr "¿Interesado en Tu Ciudad?"
+
+#: apps/search/templates/search/about.html:80
+msgid ""
+"SearchCPD's codebase is designed to be adapted for other municipalities. If "
+"you're interested in deploying a similar tool in your city, reach out "
+"through GitHub."
+msgstr ""
+"El código de SearchCPD está diseñado para adaptarse a otros municipios. Si "
+"te interesa implementar una herramienta similar en tu ciudad, comunícate a "
+"través de GitHub."
+
+# ── Base / Footer ────────────────────────────────────────────────────
+#: apps/search/templates/search/base.html:38
+msgid "Civic accountability for Chicago."
+msgstr "Rendición de cuentas cívicas para Chicago."
+
+#: apps/search/templates/search/base.html:42
+#: apps/search/templates/search/components/navbar.html:13
+msgid "Home"
+msgstr "Inicio"
+
+#: apps/search/templates/search/base.html:43
+#: apps/search/templates/search/components/navbar.html:16
+msgid "About"
+msgstr "Acerca de"
+
+#: apps/search/templates/search/base.html:44
+msgid "Rated Officers"
+msgstr "Oficiales Evaluados"
+
+#: apps/search/templates/search/base.html:45
+#: apps/search/templates/search/components/navbar.html:27
+msgid "Donate"
+msgstr "Donar"
+
+#: apps/search/templates/search/base.html:54
+msgid "Open source."
+msgstr "Código abierto."
+
+# ── Modals ───────────────────────────────────────────────────────────
+#: apps/search/templates/search/components/modals.html:8
+msgid "Learn more about SearchCPD"
+msgstr "Más información sobre SearchCPD"
+
+#: apps/search/templates/search/components/modals.html:10
+msgid "About this platform"
+msgstr "Acerca de esta plataforma"
+
+#: apps/search/templates/search/components/modals.html:19
+msgid "A Civic Accountability Platform"
+msgstr "Una Plataforma de Rendición de Cuentas Cívicas"
+
+#: apps/search/templates/search/components/modals.html:20
+msgid ""
+"Built for Chicago residents, community organizations, and city officials"
+msgstr ""
+"Creada para residentes de Chicago, organizaciones comunitarias y "
+"funcionarios de la ciudad"
+
+#: apps/search/templates/search/components/modals.html:22
+#: apps/search/templates/search/components/modals.html:62
+msgid "Close"
+msgstr "Cerrar"
+
+#: apps/search/templates/search/components/modals.html:28
+msgid ""
+"<strong>SearchCPD</strong> is a free, public-interest tool that gives "
+"Chicago residents transparent access to Chicago Police Department officer "
+"records — including complaint histories, disciplinary data, and community "
+"ratings."
+msgstr ""
+"<strong>SearchCPD</strong> es una herramienta gratuita de interés público "
+"que brinda a los residentes de Chicago acceso transparente a los registros "
+"de oficiales del Departamento de Policía de Chicago — incluyendo historiales "
+"de quejas, datos disciplinarios y calificaciones comunitarias."
+
+#: apps/search/templates/search/components/modals.html:31
+msgid ""
+"In 2017, the U.S. Department of Justice found that the CPD engaged in a <a "
+"href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-"
+"department-report.html\" target=\"_blank\" rel=\"noopener\">pattern of "
+"unconstitutional conduct</a> that disproportionately harmed Black and Latino "
+"communities. Accountability requires information — and information should be "
+"accessible to everyone, not just attorneys and journalists."
+msgstr ""
+"En 2017, el Departamento de Justicia de EE. UU. determinó que el CPD "
+"incurrió en un <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-"
+"police-justice-department-report.html\" target=\"_blank\" "
+"rel=\"noopener\">patrón de conducta inconstitucional</a> que afectó "
+"desproporcionadamente a las comunidades negras y latinas. La rendición de "
+"cuentas requiere información — y la información debe ser accesible para "
+"todos, no solo para abogados y periodistas."
+
+#: apps/search/templates/search/components/modals.html:37
+msgid "Transparency"
+msgstr "Transparencia"
+
+#: apps/search/templates/search/components/modals.html:38
+msgid ""
+"Search any CPD officer by badge number or name and view their public record "
+"in seconds."
+msgstr ""
+"Busca a cualquier oficial del CPD por número de placa o nombre y ve su "
+"registro público en segundos."
+
+#: apps/search/templates/search/components/modals.html:44
+msgid "Community Voice"
+msgstr "Voz Comunitaria"
+
+#: apps/search/templates/search/components/modals.html:45
+msgid ""
+"Residents can submit anonymous complaints and ratings, creating a real-time "
+"accountability signal."
+msgstr ""
+"Los residentes pueden enviar quejas y calificaciones anónimas, creando una "
+"señal de rendición de cuentas en tiempo real."
+
+#: apps/search/templates/search/components/modals.html:51
+msgid "Data-Driven Reform"
+msgstr "Reforma Basada en Datos"
+
+#: apps/search/templates/search/components/modals.html:52
+msgid ""
+"Algorithmic risk scoring helps identify officers with patterns of misconduct "
+"before incidents escalate."
+msgstr ""
+"La puntuación de riesgo algorítmico ayuda a identificar oficiales con "
+"patrones de mala conducta antes de que los incidentes escalen."
+
+#: apps/search/templates/search/components/modals.html:57
+msgid ""
+"SearchCPD is a nonpartisan, community-funded project. If this platform is "
+"useful to you, please consider supporting it so we can keep it free and "
+"independent."
+msgstr ""
+"SearchCPD es un proyecto no partidista financiado por la comunidad. Si esta "
+"plataforma te es útil, considera apoyarla para que podamos mantenerla "
+"gratuita e independiente."
+
+# ── Navbar ───────────────────────────────────────────────────────────
+#: apps/search/templates/search/components/navbar.html:20
+msgid "Insights"
+msgstr "Perspectivas"
+
+#: apps/search/templates/search/components/navbar.html:23
+msgid "View Officers Rated"
+msgstr "Ver Oficiales Evaluados"
+
+# ── Donate page ──────────────────────────────────────────────────────
+#: apps/search/templates/search/donate.html:7
+msgid "Support SearchCPD"
+msgstr "Apoya SearchCPD"
+
+#: apps/search/templates/search/donate.html:8
+msgid "A community-funded, open-source civic accountability project"
+msgstr ""
+"Un proyecto de rendición de cuentas cívicas de código abierto financiado por "
+"la comunidad"
+
+#: apps/search/templates/search/donate.html:20
+msgid "Help Fund This Project Directly"
+msgstr "Ayuda a Financiar Este Proyecto Directamente"
+
+#: apps/search/templates/search/donate.html:22
+msgid ""
+"Keep the servers running and this platform free, independent, and growing."
+msgstr ""
+"Mantén los servidores funcionando y esta plataforma gratuita, independiente "
+"y en crecimiento."
+
+#: apps/search/templates/search/donate.html:38
+msgid "One-time"
+msgstr "Una vez"
+
+#: apps/search/templates/search/donate.html:39
+msgid "Monthly"
+msgstr "Mensual"
+
+#: apps/search/templates/search/donate.html:47
+msgid "Choose an amount"
+msgstr "Elige un monto"
+
+#: apps/search/templates/search/donate.html:52
+#: apps/search/templates/search/donate.html:57
+#: apps/search/templates/search/donate.html:62
+#: apps/search/templates/search/donate.html:67
+#: apps/search/templates/search/donate.html:72
+#: apps/search/templates/search/donate.html:103
+msgid "one-time"
+msgstr "única vez"
+
+#: apps/search/templates/search/donate.html:79
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: apps/search/templates/search/donate.html:85
+msgid "Nickname"
+msgstr "Apodo"
+
+#: apps/search/templates/search/donate.html:85
+msgid "optional"
+msgstr "opcional"
+
+#: apps/search/templates/search/donate.html:88
+msgid "Anonymous"
+msgstr "Anónimo"
+
+#: apps/search/templates/search/donate.html:93
+msgid "Card details"
+msgstr "Datos de la tarjeta"
+
+#: apps/search/templates/search/donate.html:99
+#: apps/search/templates/search/donate.html:104
+msgid "Donate Now"
+msgstr "Donar Ahora"
+
+#: apps/search/templates/search/donate.html:100
+msgid "Start Monthly Donation"
+msgstr "Iniciar Donación Mensual"
+
+#: apps/search/templates/search/donate.html:101
+msgid "Processing…"
+msgstr "Procesando…"
+
+#: apps/search/templates/search/donate.html:102
+msgid "/mo"
+msgstr "/mes"
+
+#: apps/search/templates/search/donate.html:108
+msgid ""
+"Payments processed securely by Stripe. We never store your card details."
+msgstr ""
+"Pagos procesados de forma segura por Stripe. Nunca almacenamos los datos de "
+"tu tarjeta."
+
+#: apps/search/templates/search/donate.html:115
+msgid "SearchCPD is a nonpartisan, community-funded project."
+msgstr "SearchCPD es un proyecto no partidista financiado por la comunidad."
+
+# ── Home page ────────────────────────────────────────────────────────
+#: apps/search/templates/search/home.html:19
+msgid "Chicago Civic Accountability Platform"
+msgstr "Plataforma de Rendición de Cuentas Cívicas de Chicago"
+
+#: apps/search/templates/search/home.html:20
+msgid "Search Chicago Police Records"
+msgstr "Buscar Registros de la Policía de Chicago"
+
+#: apps/search/templates/search/home.html:22
+msgid ""
+"Look up any CPD officer by badge number or name. Review complaint histories, "
+"community ratings, and disciplinary data — free and open to the public."
+msgstr ""
+"Busca a cualquier oficial del CPD por número de placa o nombre. Consulta el "
+"historial de quejas, calificaciones comunitarias y datos disciplinarios — "
+"gratis y abierto al público."
+
+#: apps/search/templates/search/home.html:29
+msgid "Badge number or officer name…"
+msgstr "Número de placa u oficial…"
+
+#: apps/search/templates/search/home.html:31
+#: apps/search/templates/search/search_results.html:19
+msgid "Search"
+msgstr "Buscar"
+
+#: apps/search/templates/search/home.html:35
+msgid ""
+"Try <em>\"Johnson\"</em>, <em>\"John Smith\"</em>, or a badge number like "
+"<em>\"12345\"</em>"
+msgstr ""
+"Prueba <em>\"Johnson\"</em>, <em>\"John Smith\"</em> o un número de placa "
+"como <em>\"12345\"</em>"
+
+#: apps/search/templates/search/home.html:47
+msgid "Public Records"
+msgstr "Registros Públicos"
+
+#: apps/search/templates/search/home.html:48
+msgid ""
+"Search the full CPD roster by name or badge. Every officer's unit, rank, and "
+"complaint history — in seconds."
+msgstr ""
+"Busca en el listado completo del CPD por nombre o placa. La unidad, rango e "
+"historial de quejas de cada oficial — en segundos."
+
+#: apps/search/templates/search/home.html:53
+msgid "Anonymous Reviews"
+msgstr "Reseñas Anónimas"
+
+#: apps/search/templates/search/home.html:54
+msgid ""
+"Residents can submit complaints and ratings without revealing their "
+"identity. Your voice matters."
+msgstr ""
+"Los residentes pueden enviar quejas y calificaciones sin revelar su "
+"identidad. Tu voz importa."
+
+#: apps/search/templates/search/home.html:59
+msgid "Accountability Data"
+msgstr "Datos de Rendición de Cuentas"
+
+#: apps/search/templates/search/home.html:60
+msgid ""
+"Algorithmic scoring surfaces officers with patterns of misconduct before "
+"incidents escalate."
+msgstr ""
+"La puntuación algorítmica identifica oficiales con patrones de mala conducta "
+"antes de que los incidentes escalen."
+
+#: apps/search/templates/search/home.html:71
+msgid "SearchCPD is a free, nonpartisan, community-funded project."
+msgstr ""
+"SearchCPD es un proyecto gratuito, no partidista y financiado por la "
+"comunidad."
+
+# ── Officers rated ───────────────────────────────────────────────────
+#: apps/search/templates/search/officers-rated.html:9
+msgid "Community-Rated Officers"
+msgstr "Oficiales Evaluados por la Comunidad"
+
+#: apps/search/templates/search/officers-rated.html:12
+#, python-format
+msgid ""
+"%(total)s officer rated by the community &mdash; ordered by most reviewed"
+msgid_plural ""
+"%(total)s officers rated by the community &mdash; ordered by most reviewed"
+msgstr[0] ""
+"%(total)s oficial evaluado por la comunidad &mdash; ordenado por más reseñado"
+msgstr[1] ""
+"%(total)s oficiales evaluados por la comunidad &mdash; ordenados por más "
+"reseñados"
+
+#: apps/search/templates/search/officers-rated.html:14
+msgid "No officers have been rated yet. Be the first to submit a review."
+msgstr "Aún no se han evaluado oficiales. Sé el primero en enviar una reseña."
+
+#: apps/search/templates/search/officers-rated.html:34
+#: apps/search/templates/search/search_results.html:35
+#: apps/search/templates/search/view.html:19
+msgid "Badge #"
+msgstr "Placa #"
+
+#: apps/search/templates/search/officers-rated.html:35
+#: apps/search/templates/search/search_results.html:36
+msgid "Name"
+msgstr "Nombre"
+
+#: apps/search/templates/search/officers-rated.html:36
+#: apps/search/templates/search/search_results.html:37
+#: apps/search/templates/search/view.html:67
+msgid "Rank"
+msgstr "Rango"
+
+#: apps/search/templates/search/officers-rated.html:37
+#: apps/search/templates/search/search_results.html:38
+#: apps/search/templates/search/view.html:19
+msgid "Unit"
+msgstr "Unidad"
+
+# ── Officer profile ──────────────────────────────────────────────────
+#: apps/search/templates/search/officers-rated.html:38
+#: apps/search/templates/search/view.html:54
+msgid "Avg Rating"
+msgstr "Calif. Promedio"
+
+#: apps/search/templates/search/officers-rated.html:39
+#: apps/search/templates/search/view.html:58
+msgid "Reviews"
+msgstr "Reseñas"
+
+#: apps/search/templates/search/officers-rated.html:63
+#: apps/search/templates/search/search_results.html:54
+msgid "View Record"
+msgstr "Ver Registro"
+
+#: apps/search/templates/search/officers-rated.html:78
+#: apps/search/templates/search/officers-rated.html:84
+msgid "First"
+msgstr "Primera"
+
+#: apps/search/templates/search/officers-rated.html:81
+#: apps/search/templates/search/officers-rated.html:85
+msgid "Previous"
+msgstr "Anterior"
+
+#: apps/search/templates/search/officers-rated.html:98
+#: apps/search/templates/search/officers-rated.html:104
+msgid "Next"
+msgstr "Siguiente"
+
+#: apps/search/templates/search/officers-rated.html:101
+#: apps/search/templates/search/officers-rated.html:105
+msgid "Last"
+msgstr "Última"
+
+#: apps/search/templates/search/officers-rated.html:110
+#, python-format
+msgid "Page %(num)s of %(total_pages)s &mdash; %(total)s total officers"
+msgstr "Página %(num)s de %(total_pages)s &mdash; %(total)s oficiales en total"
+
+#: apps/search/templates/search/officers-rated.html:119
+msgid "No Rated Officers Yet"
+msgstr "Aún No Hay Oficiales Evaluados"
+
+#: apps/search/templates/search/officers-rated.html:121
+msgid ""
+"Community reviews haven't been submitted yet. Search for an officer and "
+"leave the first rating."
+msgstr ""
+"Aún no se han enviado reseñas comunitarias. Busca un oficial y deja la "
+"primera calificación."
+
+#: apps/search/templates/search/officers-rated.html:123
+msgid "Search Officers"
+msgstr "Buscar Oficiales"
+
 # ── Search results ───────────────────────────────────────────────────
+#: apps/search/templates/search/search_results.html:7
 msgid "Search Results"
 msgstr "Resultados de Búsqueda"
 
-msgid "Showing 100 of %(total)s officers matching <strong>\"%(query)s\"</strong> &mdash; try a more specific name to narrow results."
-msgstr "Mostrando 100 de %(total)s oficiales que coinciden con <strong>\"%(query)s\"</strong> &mdash; intenta con un nombre más específico para reducir resultados."
+#: apps/search/templates/search/search_results.html:10
+#, python-format
+msgid ""
+"Showing 100 of %(total)s officers matching <strong>\"%(query)s\"</strong> "
+"&mdash; try a more specific name to narrow results."
+msgstr ""
+"Mostrando 100 de %(total)s oficiales que coinciden con "
+"<strong>\"%(query)s\"</strong> &mdash; intenta con un nombre más específico "
+"para reducir resultados."
 
+#: apps/search/templates/search/search_results.html:12
+#, python-format
 msgid "%(total)s officer found for <strong>\"%(query)s\"</strong>"
 msgid_plural "%(total)s officers found for <strong>\"%(query)s\"</strong>"
 msgstr[0] "%(total)s oficial encontrado para <strong>\"%(query)s\"</strong>"
 msgstr[1] "%(total)s oficiales encontrados para <strong>\"%(query)s\"</strong>"
 
+#: apps/search/templates/search/search_results.html:18
 msgid "Search badge # or officer name"
 msgstr "Buscar placa # u oficial"
 
+#: apps/search/templates/search/search_results.html:27
 msgid "Too many results."
 msgstr "Demasiados resultados."
 
-msgid "Try adding a first name or full name to narrow it down — e.g. <em>\"John Smith\"</em>."
-msgstr "Intenta agregar un nombre o nombre completo para reducir resultados — ej. <em>\"John Smith\"</em>."
+#: apps/search/templates/search/search_results.html:27
+msgid ""
+"Try adding a first name or full name to narrow it down — e.g. <em>\"John "
+"Smith\"</em>."
+msgstr ""
+"Intenta agregar un nombre o nombre completo para reducir resultados — ej. "
+"<em>\"John Smith\"</em>."
 
-msgid "Badge #"
-msgstr "Placa #"
-
-msgid "Name"
-msgstr "Nombre"
-
-msgid "Rank"
-msgstr "Rango"
-
-msgid "Unit"
-msgstr "Unidad"
-
-msgid "View Record"
-msgstr "Ver Registro"
-
+#: apps/search/templates/search/search_results.html:63
 msgid "Search by last name, first name, full name, or badge number."
 msgstr "Busca por apellido, nombre, nombre completo o número de placa."
 
-# ── Officer profile ──────────────────────────────────────────────────
-msgid "Avg Rating"
-msgstr "Calif. Promedio"
-
-msgid "out of 10"
-msgstr "de 10"
-
-msgid "Community"
-msgstr "Comunidad"
-
-msgid "Reviews"
-msgstr "Reseñas"
-
-msgid "Badge Number"
-msgstr "Número de Placa"
-
-msgid "CPD Unit"
-msgstr "Unidad CPD"
-
-msgid "Submit a Community Review"
-msgstr "Enviar una Reseña Comunitaria"
-
-msgid "Reviews are anonymous. Please describe your direct experience factually and respectfully."
-msgstr "Las reseñas son anónimas. Por favor describe tu experiencia directa de manera objetiva y respetuosa."
-
-msgid "Community Guidelines"
-msgstr "Pautas Comunitarias"
-
-msgid "Reviews must describe a firsthand interaction. Be factual, specific, and professional. Personal attacks, profanity, and unverifiable claims are rejected automatically. This platform exists to collect clear, transparent, and responsible public data."
-msgstr "Las reseñas deben describir una interacción de primera mano. Sé objetivo, específico y profesional. Los ataques personales, el lenguaje vulgar y las afirmaciones no verificables se rechazan automáticamente. Esta plataforma existe para recopilar datos públicos claros, transparentes y responsables."
-
-msgid "Title"
-msgstr "Título"
-
-msgid "e.g. Traffic stop on Ashland Ave, July 2024"
-msgstr "ej. Parada de tráfico en Ashland Ave, julio 2024"
-
-msgid "Your Account"
-msgstr "Tu Relato"
-
-msgid "Describe the interaction: when, where, what happened, and how the officer conducted themselves."
-msgstr "Describe la interacción: cuándo, dónde, qué ocurrió y cómo se comportó el oficial."
-
-msgid "Officer Rating"
-msgstr "Calificación del Oficial"
-
-msgid "1 = very poor conduct"
-msgstr "1 = conducta muy deficiente"
-
-msgid "10 = exemplary conduct"
-msgstr "10 = conducta ejemplar"
-
-msgid "Submit Review"
-msgstr "Enviar Reseña"
-
-msgid "By submitting, you confirm this account is truthful to the best of your knowledge."
-msgstr "Al enviar, confirmas que este relato es verídico según tu mejor conocimiento."
-
-msgid "Community Reviews (%(count)s)"
-msgstr "Reseñas Comunitarias (%(count)s)"
-
-msgid "No reviews yet. Be the first to submit one above."
-msgstr "Aún no hay reseñas. Sé el primero en enviar una arriba."
-
-# ── About page ───────────────────────────────────────────────────────
-msgid "About SearchCPD"
-msgstr "Acerca de SearchCPD"
-
-msgid "A civic technology project rooted in transparency and public accountability"
-msgstr "Un proyecto de tecnología cívica basado en la transparencia y la rendición de cuentas pública"
-
-msgid "Our Mission"
-msgstr "Nuestra Misión"
-
-msgid "Transparency as a civic right"
-msgstr "La transparencia como derecho cívico"
-
-msgid "SearchCPD is a free, open-source platform that gives Chicago residents direct access to public Chicago Police Department records — including officer rosters, badge numbers, unit assignments, and community-submitted reviews."
-msgstr "SearchCPD es una plataforma gratuita y de código abierto que brinda a los residentes de Chicago acceso directo a los registros públicos del Departamento de Policía de Chicago — incluyendo listas de oficiales, números de placa, asignaciones de unidad y reseñas enviadas por la comunidad."
-
-msgid "We believe that access to public information is a cornerstone of a functioning democracy. When residents can look up the officers who serve their communities, it creates a more informed relationship between the public and law enforcement — one built on mutual accountability rather than opacity."
-msgstr "Creemos que el acceso a la información pública es un pilar fundamental de una democracia funcional. Cuando los residentes pueden buscar a los oficiales que sirven en sus comunidades, se crea una relación más informada entre el público y las fuerzas del orden — basada en la rendición de cuentas mutua en lugar de la opacidad."
-
-msgid "In 2017, the U.S. Department of Justice released a\n        <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\"\n           target=\"_blank\" rel=\"noopener\">report finding systemic issues</a>\n        within the Chicago Police Department. SearchCPD was built in response to the clear need\n        for civilian tools that surface this kind of information in an accessible, structured way."
-msgstr "En 2017, el Departamento de Justicia de EE. UU. publicó un\n        <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\"\n           target=\"_blank\" rel=\"noopener\">informe que encontró problemas sistémicos</a>\n        dentro del Departamento de Policía de Chicago. SearchCPD fue creado en respuesta a la clara necesidad\n        de herramientas civiles que hagan accesible este tipo de información de manera estructurada."
-
-msgid "How It Works"
-msgstr "Cómo Funciona"
-
-msgid "Built on public data"
-msgstr "Basado en datos públicos"
-
-msgid "Officer records on SearchCPD are drawn from publicly available City of Chicago datasets. Community members can supplement the record by submitting their own anonymous reviews — describing their experiences, uploading supporting media, and providing a rating. All submitted content is used to compute an aggregate community score per officer."
-msgstr "Los registros de oficiales en SearchCPD provienen de conjuntos de datos públicos de la Ciudad de Chicago. Los miembros de la comunidad pueden complementar el registro enviando sus propias reseñas anónimas — describiendo sus experiencias, subiendo medios de apoyo y proporcionando una calificación. Todo el contenido enviado se utiliza para calcular una puntuación comunitaria agregada por oficial."
-
-msgid "Over time, this data supports pattern analysis that can help community organizations, journalists, and city officials identify trends and take informed action."
-msgstr "Con el tiempo, estos datos respaldan el análisis de patrones que puede ayudar a organizaciones comunitarias, periodistas y funcionarios de la ciudad a identificar tendencias y tomar medidas informadas."
-
-msgid "Who We Are"
-msgstr "Quiénes Somos"
-
-msgid "Community-funded, open source"
-msgstr "Financiado por la comunidad, código abierto"
-
-msgid "SearchCPD is an independent, nonpartisan project — not affiliated with any political party, government agency, or advocacy group. It is sustained entirely by community donations and volunteer contributions."
-msgstr "SearchCPD es un proyecto independiente y no partidista — no afiliado a ningún partido político, agencia gubernamental o grupo de defensa. Se sostiene únicamente con donaciones comunitarias y contribuciones voluntarias."
-
-msgid "The codebase is publicly available. If you're a developer, designer, data scientist, or researcher who believes in civic technology, we welcome your contributions."
-msgstr "El código fuente está disponible públicamente. Si eres desarrollador, diseñador, científico de datos o investigador que cree en la tecnología cívica, damos la bienvenida a tus contribuciones."
-
-msgid "What SearchCPD Is"
-msgstr "Qué Es SearchCPD"
-
-msgid "A free public records search tool"
-msgstr "Una herramienta gratuita de búsqueda de registros públicos"
-
-msgid "A platform for anonymous community reviews"
-msgstr "Una plataforma para reseñas comunitarias anónimas"
-
-msgid "An open-source civic technology project"
-msgstr "Un proyecto de tecnología cívica de código abierto"
-
-msgid "A resource for journalists, researchers, and residents"
-msgstr "Un recurso para periodistas, investigadores y residentes"
-
-msgid "What SearchCPD Is Not"
-msgstr "Qué No Es SearchCPD"
-
-msgid "A law enforcement agency or legal authority"
-msgstr "Una agencia de orden público o autoridad legal"
-
-msgid "Affiliated with any government body"
-msgstr "Afiliado a ningún organismo gubernamental"
-
-msgid "A substitute for legal counsel"
-msgstr "Un sustituto del asesoramiento legal"
-
-msgid "A platform for harassment or personal attacks"
-msgstr "Una plataforma para acoso o ataques personales"
-
-msgid "Interested in Your City?"
-msgstr "¿Interesado en Tu Ciudad?"
-
-msgid "SearchCPD's codebase is designed to be adapted for other municipalities. If you're interested in deploying a similar tool in your city, reach out through GitHub."
-msgstr "El código de SearchCPD está diseñado para adaptarse a otros municipios. Si te interesa implementar una herramienta similar en tu ciudad, comunícate a través de GitHub."
-
-# ── Donate page ──────────────────────────────────────────────────────
-msgid "Support SearchCPD"
-msgstr "Apoya SearchCPD"
-
-msgid "A community-funded, open-source civic accountability project"
-msgstr "Un proyecto de rendición de cuentas cívicas de código abierto financiado por la comunidad"
-
-msgid "Help Fund This Project Directly"
-msgstr "Ayuda a Financiar Este Proyecto Directamente"
-
-msgid "Keep the servers running and this platform free, independent, and growing."
-msgstr "Mantén los servidores funcionando y esta plataforma gratuita, independiente y en crecimiento."
-
-msgid "One-time"
-msgstr "Una vez"
-
-msgid "Monthly"
-msgstr "Mensual"
-
-msgid "Choose an amount"
-msgstr "Elige un monto"
-
-msgid "one-time"
-msgstr "única vez"
-
-msgid "Email"
-msgstr "Correo electrónico"
-
-msgid "Nickname"
-msgstr "Apodo"
-
-msgid "optional"
-msgstr "opcional"
-
-msgid "Anonymous"
-msgstr "Anónimo"
-
-msgid "Card details"
-msgstr "Datos de la tarjeta"
-
-msgid "Donate Now"
-msgstr "Donar Ahora"
-
-msgid "Start Monthly Donation"
-msgstr "Iniciar Donación Mensual"
-
-msgid "Processing…"
-msgstr "Procesando…"
-
-msgid "/mo"
-msgstr "/mes"
-
-msgid "Payments processed securely by Stripe. We never store your card details."
-msgstr "Pagos procesados de forma segura por Stripe. Nunca almacenamos los datos de tu tarjeta."
-
-msgid "SearchCPD is a nonpartisan, community-funded project."
-msgstr "SearchCPD es un proyecto no partidista financiado por la comunidad."
-
-# ── Officers rated ───────────────────────────────────────────────────
-msgid "Community-Rated Officers"
-msgstr "Oficiales Evaluados por la Comunidad"
-
-msgid "%(total)s officer rated by the community &mdash; ordered by most reviewed"
-msgid_plural "%(total)s officers rated by the community &mdash; ordered by most reviewed"
-msgstr[0] "%(total)s oficial evaluado por la comunidad &mdash; ordenado por más reseñado"
-msgstr[1] "%(total)s oficiales evaluados por la comunidad &mdash; ordenados por más reseñados"
-
-msgid "No officers have been rated yet. Be the first to submit a review."
-msgstr "Aún no se han evaluado oficiales. Sé el primero en enviar una reseña."
-
-msgid "First"
-msgstr "Primera"
-
-msgid "Previous"
-msgstr "Anterior"
-
-msgid "Next"
-msgstr "Siguiente"
-
-msgid "Last"
-msgstr "Última"
-
-msgid "Page %(num)s of %(total_pages)s &mdash; %(total)s total officers"
-msgstr "Página %(num)s de %(total_pages)s &mdash; %(total)s oficiales en total"
-
-msgid "No Rated Officers Yet"
-msgstr "Aún No Hay Oficiales Evaluados"
-
-msgid "Community reviews haven't been submitted yet. Search for an officer and leave the first rating."
-msgstr "Aún no se han enviado reseñas comunitarias. Busca un oficial y deja la primera calificación."
-
-msgid "Search Officers"
-msgstr "Buscar Oficiales"
-
 # ── Success page ─────────────────────────────────────────────────────
+#: apps/search/templates/search/success.html:11
 msgid "Thank you!"
 msgstr "¡Gracias!"
 
-msgid "Your <strong>${%(amt)s}/month</strong> recurring donation is active."
+#: apps/search/templates/search/success.html:13
+#, python-format
+msgid "Your <strong>$%(amt)s/month</strong> recurring donation is active."
 msgstr "Tu donación recurrente de <strong>$%(amt)s/mes</strong> está activa."
 
-msgid "You'll be billed monthly. You can cancel anytime by contacting us. Thank you for being an ongoing supporter."
-msgstr "Se te cobrará mensualmente. Puedes cancelar en cualquier momento contactándonos. Gracias por ser un colaborador continuo."
+#: apps/search/templates/search/success.html:15
+msgid ""
+"You'll be billed monthly. You can cancel anytime by contacting us. Thank you "
+"for being an ongoing supporter."
+msgstr ""
+"Se te cobrará mensualmente. Puedes cancelar en cualquier momento "
+"contactándonos. Gracias por ser un colaborador continuo."
 
-msgid "Your <strong>${%(amt)s}</strong> contribution means a lot."
+#: apps/search/templates/search/success.html:18
+#, python-format
+msgid "Your <strong>$%(amt)s</strong> contribution means a lot."
 msgstr "Tu contribución de <strong>$%(amt)s</strong> significa mucho."
 
-msgid "You're helping keep this platform free, independent, and fighting for accountability in Chicago."
-msgstr "Estás ayudando a mantener esta plataforma gratuita, independiente y luchando por la rendición de cuentas en Chicago."
+#: apps/search/templates/search/success.html:20
+msgid ""
+"You're helping keep this platform free, independent, and fighting for "
+"accountability in Chicago."
+msgstr ""
+"Estás ayudando a mantener esta plataforma gratuita, independiente y luchando "
+"por la rendición de cuentas en Chicago."
 
+#: apps/search/templates/search/success.html:24
 msgid "Back to Search"
 msgstr "Volver a Buscar"
 
-# ── Modals ───────────────────────────────────────────────────────────
-msgid "Learn more about SearchCPD"
-msgstr "Más información sobre SearchCPD"
+#: apps/search/templates/search/view.html:54
+msgid "out of 10"
+msgstr "de 10"
 
-msgid "About this platform"
-msgstr "Acerca de esta plataforma"
+#: apps/search/templates/search/view.html:58
+msgid "Community"
+msgstr "Comunidad"
 
-msgid "A Civic Accountability Platform"
-msgstr "Una Plataforma de Rendición de Cuentas Cívicas"
+#: apps/search/templates/search/view.html:63
+msgid "Badge Number"
+msgstr "Número de Placa"
 
-msgid "Built for Chicago residents, community organizations, and city officials"
-msgstr "Creada para residentes de Chicago, organizaciones comunitarias y funcionarios de la ciudad"
+#: apps/search/templates/search/view.html:65
+msgid "CPD Unit"
+msgstr "Unidad CPD"
 
-msgid "Close"
-msgstr "Cerrar"
+#: apps/search/templates/search/view.html:80
+msgid "Submit a Community Review"
+msgstr "Enviar una Reseña Comunitaria"
 
-msgid "<strong>SearchCPD</strong> is a free, public-interest tool that gives Chicago residents transparent access to Chicago Police Department officer records — including complaint histories, disciplinary data, and community ratings."
-msgstr "<strong>SearchCPD</strong> es una herramienta gratuita de interés público que brinda a los residentes de Chicago acceso transparente a los registros de oficiales del Departamento de Policía de Chicago — incluyendo historiales de quejas, datos disciplinarios y calificaciones comunitarias."
+#: apps/search/templates/search/view.html:82
+msgid ""
+"Reviews are anonymous. Please describe your direct experience factually and "
+"respectfully."
+msgstr ""
+"Las reseñas son anónimas. Por favor describe tu experiencia directa de "
+"manera objetiva y respetuosa."
 
-msgid "In 2017, the U.S. Department of Justice found that the CPD engaged in a <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\" target=\"_blank\" rel=\"noopener\">pattern of unconstitutional conduct</a> that disproportionately harmed Black and Latino communities. Accountability requires information — and information should be accessible to everyone, not just attorneys and journalists."
-msgstr "En 2017, el Departamento de Justicia de EE. UU. determinó que el CPD incurrió en un <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\" target=\"_blank\" rel=\"noopener\">patrón de conducta inconstitucional</a> que afectó desproporcionadamente a las comunidades negras y latinas. La rendición de cuentas requiere información — y la información debe ser accesible para todos, no solo para abogados y periodistas."
+#: apps/search/templates/search/view.html:86
+msgid "Community Guidelines"
+msgstr "Pautas Comunitarias"
 
-msgid "Transparency"
-msgstr "Transparencia"
+#: apps/search/templates/search/view.html:87
+msgid ""
+"Reviews must describe a firsthand interaction. Be factual, specific, and "
+"professional. Personal attacks, profanity, and unverifiable claims are "
+"rejected automatically. This platform exists to collect clear, transparent, "
+"and responsible public data."
+msgstr ""
+"Las reseñas deben describir una interacción de primera mano. Sé objetivo, "
+"específico y profesional. Los ataques personales, el lenguaje vulgar y las "
+"afirmaciones no verificables se rechazan automáticamente. Esta plataforma "
+"existe para recopilar datos públicos claros, transparentes y responsables."
 
-msgid "Search any CPD officer by badge number or name and view their public record in seconds."
-msgstr "Busca a cualquier oficial del CPD por número de placa o nombre y ve su registro público en segundos."
+#: apps/search/templates/search/view.html:95
+msgid "Title"
+msgstr "Título"
 
-msgid "Community Voice"
-msgstr "Voz Comunitaria"
+#: apps/search/templates/search/view.html:98
+msgid "e.g. Traffic stop on Ashland Ave, July 2024"
+msgstr "ej. Parada de tráfico en Ashland Ave, julio 2024"
 
-msgid "Residents can submit anonymous complaints and ratings, creating a real-time accountability signal."
-msgstr "Los residentes pueden enviar quejas y calificaciones anónimas, creando una señal de rendición de cuentas en tiempo real."
+#: apps/search/templates/search/view.html:103
+msgid "Your Account"
+msgstr "Tu Relato"
 
-msgid "Data-Driven Reform"
-msgstr "Reforma Basada en Datos"
+#: apps/search/templates/search/view.html:107
+msgid ""
+"Describe the interaction: when, where, what happened, and how the officer "
+"conducted themselves."
+msgstr ""
+"Describe la interacción: cuándo, dónde, qué ocurrió y cómo se comportó el "
+"oficial."
 
-msgid "Algorithmic risk scoring helps identify officers with patterns of misconduct before incidents escalate."
-msgstr "La puntuación de riesgo algorítmico ayuda a identificar oficiales con patrones de mala conducta antes de que los incidentes escalen."
+#: apps/search/templates/search/view.html:112
+msgid "Officer Rating"
+msgstr "Calificación del Oficial"
 
-msgid "SearchCPD is a nonpartisan, community-funded project. If this platform is useful to you, please consider supporting it so we can keep it free and independent."
-msgstr "SearchCPD es un proyecto no partidista financiado por la comunidad. Si esta plataforma te es útil, considera apoyarla para que podamos mantenerla gratuita e independiente."
+#: apps/search/templates/search/view.html:113
+msgid "1 = very poor conduct"
+msgstr "1 = conducta muy deficiente"
+
+#: apps/search/templates/search/view.html:113
+msgid "10 = exemplary conduct"
+msgstr "10 = conducta ejemplar"
+
+#: apps/search/templates/search/view.html:128
+msgid "Submit Review"
+msgstr "Enviar Reseña"
+
+#: apps/search/templates/search/view.html:130
+msgid ""
+"By submitting, you confirm this account is truthful to the best of your "
+"knowledge."
+msgstr ""
+"Al enviar, confirmas que este relato es verídico según tu mejor conocimiento."
+
+#: apps/search/templates/search/view.html:139
+#, python-format
+msgid "Community Reviews (%(count)s)"
+msgstr "Reseñas Comunitarias (%(count)s)"
+
+#: apps/search/templates/search/view.html:169
+msgid "No reviews yet. Be the first to submit one above."
+msgstr "Aún no hay reseñas. Sé el primero en enviar una arriba."
 
 # ── Views (flash messages) ───────────────────────────────────────────
+#: apps/search/views.py:153
 msgid "Please enter a badge number or officer name."
 msgstr "Por favor ingresa un número de placa o nombre de oficial."
 
+#: apps/search/views.py:188
+#, python-format
 msgid "No officer found matching \"%(q)s\". Try a badge number or last name."
-msgstr "No se encontró ningún oficial que coincida con \"%(q)s\". Intenta con un número de placa o apellido."
+msgstr ""
+"No se encontró ningún oficial que coincida con \"%(q)s\". Intenta con un "
+"número de placa o apellido."
 
-msgid "Your review contains language that doesn't meet our community guidelines. Please revise and resubmit."
-msgstr "Tu reseña contiene lenguaje que no cumple con nuestras pautas comunitarias. Por favor revísala y envíala nuevamente."
+#: apps/search/views.py:211
+msgid ""
+"Your review contains language that doesn't meet our community guidelines. "
+"Please revise and resubmit."
+msgstr ""
+"Tu reseña contiene lenguaje que no cumple con nuestras pautas comunitarias. "
+"Por favor revísala y envíala nuevamente."
 
+#: apps/search/views.py:215
 msgid "Please include both a title and a description for your review."
 msgstr "Por favor incluye tanto un título como una descripción para tu reseña."
 
+#: apps/search/views.py:224
 msgid "Thank you. Your review has been submitted."
 msgstr "Gracias. Tu reseña ha sido enviada."
+
+#: pd_env/lib/python3.12/site-packages/django/contrib/messages/apps.py:7
+msgid "Messages"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/contrib/sitemaps/apps.py:7
+msgid "Site Maps"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/contrib/staticfiles/apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/contrib/syndication/apps.py:7
+msgid "Syndication"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/paginator.py:45
+msgid "That page number is not an integer"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/paginator.py:47
+msgid "That page number is less than 1"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/paginator.py:52
+msgid "That page contains no results"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:32
+msgid "Enter a valid value."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:103
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:659
+msgid "Enter a valid URL."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:155
+msgid "Enter a valid integer."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:166
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:240
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:247
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:256
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:276
+msgid "Enter a valid IPv4 address."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:261
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:277
+msgid "Enter a valid IPv6 address."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:271
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:275
+msgid "Enter a valid IPv4 or IPv6 address."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:305
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:311
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:343
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:352
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:362
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:377
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:396
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:291
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:326
+msgid "Enter a number."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:398
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:403
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:408
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:470
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/core/validators.py:522
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/base.py:1181
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:759
+msgid "and"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/base.py:1183
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:104
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:105
+msgid "This field cannot be null."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:106
+msgid "This field cannot be blank."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:107
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or 'month'.
+#. Eg: "Title must be unique for pub_date year"
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:111
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:130
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:937
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:938
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:940
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:981
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1045
+msgid "Comma-separated integers"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1094
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1096
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1239
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1099
+msgid "Date (without time)"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1237
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[."
+"uuuuuu]][TZ] format."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1241
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1245
+msgid "Date (with time)"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1393
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1395
+msgid "Decimal number"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1534
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[."
+"uuuuuu] format."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1537
+msgid "Duration"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1587
+msgid "Email address"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1610
+msgid "File path"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1676
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1678
+msgid "Floating point number"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1716
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1718
+msgid "Integer"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1801
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1817
+msgid "IPv4 address"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1848
+msgid "IP address"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1928
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1929
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1931
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1966
+msgid "Positive integer"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1979
+msgid "Positive small integer"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1993
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2025
+msgid "Small integer"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2032
+msgid "Text"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2060
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2062
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2065
+msgid "Time"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2191
+msgid "URL"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2213
+msgid "Raw binary data"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2278
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2280
+msgid "Universally unique identifier"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/files.py:221
+msgid "File"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/files.py:360
+msgid "Image"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/related.py:778
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r does not exist."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/related.py:780
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/related.py:1012
+msgid "One-to-one relationship"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/related.py:1066
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/related.py:1067
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/db/models/fields/related.py:1109
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to the label
+#: pd_env/lib/python3.12/site-packages/django/forms/boundfield.py:149
+msgid ":?.!"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:53
+msgid "This field is required."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:246
+msgid "Enter a whole number."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:397
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:1127
+msgid "Enter a valid date."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:421
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:1128
+msgid "Enter a valid time."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:443
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:472
+msgid "Enter a valid duration."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:473
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:533
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:534
+msgid "No file was submitted."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:535
+msgid "The submitted file is empty."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:537
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:540
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:601
+#: pd_env/lib/python3.12/site-packages/sorl/thumbnail/fields.py:42
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:763
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:853
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:1275
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:854
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:969
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:1274
+msgid "Enter a list of values."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:970
+msgid "Enter a complete value."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/fields.py:1186
+msgid "Enter a valid UUID."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: pd_env/lib/python3.12/site-packages/django/forms/forms.py:81
+msgid ":"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/forms.py:207
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/formsets.py:93
+msgid "ManagementForm data is missing or has been tampered with"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/formsets.py:345
+#, python-format
+msgid "Please submit %d or fewer forms."
+msgid_plural "Please submit %d or fewer forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/formsets.py:352
+#, python-format
+msgid "Please submit %d or more forms."
+msgid_plural "Please submit %d or more forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/formsets.py:379
+#: pd_env/lib/python3.12/site-packages/django/forms/formsets.py:386
+msgid "Order"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/formsets.py:391
+msgid "Delete"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:754
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:758
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:764
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:773
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:1094
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:1161
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/models.py:1277
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/utils.py:162
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/widgets.py:395
+msgid "Clear"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/widgets.py:396
+msgid "Currently"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/widgets.py:397
+msgid "Change"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/widgets.py:709
+msgid "Unknown"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/widgets.py:710
+msgid "Yes"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/forms/widgets.py:711
+msgid "No"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:788
+msgid "yes,no,maybe"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:817
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:834
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:836
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:838
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:840
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:842
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/template/defaultfilters.py:844
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dateformat.py:62
+msgid "p.m."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dateformat.py:63
+msgid "a.m."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dateformat.py:68
+msgid "PM"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dateformat.py:69
+msgid "AM"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dateformat.py:150
+msgid "midnight"
+msgstr "medianoche"
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dateformat.py:152
+msgid "noon"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:6
+msgid "Monday"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:6
+msgid "Tuesday"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:6
+msgid "Wednesday"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:6
+msgid "Thursday"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:6
+msgid "Friday"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:7
+msgid "Saturday"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:7
+msgid "Sunday"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:10
+msgid "Mon"
+msgstr "Lun"
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:10
+msgid "Tue"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:10
+msgid "Wed"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:10
+msgid "Thu"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:10
+msgid "Fri"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:11
+msgid "Sat"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:11
+msgid "Sun"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:14
+msgid "January"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:14
+msgid "February"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:14
+msgid "March"
+msgstr "Marzo"
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:14
+msgid "April"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:14
+msgid "May"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:14
+msgid "June"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:15
+msgid "July"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:15
+msgid "August"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:15
+msgid "September"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:15
+msgid "October"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:15
+msgid "November"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:16
+msgid "December"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:19
+msgid "jan"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:19
+msgid "feb"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:19
+msgid "mar"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:19
+msgid "apr"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:19
+msgid "may"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:19
+msgid "jun"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:20
+msgid "jul"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:20
+msgid "aug"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:20
+msgid "sep"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:20
+msgid "oct"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:20
+msgid "nov"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:20
+msgid "dec"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:23
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:24
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:25
+msgctxt "abbrev. month"
+msgid "March"
+msgstr "Buscar"
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:26
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:27
+msgctxt "abbrev. month"
+msgid "May"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:28
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:29
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:30
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:31
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:32
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:33
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:34
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:37
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:38
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:39
+msgctxt "alt. month"
+msgid "March"
+msgstr "Buscar"
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:40
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:41
+msgctxt "alt. month"
+msgid "May"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:42
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:43
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:44
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:45
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:46
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:47
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/dates.py:48
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/ipv6.py:8
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/text.py:69
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/text.py:235
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: pd_env/lib/python3.12/site-packages/django/utils/text.py:254
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:83
+msgid ", "
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:9
+#, python-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:10
+#, python-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:11
+#, python-format
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:12
+#, python-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:13
+#, python-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:14
+#, python-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pd_env/lib/python3.12/site-packages/django/utils/timesince.py:72
+msgid "0 minutes"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:110
+msgid "Forbidden"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:111
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:115
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your Web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:120
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:124
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:132
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:137
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/csrf.py:142
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:41
+msgid "No year specified"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:61
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:111
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:208
+msgid "Date out of range"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:90
+msgid "No month specified"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:142
+msgid "No day specified"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:188
+msgid "No week specified"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:338
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:367
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:589
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because %(class_name)s."
+"allow_future is False."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/dates.py:623
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/detail.py:54
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/list.py:67
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/list.py:72
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/generic/list.py:154
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/static.py:40
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/static.py:42
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/static.py:80
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:7
+msgid "Django: the Web framework for perfectionists with deadlines."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:346
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:368
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:369
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:384
+msgid "Django Documentation"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:385
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:396
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:397
+msgid "Get started with Django"
+msgstr ""
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:408
+msgid "Django Community"
+msgstr "Comunidad de Django"
+
+#: pd_env/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:409
+msgid "Connect, get help, or contribute"
+msgstr ""
