@@ -58,17 +58,18 @@
     </footer>
 
     <!-- Floating language toggle -->
+    {% get_current_language as current_lang %}
     <form id="lang-toggle-form" action="{% url 'set_language' %}" method="post" style="display:none;">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.path }}">
         <input type="hidden" id="lang-toggle-input" name="language" value="">
     </form>
     <button id="lang-toggle-btn" type="button" aria-label="Toggle language / Cambiar idioma">
-        {% if LANGUAGE_CODE == 'es' %}EN{% else %}ES{% endif %}
+        {% if current_lang == 'es' %}EN{% else %}ES{% endif %}
     </button>
     <script>
     (function () {
-        var currentLang = '{{ LANGUAGE_CODE }}';
+        var currentLang = '{{ current_lang }}';
         var nextLang    = currentLang === 'es' ? 'en' : 'es';
         document.getElementById('lang-toggle-btn').addEventListener('click', function () {
             document.getElementById('lang-toggle-input').value = nextLang;
