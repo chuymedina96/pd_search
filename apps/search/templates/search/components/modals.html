@@ -1,12 +1,13 @@
+{% load i18n %}
 <!-- Floating "About" trigger button -->
 <button
   id="learn-more-btn"
   type="button"
   data-toggle="modal"
   data-target="#aboutModal"
-  aria-label="Learn more about SearchCPD"
+  aria-label="{% trans 'Learn more about SearchCPD' %}"
 >
-  About this platform
+  {% trans "About this platform" %}
 </button>
 
 <!-- About / Accountability modal -->
@@ -15,50 +16,50 @@
     <div class="modal-content about-modal-content">
       <div class="modal-header about-modal-header">
         <div>
-          <h4 class="modal-title mb-1" id="aboutModalTitle">A Civic Accountability Platform</h4>
-          <p class="text-muted mb-0" style="font-size:0.85rem;">Built for Chicago residents, community organizations, and city officials</p>
+          <h4 class="modal-title mb-1" id="aboutModalTitle">{% trans "A Civic Accountability Platform" %}</h4>
+          <p class="text-muted mb-0" style="font-size:0.85rem;">{% trans "Built for Chicago residents, community organizations, and city officials" %}</p>
         </div>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans 'Close' %}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body about-modal-body">
         <p>
-          <strong>SearchCPD</strong> is a free, public-interest tool that gives Chicago residents transparent access to Chicago Police Department officer records — including complaint histories, disciplinary data, and community ratings.
+          {% blocktrans %}<strong>SearchCPD</strong> is a free, public-interest tool that gives Chicago residents transparent access to Chicago Police Department officer records — including complaint histories, disciplinary data, and community ratings.{% endblocktrans %}
         </p>
         <p>
-          In 2017, the U.S. Department of Justice found that the CPD engaged in a <a href="https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html" target="_blank" rel="noopener">pattern of unconstitutional conduct</a> that disproportionately harmed Black and Latino communities. Accountability requires information — and information should be accessible to everyone, not just attorneys and journalists.
+          {% blocktrans %}In 2017, the U.S. Department of Justice found that the CPD engaged in a <a href="https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html" target="_blank" rel="noopener">pattern of unconstitutional conduct</a> that disproportionately harmed Black and Latino communities. Accountability requires information — and information should be accessible to everyone, not just attorneys and journalists.{% endblocktrans %}
         </p>
         <div class="row about-pillars mt-3">
           <div class="col-md-4 mb-3">
             <div class="about-pillar">
               <span class="about-pillar-icon">&#9741;</span>
-              <h6>Transparency</h6>
-              <p>Search any CPD officer by badge number or name and view their public record in seconds.</p>
+              <h6>{% trans "Transparency" %}</h6>
+              <p>{% trans "Search any CPD officer by badge number or name and view their public record in seconds." %}</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">
             <div class="about-pillar">
               <span class="about-pillar-icon">&#128172;</span>
-              <h6>Community Voice</h6>
-              <p>Residents can submit anonymous complaints and ratings, creating a real-time accountability signal.</p>
+              <h6>{% trans "Community Voice" %}</h6>
+              <p>{% trans "Residents can submit anonymous complaints and ratings, creating a real-time accountability signal." %}</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">
             <div class="about-pillar">
               <span class="about-pillar-icon">&#128200;</span>
-              <h6>Data-Driven Reform</h6>
-              <p>Algorithmic risk scoring helps identify officers with patterns of misconduct before incidents escalate.</p>
+              <h6>{% trans "Data-Driven Reform" %}</h6>
+              <p>{% trans "Algorithmic risk scoring helps identify officers with patterns of misconduct before incidents escalate." %}</p>
             </div>
           </div>
         </div>
         <p class="mt-2 mb-0" style="font-size:0.88rem; color:#555;">
-          SearchCPD is a nonpartisan, community-funded project. If this platform is useful to you, please consider supporting it so we can keep it free and independent.
+          {% trans "SearchCPD is a nonpartisan, community-funded project. If this platform is useful to you, please consider supporting it so we can keep it free and independent." %}
         </p>
       </div>
       <div class="modal-footer about-modal-footer">
-        <a href="{% url 'donate' %}" class="btn btn-cpd-red">Support the Project</a>
-        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Close</button>
+        <a href="{% url 'donate' %}" class="btn btn-cpd-red">{% trans "Support the Project" %}</a>
+        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">{% trans "Close" %}</button>
       </div>
     </div>
   </div>

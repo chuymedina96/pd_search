@@ -8,6 +8,7 @@ import os
 from django.urls import reverse
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count
+from django.utils.translation import gettext as _
 
 import stripe
 from django.conf import settings as django_settings
@@ -149,7 +150,7 @@ def searchresult(request):
     q = request.POST.get('q', '').strip()
 
     if not q:
-        messages.error(request, "Please enter a badge number or officer name.")
+        messages.error(request, _("Please enter a badge number or officer name."))
         return redirect("/")
 
     # Try exact badge match first — get() hits once; MultipleObjectsReturned falls through to name search
@@ -184,7 +185,7 @@ def searchresult(request):
             "title": f'Results for "{q}"',
         })
 
-    messages.error(request, f'No officer found matching "{q}". Try a badge number or last name.')
+    messages.error(request, _('No officer found matching "%(q)s". Try a badge number or last name.') % {'q': q})
     return redirect("/")
 
 
@@ -207,11 +208,11 @@ def postreview(request):
     text       = request.POST.get('message', '').strip()
 
     if profanity.contains_profanity(title) or profanity.contains_profanity(text):
-        messages.error(request, "Your review contains language that doesn't meet our community guidelines. Please revise and resubmit.")
+        messages.error(request, _("Your review contains language that doesn't meet our community guidelines. Please revise and resubmit."))
         return redirect(f"/officers/{officer_id}")
 
     if not title or not text:
-        messages.error(request, "Please include both a title and a description for your review.")
+        messages.error(request, _("Please include both a title and a description for your review."))
         return redirect(f"/officers/{officer_id}")
 
     Review.objects.create(
@@ -220,7 +221,7 @@ def postreview(request):
         rating=request.POST.get('rating', 5),
         officer=get_object_or_404(Officer, id=officer_id),
     )
-    messages.success(request, "Thank you. Your review has been submitted.")
+    messages.success(request, _("Thank you. Your review has been submitted."))
     return redirect(f"/officers/{officer_id}")
 
 

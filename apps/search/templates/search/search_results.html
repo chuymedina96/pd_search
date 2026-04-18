@@ -1,22 +1,22 @@
 {% extends 'search/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block content %}
 
 <div class="results-hero">
   <div class="container py-4">
-    <h2 class="text-white mb-1">Search Results</h2>
+    <h2 class="text-white mb-1">{% trans "Search Results" %}</h2>
     <p class="text-white-50 mb-3">
       {% if capped %}
-        Showing 100 of {{ total }} officers matching <strong>"{{ query }}"</strong> &mdash; try a more specific name to narrow results.
+        {% blocktrans with total=total query=query %}Showing 100 of {{ total }} officers matching <strong>"{{ query }}"</strong> &mdash; try a more specific name to narrow results.{% endblocktrans %}
       {% else %}
-        {{ total }} officer{% if total != 1 %}s{% endif %} found for <strong>"{{ query }}"</strong>
+        {% blocktrans count total=total with query=query %}{{ total }} officer found for <strong>"{{ query }}"</strong>{% plural %}{{ total }} officers found for <strong>"{{ query }}"</strong>{% endblocktrans %}
       {% endif %}
     </p>
     <form action="/searchresult" method="POST" class="d-flex" style="max-width:540px">
       {% csrf_token %}
       <input type="text" class="form-control search-slt" name="q"
-             placeholder="Search badge # or officer name" value="{{ query }}">
-      <button type="submit" class="btn btn-cpd-red wrn-btn ml-1" style="width:120px">Search</button>
+             placeholder="{% trans 'Search badge # or officer name' %}" value="{{ query }}">
+      <button type="submit" class="btn btn-cpd-red wrn-btn ml-1" style="width:120px">{% trans "Search" %}</button>
     </form>
   </div>
 </div>
@@ -24,7 +24,7 @@
 <div class="container py-4">
   {% if capped %}
   <div class="alert alert-warning" role="alert">
-    <strong>Too many results.</strong> Try adding a first name or full name to narrow it down — e.g. <em>"John Smith"</em>.
+    <strong>{% trans "Too many results." %}</strong> {% blocktrans %}Try adding a first name or full name to narrow it down — e.g. <em>"John Smith"</em>.{% endblocktrans %}
   </div>
   {% endif %}
 
@@ -32,10 +32,10 @@
     <table class="table table-hover results-table">
       <thead>
         <tr>
-          <th>Badge #</th>
-          <th>Name</th>
-          <th>Rank</th>
-          <th>Unit</th>
+          <th>{% trans "Badge #" %}</th>
+          <th>{% trans "Name" %}</th>
+          <th>{% trans "Rank" %}</th>
+          <th>{% trans "Unit" %}</th>
           <th></th>
         </tr>
       </thead>
@@ -51,7 +51,7 @@
           <td>{{ officer.rank }}</td>
           <td>{{ officer.unit }}</td>
           <td>
-            <a href="/officers/{{ officer.id }}/" class="btn btn-sm btn-cpd-blue">View Record</a>
+            <a href="/officers/{{ officer.id }}/" class="btn btn-sm btn-cpd-blue">{% trans "View Record" %}</a>
           </td>
         </tr>
         {% endfor %}
@@ -60,7 +60,7 @@
   </div>
 
   <p class="text-muted" style="font-size:0.82rem;">
-    Search by last name, first name, full name, or badge number.
+    {% trans "Search by last name, first name, full name, or badge number." %}
   </p>
 </div>
 

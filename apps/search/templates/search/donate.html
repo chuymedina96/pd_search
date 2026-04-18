@@ -1,11 +1,11 @@
 {% extends 'search/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block content %}
 
 <div class="results-hero">
   <div class="container py-4">
-    <h2 class="text-white mb-1">Support SearchCPD</h2>
-    <p class="text-white-50 mb-0">A community-funded, open-source civic accountability project</p>
+    <h2 class="text-white mb-1">{% trans "Support SearchCPD" %}</h2>
+    <p class="text-white-50 mb-0">{% trans "A community-funded, open-source civic accountability project" %}</p>
   </div>
 </div>
 
@@ -17,9 +17,9 @@
         <div class="donate-card-header">
           <img src="{% static 'search/media/cpdp.png' %}" alt="SearchCPD" class="donate-logo">
           <div>
-            <h4 class="mb-0">Help Fund This Project Directly</h4>
+            <h4 class="mb-0">{% trans "Help Fund This Project Directly" %}</h4>
             <p class="mb-0 mt-1" style="font-size:0.88rem; opacity:0.85;">
-              Keep the servers running and this platform free, independent, and growing.
+              {% trans "Keep the servers running and this platform free, independent, and growing." %}
             </p>
           </div>
         </div>
@@ -35,8 +35,8 @@
 
           <!-- Frequency toggle -->
           <div class="donate-toggle" id="freq-toggle">
-            <div class="donate-toggle-btn active" data-freq="once">One-time</div>
-            <div class="donate-toggle-btn monthly" data-freq="monthly">Monthly</div>
+            <div class="donate-toggle-btn active" data-freq="once">{% trans "One-time" %}</div>
+            <div class="donate-toggle-btn monthly" data-freq="monthly">{% trans "Monthly" %}</div>
           </div>
 
           <form id="payment-form" method="post">
@@ -44,71 +44,76 @@
             <input type="hidden" id="freq-input" name="frequency" value="once">
 
             <div class="form-group">
-              <label class="donate-label">Choose an amount</label>
+              <label class="donate-label">{% trans "Choose an amount" %}</label>
               <div class="donate-amounts">
                 <label class="donate-amount-option">
                   <input type="radio" name="amount" value="5">
                   <span>$5</span>
-                  <small class="freq-label">one-time</small>
+                  <small class="freq-label">{% trans "one-time" %}</small>
                 </label>
                 <label class="donate-amount-option">
                   <input type="radio" name="amount" value="10">
                   <span>$10</span>
-                  <small class="freq-label">one-time</small>
+                  <small class="freq-label">{% trans "one-time" %}</small>
                 </label>
                 <label class="donate-amount-option">
                   <input type="radio" name="amount" value="25" checked>
                   <span>$25</span>
-                  <small class="freq-label">one-time</small>
+                  <small class="freq-label">{% trans "one-time" %}</small>
                 </label>
                 <label class="donate-amount-option">
                   <input type="radio" name="amount" value="50">
                   <span>$50</span>
-                  <small class="freq-label">one-time</small>
+                  <small class="freq-label">{% trans "one-time" %}</small>
                 </label>
                 <label class="donate-amount-option">
                   <input type="radio" name="amount" value="100">
                   <span>$100</span>
-                  <small class="freq-label">one-time</small>
+                  <small class="freq-label">{% trans "one-time" %}</small>
                 </label>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group col-md-6">
-                <label class="donate-label" for="donate-email">Email</label>
+                <label class="donate-label" for="donate-email">{% trans "Email" %}</label>
                 <input type="email" id="donate-email" name="email"
                        class="form-control donate-input" placeholder="you@example.com" required>
               </div>
               <div class="form-group col-md-6">
                 <label class="donate-label" for="donate-nickname">
-                  Nickname <span class="text-muted" style="font-weight:400;">(optional)</span>
+                  {% trans "Nickname" %} <span class="text-muted" style="font-weight:400;">({% trans "optional" %})</span>
                 </label>
                 <input type="text" id="donate-nickname" name="nickname"
-                       class="form-control donate-input" placeholder="Anonymous">
+                       class="form-control donate-input" placeholder="{% trans 'Anonymous' %}">
               </div>
             </div>
 
             <div class="form-group">
-              <label class="donate-label">Card details</label>
+              <label class="donate-label">{% trans "Card details" %}</label>
               <div id="card-element" class="donate-stripe-element"></div>
               <div id="card-errors" class="donate-card-errors" role="alert"></div>
             </div>
 
-            <button type="submit" id="submit-btn" class="btn btn-cpd-red btn-block donate-submit">
-              Donate Now
+            <button type="submit" id="submit-btn" class="btn btn-cpd-red btn-block donate-submit"
+                    data-donate-now="{% trans 'Donate Now' %}"
+                    data-start-monthly="{% trans 'Start Monthly Donation' %}"
+                    data-processing="{% trans 'Processing…' %}"
+                    data-mo-label="{% trans '/mo' %}"
+                    data-once-label="{% trans 'one-time' %}">
+              {% trans "Donate Now" %}
             </button>
 
             <p class="donate-secure-note">
-              &#128274; Payments processed securely by Stripe. We never store your card details.
+              &#128274; {% trans "Payments processed securely by Stripe. We never store your card details." %}
             </p>
           </form>
         </div>
       </div>
 
       <p class="text-center text-muted mt-4" style="font-size:0.82rem;">
-        SearchCPD is a nonpartisan, community-funded project.
-        <a href="https://github.com/YOUR_ORG/YOUR_REPO" target="_blank" rel="noopener">Contribute on GitHub</a>.
+        {% trans "SearchCPD is a nonpartisan, community-funded project." %}
+        <a href="https://github.com/YOUR_ORG/YOUR_REPO" target="_blank" rel="noopener">{% trans "Contribute on GitHub" %}</a>.
       </p>
 
     </div>
@@ -139,6 +144,11 @@
   var freq = 'once';
   var freqLabels = document.querySelectorAll('.freq-label');
   var submitBtn  = document.getElementById('submit-btn');
+  var moLabel    = submitBtn.dataset.moLabel;
+  var onceLabel  = submitBtn.dataset.onceLabel;
+  var donateNow  = submitBtn.dataset.donateNow;
+  var startMonthly = submitBtn.dataset.startMonthly;
+  var processing   = submitBtn.dataset.processing;
 
   document.querySelectorAll('.donate-toggle-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -151,9 +161,9 @@
 
       var isMonthly = freq === 'monthly';
       freqLabels.forEach(function (lbl) {
-        lbl.textContent = isMonthly ? '/mo' : 'one-time';
+        lbl.textContent = isMonthly ? moLabel : onceLabel;
       });
-      submitBtn.textContent = isMonthly ? 'Start Monthly Donation' : 'Donate Now';
+      submitBtn.textContent = isMonthly ? startMonthly : donateNow;
     });
   });
 
@@ -172,15 +182,14 @@
   document.getElementById('payment-form').addEventListener('submit', function (e) {
     e.preventDefault();
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Processing…';
+    submitBtn.textContent = processing;
 
     if (freq === 'monthly') {
-      /* Subscriptions need a PaymentMethod, not a token */
       stripe.createPaymentMethod({ type: 'card', card: card }).then(function (result) {
         if (result.error) {
           document.getElementById('card-errors').textContent = result.error.message;
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Start Monthly Donation';
+          submitBtn.textContent = startMonthly;
           return;
         }
         var form  = document.getElementById('payment-form');
@@ -197,7 +206,7 @@
         if (result.error) {
           document.getElementById('card-errors').textContent = result.error.message;
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Donate Now';
+          submitBtn.textContent = donateNow;
           return;
         }
         var form  = document.getElementById('payment-form');

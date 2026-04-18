@@ -19,8 +19,9 @@ from django.conf import settings
 from django.urls import path, include
 
 urlpatterns = [
+    path('i18n/', include('django.conf.urls.i18n')),
     path('admin/', admin.site.urls),
-    path("", include('apps.search.urls'))
+    path("", include('apps.search.urls')),
 ]
 
 if settings.DEBUG:

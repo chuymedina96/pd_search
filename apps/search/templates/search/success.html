@@ -1,5 +1,5 @@
 {% extends 'search/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block content %}
 
 <div class="container py-5">
@@ -8,20 +8,20 @@
       <div class="donate-card">
         <div class="donate-card-body py-5">
           <div style="font-size:3rem; line-height:1;">&#9989;</div>
-          <h3 class="mt-3 mb-2" style="color:var(--cpd-navy);">Thank you!</h3>
+          <h3 class="mt-3 mb-2" style="color:var(--cpd-navy);">{% trans "Thank you!" %}</h3>
           {% if "monthly" in amount %}
-            <p class="text-muted mb-1">Your <strong>${{ amount|cut:"-monthly" }}/month</strong> recurring donation is active.</p>
+            <p class="text-muted mb-1">{% blocktrans with amt=amount|cut:"-monthly" %}Your <strong>${{ amt }}/month</strong> recurring donation is active.{% endblocktrans %}</p>
             <p class="text-muted" style="font-size:0.9rem;">
-              You'll be billed monthly. You can cancel anytime by contacting us. Thank you for being an ongoing supporter.
+              {% trans "You'll be billed monthly. You can cancel anytime by contacting us. Thank you for being an ongoing supporter." %}
             </p>
           {% else %}
-            <p class="text-muted mb-1">Your <strong>${{ amount }}</strong> contribution means a lot.</p>
+            <p class="text-muted mb-1">{% blocktrans with amt=amount %}Your <strong>${{ amt }}</strong> contribution means a lot.{% endblocktrans %}</p>
             <p class="text-muted" style="font-size:0.9rem;">
-              You're helping keep this platform free, independent, and fighting for accountability in Chicago.
+              {% trans "You're helping keep this platform free, independent, and fighting for accountability in Chicago." %}
             </p>
           {% endif %}
           <hr>
-          <a href="{% url 'root' %}" class="btn btn-cpd-blue btn-block">Back to Search</a>
+          <a href="{% url 'root' %}" class="btn btn-cpd-blue btn-block">{% trans "Back to Search" %}</a>
         </div>
       </div>
     </div>

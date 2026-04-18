@@ -1,11 +1,11 @@
 {% extends 'search/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block content %}
 
 <div class="results-hero">
   <div class="container py-4">
-    <h2 class="text-white mb-1">About SearchCPD</h2>
-    <p class="text-white-50 mb-0">A civic technology project rooted in transparency and public accountability</p>
+    <h2 class="text-white mb-1">{% trans "About SearchCPD" %}</h2>
+    <p class="text-white-50 mb-0">{% trans "A civic technology project rooted in transparency and public accountability" %}</p>
   </div>
 </div>
 
@@ -13,85 +13,71 @@
   <div class="row">
 
     <div class="col-lg-7 mb-5 mb-lg-0">
-      <p class="about-eyebrow">Our Mission</p>
-      <h3 class="about-heading">Transparency as a civic right</h3>
+      <p class="about-eyebrow">{% trans "Our Mission" %}</p>
+      <h3 class="about-heading">{% trans "Transparency as a civic right" %}</h3>
       <p class="about-body">
-        SearchCPD is a free, open-source platform that gives Chicago residents direct access
-        to public Chicago Police Department records — including officer rosters, badge numbers,
-        unit assignments, and community-submitted reviews.
+        {% trans "SearchCPD is a free, open-source platform that gives Chicago residents direct access to public Chicago Police Department records — including officer rosters, badge numbers, unit assignments, and community-submitted reviews." %}
       </p>
       <p class="about-body">
-        We believe that access to public information is a cornerstone of a functioning democracy.
-        When residents can look up the officers who serve their communities, it creates a more
-        informed relationship between the public and law enforcement — one built on mutual
-        accountability rather than opacity.
+        {% trans "We believe that access to public information is a cornerstone of a functioning democracy. When residents can look up the officers who serve their communities, it creates a more informed relationship between the public and law enforcement — one built on mutual accountability rather than opacity." %}
       </p>
       <p class="about-body">
-        In 2017, the U.S. Department of Justice released a
+        {% blocktrans %}In 2017, the U.S. Department of Justice released a
         <a href="https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html"
            target="_blank" rel="noopener">report finding systemic issues</a>
         within the Chicago Police Department. SearchCPD was built in response to the clear need
-        for civilian tools that surface this kind of information in an accessible, structured way.
+        for civilian tools that surface this kind of information in an accessible, structured way.{% endblocktrans %}
       </p>
 
-      <p class="about-eyebrow mt-4">How It Works</p>
-      <h3 class="about-heading">Built on public data</h3>
+      <p class="about-eyebrow mt-4">{% trans "How It Works" %}</p>
+      <h3 class="about-heading">{% trans "Built on public data" %}</h3>
       <p class="about-body">
-        Officer records on SearchCPD are drawn from publicly available City of Chicago datasets.
-        Community members can supplement the record by submitting their own anonymous reviews —
-        describing their experiences, uploading supporting media, and providing a rating.
-        All submitted content is used to compute an aggregate community score per officer.
+        {% trans "Officer records on SearchCPD are drawn from publicly available City of Chicago datasets. Community members can supplement the record by submitting their own anonymous reviews — describing their experiences, uploading supporting media, and providing a rating. All submitted content is used to compute an aggregate community score per officer." %}
       </p>
       <p class="about-body">
-        Over time, this data supports pattern analysis that can help community organizations,
-        journalists, and city officials identify trends and take informed action.
+        {% trans "Over time, this data supports pattern analysis that can help community organizations, journalists, and city officials identify trends and take informed action." %}
       </p>
 
-      <p class="about-eyebrow mt-4">Who We Are</p>
-      <h3 class="about-heading">Community-funded, open source</h3>
+      <p class="about-eyebrow mt-4">{% trans "Who We Are" %}</p>
+      <h3 class="about-heading">{% trans "Community-funded, open source" %}</h3>
       <p class="about-body">
-        SearchCPD is an independent, nonpartisan project — not affiliated with any political
-        party, government agency, or advocacy group. It is sustained entirely by community
-        donations and volunteer contributions.
+        {% trans "SearchCPD is an independent, nonpartisan project — not affiliated with any political party, government agency, or advocacy group. It is sustained entirely by community donations and volunteer contributions." %}
       </p>
       <p class="about-body">
-        The codebase is publicly available. If you're a developer, designer, data scientist,
-        or researcher who believes in civic technology, we welcome your contributions.
+        {% trans "The codebase is publicly available. If you're a developer, designer, data scientist, or researcher who believes in civic technology, we welcome your contributions." %}
       </p>
       <div class="mt-4">
-        <a href="{% url 'donate' %}" class="btn btn-cpd-red mr-2">Support the Project</a>
+        <a href="{% url 'donate' %}" class="btn btn-cpd-red mr-2">{% trans "Support the Project" %}</a>
         <a href="https://github.com/YOUR_ORG/YOUR_REPO" target="_blank" rel="noopener"
-           class="btn btn-outline-secondary">&#9903; Contribute on GitHub</a>
+           class="btn btn-outline-secondary">&#9903; {% trans "Contribute on GitHub" %}</a>
       </div>
     </div>
 
     <div class="col-lg-4 offset-lg-1">
       <div class="about-sidebar-card">
-        <h6 class="about-sidebar-heading">What SearchCPD Is</h6>
+        <h6 class="about-sidebar-heading">{% trans "What SearchCPD Is" %}</h6>
         <ul class="about-checklist">
-          <li>A free public records search tool</li>
-          <li>A platform for anonymous community reviews</li>
-          <li>An open-source civic technology project</li>
-          <li>A resource for journalists, researchers, and residents</li>
+          <li>{% trans "A free public records search tool" %}</li>
+          <li>{% trans "A platform for anonymous community reviews" %}</li>
+          <li>{% trans "An open-source civic technology project" %}</li>
+          <li>{% trans "A resource for journalists, researchers, and residents" %}</li>
         </ul>
       </div>
 
       <div class="about-sidebar-card mt-3">
-        <h6 class="about-sidebar-heading">What SearchCPD Is Not</h6>
+        <h6 class="about-sidebar-heading">{% trans "What SearchCPD Is Not" %}</h6>
         <ul class="about-checklist about-checklist--muted">
-          <li>A law enforcement agency or legal authority</li>
-          <li>Affiliated with any government body</li>
-          <li>A substitute for legal counsel</li>
-          <li>A platform for harassment or personal attacks</li>
+          <li>{% trans "A law enforcement agency or legal authority" %}</li>
+          <li>{% trans "Affiliated with any government body" %}</li>
+          <li>{% trans "A substitute for legal counsel" %}</li>
+          <li>{% trans "A platform for harassment or personal attacks" %}</li>
         </ul>
       </div>
 
       <div class="about-sidebar-card mt-3">
-        <h6 class="about-sidebar-heading">Interested in Your City?</h6>
+        <h6 class="about-sidebar-heading">{% trans "Interested in Your City?" %}</h6>
         <p style="font-size:0.88rem; color:#555; margin:0;">
-          SearchCPD's codebase is designed to be adapted for other municipalities.
-          If you're interested in deploying a similar tool in your city,
-          reach out through GitHub.
+          {% trans "SearchCPD's codebase is designed to be adapted for other municipalities. If you're interested in deploying a similar tool in your city, reach out through GitHub." %}
         </p>
       </div>
     </div>

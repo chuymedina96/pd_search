@@ -1,6 +1,6 @@
 <!Doctype html>
-{% load static %}
-<html>
+{% load static i18n %}
+<html lang="{{ LANGUAGE_CODE }}">
     <head>
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122221634-2"></script>
@@ -35,27 +35,47 @@
                         <img src="{% static 'search/media/cpdp.png' %}" alt="SearchCPD" class="footer-logo">
                         <span>SearchCPD</span>
                     </a>
-                    <p class="footer-tagline">Civic accountability for Chicago.</p>
+                    <p class="footer-tagline">{% trans "Civic accountability for Chicago." %}</p>
                 </div>
                 <div class="col-md-4 mb-3 mb-md-0">
                     <nav class="footer-nav">
-                        <a href="{% url 'root' %}">Home</a>
-                        <a href="{% url 'about' %}">About</a>
-                        <a href="{% url 'rated' %}">Rated Officers</a>
-                        <a href="{% url 'donate' %}">Donate</a>
+                        <a href="{% url 'root' %}">{% trans "Home" %}</a>
+                        <a href="{% url 'about' %}">{% trans "About" %}</a>
+                        <a href="{% url 'rated' %}">{% trans "Rated Officers" %}</a>
+                        <a href="{% url 'donate' %}">{% trans "Donate" %}</a>
                     </nav>
                 </div>
                 <div class="col-md-4 text-md-right">
                     <a href="https://github.com/YOUR_ORG/YOUR_REPO"
                        target="_blank" rel="noopener"
                        class="btn btn-contribute btn-contribute--footer">
-                        &#9903; Contribute on GitHub
+                        &#9903; {% trans "Contribute on GitHub" %}
                     </a>
-                    <p class="footer-copy">&copy; {{ "now"|date:"Y" }} SearchCPD. Open source.</p>
+                    <p class="footer-copy">&copy; {{ "now"|date:"Y" }} SearchCPD. {% trans "Open source." %}</p>
                 </div>
             </div>
         </div>
     </footer>
+
+    <!-- Floating language toggle -->
+    <form id="lang-toggle-form" action="{% url 'set_language' %}" method="post" style="display:none;">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <input type="hidden" id="lang-toggle-input" name="language" value="">
+    </form>
+    <button id="lang-toggle-btn" type="button" aria-label="Toggle language / Cambiar idioma">
+        {% if LANGUAGE_CODE == 'es' %}EN{% else %}ES{% endif %}
+    </button>
+    <script>
+    (function () {
+        var currentLang = '{{ LANGUAGE_CODE }}';
+        var nextLang    = currentLang === 'es' ? 'en' : 'es';
+        document.getElementById('lang-toggle-btn').addEventListener('click', function () {
+            document.getElementById('lang-toggle-input').value = nextLang;
+            document.getElementById('lang-toggle-form').submit();
+        });
+    })();
+    </script>
 
 <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>

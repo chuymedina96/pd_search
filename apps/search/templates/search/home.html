@@ -1,5 +1,5 @@
 {% extends 'search/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block content %}
 
 {% if messages %}
@@ -16,24 +16,23 @@
 <!-- Hero -->
 <section class="home-hero">
   <div class="home-hero-inner container">
-    <p class="home-eyebrow">Chicago Civic Accountability Platform</p>
-    <h1 class="home-headline">Search Chicago<br>Police Records</h1>
+    <p class="home-eyebrow">{% trans "Chicago Civic Accountability Platform" %}</p>
+    <h1 class="home-headline">{% trans "Search Chicago Police Records" %}</h1>
     <p class="home-sub">
-      Look up any CPD officer by badge number or name. Review complaint histories,
-      community ratings, and disciplinary data — free and open to the public.
+      {% trans "Look up any CPD officer by badge number or name. Review complaint histories, community ratings, and disciplinary data — free and open to the public." %}
     </p>
 
     <form action="searchresult" method="POST" class="home-search-form" novalidate>
       {% csrf_token %}
       <input type="text" name="q"
              class="form-control home-search-input"
-             placeholder="Badge number or officer name…"
+             placeholder="{% trans 'Badge number or officer name…' %}"
              autocomplete="off">
-      <button type="submit" class="btn home-search-btn">Search</button>
+      <button type="submit" class="btn home-search-btn">{% trans "Search" %}</button>
     </form>
 
     <p class="home-hint">
-      Try <em>"Johnson"</em>, <em>"John Smith"</em>, or a badge number like <em>"12345"</em>
+      {% blocktrans %}Try <em>"Johnson"</em>, <em>"John Smith"</em>, or a badge number like <em>"12345"</em>{% endblocktrans %}
     </p>
   </div>
 </section>
@@ -45,20 +44,20 @@
 
       <div class="col-md-4 home-feature">
         <div class="home-feature-icon home-feature-icon--blue">&#9741;</div>
-        <h5>Public Records</h5>
-        <p>Search the full CPD roster by name or badge. Every officer's unit, rank, and complaint history — in seconds.</p>
+        <h5>{% trans "Public Records" %}</h5>
+        <p>{% trans "Search the full CPD roster by name or badge. Every officer's unit, rank, and complaint history — in seconds." %}</p>
       </div>
 
       <div class="col-md-4 home-feature home-feature--center">
         <div class="home-feature-icon home-feature-icon--red">&#128172;</div>
-        <h5>Anonymous Reviews</h5>
-        <p>Residents can submit complaints and ratings without revealing their identity. Your voice matters.</p>
+        <h5>{% trans "Anonymous Reviews" %}</h5>
+        <p>{% trans "Residents can submit complaints and ratings without revealing their identity. Your voice matters." %}</p>
       </div>
 
       <div class="col-md-4 home-feature">
         <div class="home-feature-icon home-feature-icon--blue">&#128200;</div>
-        <h5>Accountability Data</h5>
-        <p>Algorithmic scoring surfaces officers with patterns of misconduct before incidents escalate.</p>
+        <h5>{% trans "Accountability Data" %}</h5>
+        <p>{% trans "Algorithmic scoring surfaces officers with patterns of misconduct before incidents escalate." %}</p>
       </div>
 
     </div>
@@ -69,9 +68,9 @@
 <section class="home-cta-band">
   <div class="container d-flex align-items-center justify-content-between flex-wrap">
     <p class="mb-0">
-      SearchCPD is a free, nonpartisan, community-funded project.
+      {% trans "SearchCPD is a free, nonpartisan, community-funded project." %}
     </p>
-    <a href="{% url 'donate' %}" class="btn btn-cpd-red mt-2 mt-md-0">Support the Project</a>
+    <a href="{% url 'donate' %}" class="btn btn-cpd-red mt-2 mt-md-0">{% trans "Support the Project" %}</a>
   </div>
 </section>
 

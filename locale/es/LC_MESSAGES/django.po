@@ -1,0 +1,444 @@
+# Spanish translations for SearchCPD
+# Jesus Medina, 2026
+msgid ""
+msgstr ""
+"Project-Id-Version: SearchCPD 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-18 00:00+0000\n"
+"PO-Revision-Date: 2026-04-18 00:00+0000\n"
+"Last-Translator: Jesus Medina\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# ── Base / Footer ────────────────────────────────────────────────────
+msgid "Civic accountability for Chicago."
+msgstr "Rendición de cuentas cívicas para Chicago."
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Rated Officers"
+msgstr "Oficiales Evaluados"
+
+msgid "Donate"
+msgstr "Donar"
+
+msgid "Contribute on GitHub"
+msgstr "Contribuir en GitHub"
+
+msgid "Open source."
+msgstr "Código abierto."
+
+# ── Navbar ───────────────────────────────────────────────────────────
+msgid "Insights"
+msgstr "Perspectivas"
+
+msgid "View Officers Rated"
+msgstr "Ver Oficiales Evaluados"
+
+# ── Home page ────────────────────────────────────────────────────────
+msgid "Chicago Civic Accountability Platform"
+msgstr "Plataforma de Rendición de Cuentas Cívicas de Chicago"
+
+msgid "Search Chicago Police Records"
+msgstr "Buscar Registros de la Policía de Chicago"
+
+msgid "Look up any CPD officer by badge number or name. Review complaint histories, community ratings, and disciplinary data — free and open to the public."
+msgstr "Busca a cualquier oficial del CPD por número de placa o nombre. Consulta el historial de quejas, calificaciones comunitarias y datos disciplinarios — gratis y abierto al público."
+
+msgid "Badge number or officer name…"
+msgstr "Número de placa u oficial…"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Try <em>\"Johnson\"</em>, <em>\"John Smith\"</em>, or a badge number like <em>\"12345\"</em>"
+msgstr "Prueba <em>\"Johnson\"</em>, <em>\"John Smith\"</em> o un número de placa como <em>\"12345\"</em>"
+
+msgid "Public Records"
+msgstr "Registros Públicos"
+
+msgid "Search the full CPD roster by name or badge. Every officer's unit, rank, and complaint history — in seconds."
+msgstr "Busca en el listado completo del CPD por nombre o placa. La unidad, rango e historial de quejas de cada oficial — en segundos."
+
+msgid "Anonymous Reviews"
+msgstr "Reseñas Anónimas"
+
+msgid "Residents can submit complaints and ratings without revealing their identity. Your voice matters."
+msgstr "Los residentes pueden enviar quejas y calificaciones sin revelar su identidad. Tu voz importa."
+
+msgid "Accountability Data"
+msgstr "Datos de Rendición de Cuentas"
+
+msgid "Algorithmic scoring surfaces officers with patterns of misconduct before incidents escalate."
+msgstr "La puntuación algorítmica identifica oficiales con patrones de mala conducta antes de que los incidentes escalen."
+
+msgid "SearchCPD is a free, nonpartisan, community-funded project."
+msgstr "SearchCPD es un proyecto gratuito, no partidista y financiado por la comunidad."
+
+msgid "Support the Project"
+msgstr "Apoya el Proyecto"
+
+# ── Search results ───────────────────────────────────────────────────
+msgid "Search Results"
+msgstr "Resultados de Búsqueda"
+
+msgid "Showing 100 of %(total)s officers matching <strong>\"%(query)s\"</strong> &mdash; try a more specific name to narrow results."
+msgstr "Mostrando 100 de %(total)s oficiales que coinciden con <strong>\"%(query)s\"</strong> &mdash; intenta con un nombre más específico para reducir resultados."
+
+msgid "%(total)s officer found for <strong>\"%(query)s\"</strong>"
+msgid_plural "%(total)s officers found for <strong>\"%(query)s\"</strong>"
+msgstr[0] "%(total)s oficial encontrado para <strong>\"%(query)s\"</strong>"
+msgstr[1] "%(total)s oficiales encontrados para <strong>\"%(query)s\"</strong>"
+
+msgid "Search badge # or officer name"
+msgstr "Buscar placa # u oficial"
+
+msgid "Too many results."
+msgstr "Demasiados resultados."
+
+msgid "Try adding a first name or full name to narrow it down — e.g. <em>\"John Smith\"</em>."
+msgstr "Intenta agregar un nombre o nombre completo para reducir resultados — ej. <em>\"John Smith\"</em>."
+
+msgid "Badge #"
+msgstr "Placa #"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Rank"
+msgstr "Rango"
+
+msgid "Unit"
+msgstr "Unidad"
+
+msgid "View Record"
+msgstr "Ver Registro"
+
+msgid "Search by last name, first name, full name, or badge number."
+msgstr "Busca por apellido, nombre, nombre completo o número de placa."
+
+# ── Officer profile ──────────────────────────────────────────────────
+msgid "Avg Rating"
+msgstr "Calif. Promedio"
+
+msgid "out of 10"
+msgstr "de 10"
+
+msgid "Community"
+msgstr "Comunidad"
+
+msgid "Reviews"
+msgstr "Reseñas"
+
+msgid "Badge Number"
+msgstr "Número de Placa"
+
+msgid "CPD Unit"
+msgstr "Unidad CPD"
+
+msgid "Submit a Community Review"
+msgstr "Enviar una Reseña Comunitaria"
+
+msgid "Reviews are anonymous. Please describe your direct experience factually and respectfully."
+msgstr "Las reseñas son anónimas. Por favor describe tu experiencia directa de manera objetiva y respetuosa."
+
+msgid "Community Guidelines"
+msgstr "Pautas Comunitarias"
+
+msgid "Reviews must describe a firsthand interaction. Be factual, specific, and professional. Personal attacks, profanity, and unverifiable claims are rejected automatically. This platform exists to collect clear, transparent, and responsible public data."
+msgstr "Las reseñas deben describir una interacción de primera mano. Sé objetivo, específico y profesional. Los ataques personales, el lenguaje vulgar y las afirmaciones no verificables se rechazan automáticamente. Esta plataforma existe para recopilar datos públicos claros, transparentes y responsables."
+
+msgid "Title"
+msgstr "Título"
+
+msgid "e.g. Traffic stop on Ashland Ave, July 2024"
+msgstr "ej. Parada de tráfico en Ashland Ave, julio 2024"
+
+msgid "Your Account"
+msgstr "Tu Relato"
+
+msgid "Describe the interaction: when, where, what happened, and how the officer conducted themselves."
+msgstr "Describe la interacción: cuándo, dónde, qué ocurrió y cómo se comportó el oficial."
+
+msgid "Officer Rating"
+msgstr "Calificación del Oficial"
+
+msgid "1 = very poor conduct"
+msgstr "1 = conducta muy deficiente"
+
+msgid "10 = exemplary conduct"
+msgstr "10 = conducta ejemplar"
+
+msgid "Submit Review"
+msgstr "Enviar Reseña"
+
+msgid "By submitting, you confirm this account is truthful to the best of your knowledge."
+msgstr "Al enviar, confirmas que este relato es verídico según tu mejor conocimiento."
+
+msgid "Community Reviews (%(count)s)"
+msgstr "Reseñas Comunitarias (%(count)s)"
+
+msgid "No reviews yet. Be the first to submit one above."
+msgstr "Aún no hay reseñas. Sé el primero en enviar una arriba."
+
+# ── About page ───────────────────────────────────────────────────────
+msgid "About SearchCPD"
+msgstr "Acerca de SearchCPD"
+
+msgid "A civic technology project rooted in transparency and public accountability"
+msgstr "Un proyecto de tecnología cívica basado en la transparencia y la rendición de cuentas pública"
+
+msgid "Our Mission"
+msgstr "Nuestra Misión"
+
+msgid "Transparency as a civic right"
+msgstr "La transparencia como derecho cívico"
+
+msgid "SearchCPD is a free, open-source platform that gives Chicago residents direct access to public Chicago Police Department records — including officer rosters, badge numbers, unit assignments, and community-submitted reviews."
+msgstr "SearchCPD es una plataforma gratuita y de código abierto que brinda a los residentes de Chicago acceso directo a los registros públicos del Departamento de Policía de Chicago — incluyendo listas de oficiales, números de placa, asignaciones de unidad y reseñas enviadas por la comunidad."
+
+msgid "We believe that access to public information is a cornerstone of a functioning democracy. When residents can look up the officers who serve their communities, it creates a more informed relationship between the public and law enforcement — one built on mutual accountability rather than opacity."
+msgstr "Creemos que el acceso a la información pública es un pilar fundamental de una democracia funcional. Cuando los residentes pueden buscar a los oficiales que sirven en sus comunidades, se crea una relación más informada entre el público y las fuerzas del orden — basada en la rendición de cuentas mutua en lugar de la opacidad."
+
+msgid "In 2017, the U.S. Department of Justice released a\n        <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\"\n           target=\"_blank\" rel=\"noopener\">report finding systemic issues</a>\n        within the Chicago Police Department. SearchCPD was built in response to the clear need\n        for civilian tools that surface this kind of information in an accessible, structured way."
+msgstr "En 2017, el Departamento de Justicia de EE. UU. publicó un\n        <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\"\n           target=\"_blank\" rel=\"noopener\">informe que encontró problemas sistémicos</a>\n        dentro del Departamento de Policía de Chicago. SearchCPD fue creado en respuesta a la clara necesidad\n        de herramientas civiles que hagan accesible este tipo de información de manera estructurada."
+
+msgid "How It Works"
+msgstr "Cómo Funciona"
+
+msgid "Built on public data"
+msgstr "Basado en datos públicos"
+
+msgid "Officer records on SearchCPD are drawn from publicly available City of Chicago datasets. Community members can supplement the record by submitting their own anonymous reviews — describing their experiences, uploading supporting media, and providing a rating. All submitted content is used to compute an aggregate community score per officer."
+msgstr "Los registros de oficiales en SearchCPD provienen de conjuntos de datos públicos de la Ciudad de Chicago. Los miembros de la comunidad pueden complementar el registro enviando sus propias reseñas anónimas — describiendo sus experiencias, subiendo medios de apoyo y proporcionando una calificación. Todo el contenido enviado se utiliza para calcular una puntuación comunitaria agregada por oficial."
+
+msgid "Over time, this data supports pattern analysis that can help community organizations, journalists, and city officials identify trends and take informed action."
+msgstr "Con el tiempo, estos datos respaldan el análisis de patrones que puede ayudar a organizaciones comunitarias, periodistas y funcionarios de la ciudad a identificar tendencias y tomar medidas informadas."
+
+msgid "Who We Are"
+msgstr "Quiénes Somos"
+
+msgid "Community-funded, open source"
+msgstr "Financiado por la comunidad, código abierto"
+
+msgid "SearchCPD is an independent, nonpartisan project — not affiliated with any political party, government agency, or advocacy group. It is sustained entirely by community donations and volunteer contributions."
+msgstr "SearchCPD es un proyecto independiente y no partidista — no afiliado a ningún partido político, agencia gubernamental o grupo de defensa. Se sostiene únicamente con donaciones comunitarias y contribuciones voluntarias."
+
+msgid "The codebase is publicly available. If you're a developer, designer, data scientist, or researcher who believes in civic technology, we welcome your contributions."
+msgstr "El código fuente está disponible públicamente. Si eres desarrollador, diseñador, científico de datos o investigador que cree en la tecnología cívica, damos la bienvenida a tus contribuciones."
+
+msgid "What SearchCPD Is"
+msgstr "Qué Es SearchCPD"
+
+msgid "A free public records search tool"
+msgstr "Una herramienta gratuita de búsqueda de registros públicos"
+
+msgid "A platform for anonymous community reviews"
+msgstr "Una plataforma para reseñas comunitarias anónimas"
+
+msgid "An open-source civic technology project"
+msgstr "Un proyecto de tecnología cívica de código abierto"
+
+msgid "A resource for journalists, researchers, and residents"
+msgstr "Un recurso para periodistas, investigadores y residentes"
+
+msgid "What SearchCPD Is Not"
+msgstr "Qué No Es SearchCPD"
+
+msgid "A law enforcement agency or legal authority"
+msgstr "Una agencia de orden público o autoridad legal"
+
+msgid "Affiliated with any government body"
+msgstr "Afiliado a ningún organismo gubernamental"
+
+msgid "A substitute for legal counsel"
+msgstr "Un sustituto del asesoramiento legal"
+
+msgid "A platform for harassment or personal attacks"
+msgstr "Una plataforma para acoso o ataques personales"
+
+msgid "Interested in Your City?"
+msgstr "¿Interesado en Tu Ciudad?"
+
+msgid "SearchCPD's codebase is designed to be adapted for other municipalities. If you're interested in deploying a similar tool in your city, reach out through GitHub."
+msgstr "El código de SearchCPD está diseñado para adaptarse a otros municipios. Si te interesa implementar una herramienta similar en tu ciudad, comunícate a través de GitHub."
+
+# ── Donate page ──────────────────────────────────────────────────────
+msgid "Support SearchCPD"
+msgstr "Apoya SearchCPD"
+
+msgid "A community-funded, open-source civic accountability project"
+msgstr "Un proyecto de rendición de cuentas cívicas de código abierto financiado por la comunidad"
+
+msgid "Help Fund This Project Directly"
+msgstr "Ayuda a Financiar Este Proyecto Directamente"
+
+msgid "Keep the servers running and this platform free, independent, and growing."
+msgstr "Mantén los servidores funcionando y esta plataforma gratuita, independiente y en crecimiento."
+
+msgid "One-time"
+msgstr "Una vez"
+
+msgid "Monthly"
+msgstr "Mensual"
+
+msgid "Choose an amount"
+msgstr "Elige un monto"
+
+msgid "one-time"
+msgstr "única vez"
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Nickname"
+msgstr "Apodo"
+
+msgid "optional"
+msgstr "opcional"
+
+msgid "Anonymous"
+msgstr "Anónimo"
+
+msgid "Card details"
+msgstr "Datos de la tarjeta"
+
+msgid "Donate Now"
+msgstr "Donar Ahora"
+
+msgid "Start Monthly Donation"
+msgstr "Iniciar Donación Mensual"
+
+msgid "Processing…"
+msgstr "Procesando…"
+
+msgid "/mo"
+msgstr "/mes"
+
+msgid "Payments processed securely by Stripe. We never store your card details."
+msgstr "Pagos procesados de forma segura por Stripe. Nunca almacenamos los datos de tu tarjeta."
+
+msgid "SearchCPD is a nonpartisan, community-funded project."
+msgstr "SearchCPD es un proyecto no partidista financiado por la comunidad."
+
+# ── Officers rated ───────────────────────────────────────────────────
+msgid "Community-Rated Officers"
+msgstr "Oficiales Evaluados por la Comunidad"
+
+msgid "%(total)s officer rated by the community &mdash; ordered by most reviewed"
+msgid_plural "%(total)s officers rated by the community &mdash; ordered by most reviewed"
+msgstr[0] "%(total)s oficial evaluado por la comunidad &mdash; ordenado por más reseñado"
+msgstr[1] "%(total)s oficiales evaluados por la comunidad &mdash; ordenados por más reseñados"
+
+msgid "No officers have been rated yet. Be the first to submit a review."
+msgstr "Aún no se han evaluado oficiales. Sé el primero en enviar una reseña."
+
+msgid "First"
+msgstr "Primera"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Last"
+msgstr "Última"
+
+msgid "Page %(num)s of %(total_pages)s &mdash; %(total)s total officers"
+msgstr "Página %(num)s de %(total_pages)s &mdash; %(total)s oficiales en total"
+
+msgid "No Rated Officers Yet"
+msgstr "Aún No Hay Oficiales Evaluados"
+
+msgid "Community reviews haven't been submitted yet. Search for an officer and leave the first rating."
+msgstr "Aún no se han enviado reseñas comunitarias. Busca un oficial y deja la primera calificación."
+
+msgid "Search Officers"
+msgstr "Buscar Oficiales"
+
+# ── Success page ─────────────────────────────────────────────────────
+msgid "Thank you!"
+msgstr "¡Gracias!"
+
+msgid "Your <strong>${%(amt)s}/month</strong> recurring donation is active."
+msgstr "Tu donación recurrente de <strong>$%(amt)s/mes</strong> está activa."
+
+msgid "You'll be billed monthly. You can cancel anytime by contacting us. Thank you for being an ongoing supporter."
+msgstr "Se te cobrará mensualmente. Puedes cancelar en cualquier momento contactándonos. Gracias por ser un colaborador continuo."
+
+msgid "Your <strong>${%(amt)s}</strong> contribution means a lot."
+msgstr "Tu contribución de <strong>$%(amt)s</strong> significa mucho."
+
+msgid "You're helping keep this platform free, independent, and fighting for accountability in Chicago."
+msgstr "Estás ayudando a mantener esta plataforma gratuita, independiente y luchando por la rendición de cuentas en Chicago."
+
+msgid "Back to Search"
+msgstr "Volver a Buscar"
+
+# ── Modals ───────────────────────────────────────────────────────────
+msgid "Learn more about SearchCPD"
+msgstr "Más información sobre SearchCPD"
+
+msgid "About this platform"
+msgstr "Acerca de esta plataforma"
+
+msgid "A Civic Accountability Platform"
+msgstr "Una Plataforma de Rendición de Cuentas Cívicas"
+
+msgid "Built for Chicago residents, community organizations, and city officials"
+msgstr "Creada para residentes de Chicago, organizaciones comunitarias y funcionarios de la ciudad"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "<strong>SearchCPD</strong> is a free, public-interest tool that gives Chicago residents transparent access to Chicago Police Department officer records — including complaint histories, disciplinary data, and community ratings."
+msgstr "<strong>SearchCPD</strong> es una herramienta gratuita de interés público que brinda a los residentes de Chicago acceso transparente a los registros de oficiales del Departamento de Policía de Chicago — incluyendo historiales de quejas, datos disciplinarios y calificaciones comunitarias."
+
+msgid "In 2017, the U.S. Department of Justice found that the CPD engaged in a <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\" target=\"_blank\" rel=\"noopener\">pattern of unconstitutional conduct</a> that disproportionately harmed Black and Latino communities. Accountability requires information — and information should be accessible to everyone, not just attorneys and journalists."
+msgstr "En 2017, el Departamento de Justicia de EE. UU. determinó que el CPD incurrió en un <a href=\"https://www.nytimes.com/2017/01/13/us/chicago-police-justice-department-report.html\" target=\"_blank\" rel=\"noopener\">patrón de conducta inconstitucional</a> que afectó desproporcionadamente a las comunidades negras y latinas. La rendición de cuentas requiere información — y la información debe ser accesible para todos, no solo para abogados y periodistas."
+
+msgid "Transparency"
+msgstr "Transparencia"
+
+msgid "Search any CPD officer by badge number or name and view their public record in seconds."
+msgstr "Busca a cualquier oficial del CPD por número de placa o nombre y ve su registro público en segundos."
+
+msgid "Community Voice"
+msgstr "Voz Comunitaria"
+
+msgid "Residents can submit anonymous complaints and ratings, creating a real-time accountability signal."
+msgstr "Los residentes pueden enviar quejas y calificaciones anónimas, creando una señal de rendición de cuentas en tiempo real."
+
+msgid "Data-Driven Reform"
+msgstr "Reforma Basada en Datos"
+
+msgid "Algorithmic risk scoring helps identify officers with patterns of misconduct before incidents escalate."
+msgstr "La puntuación de riesgo algorítmico ayuda a identificar oficiales con patrones de mala conducta antes de que los incidentes escalen."
+
+msgid "SearchCPD is a nonpartisan, community-funded project. If this platform is useful to you, please consider supporting it so we can keep it free and independent."
+msgstr "SearchCPD es un proyecto no partidista financiado por la comunidad. Si esta plataforma te es útil, considera apoyarla para que podamos mantenerla gratuita e independiente."
+
+# ── Views (flash messages) ───────────────────────────────────────────
+msgid "Please enter a badge number or officer name."
+msgstr "Por favor ingresa un número de placa o nombre de oficial."
+
+msgid "No officer found matching \"%(q)s\". Try a badge number or last name."
+msgstr "No se encontró ningún oficial que coincida con \"%(q)s\". Intenta con un número de placa o apellido."
+
+msgid "Your review contains language that doesn't meet our community guidelines. Please revise and resubmit."
+msgstr "Tu reseña contiene lenguaje que no cumple con nuestras pautas comunitarias. Por favor revísala y envíala nuevamente."
+
+msgid "Please include both a title and a description for your review."
+msgstr "Por favor incluye tanto un título como una descripción para tu reseña."
+
+msgid "Thank you. Your review has been submitted."
+msgstr "Gracias. Tu reseña ha sido enviada."

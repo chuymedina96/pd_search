@@ -533,6 +533,31 @@ img {
   transform: translateY(-2px);
 }
 
+/* ── Floating language toggle button ─────────────────── */
+#lang-toggle-btn {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 1050;
+  background: var(--cpd-white);
+  color: var(--cpd-navy);
+  border: 2px solid var(--cpd-navy);
+  border-radius: 2rem 0 0 2rem;
+  padding: 0.55rem 0.9rem 0.55rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: -3px 3px 12px rgba(0,0,0,0.18);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+#lang-toggle-btn:hover {
+  background: var(--cpd-navy);
+  color: var(--cpd-white);
+  transform: translateY(-50%) translateX(-3px);
+}
+
 /* ── About modal ──────────────────────────────────────── */
 .about-modal-content {
   border: none;

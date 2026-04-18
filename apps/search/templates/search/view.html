@@ -1,5 +1,5 @@
 {% extends 'search/base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block content %}
 
 <!-- Officer profile hero -->
@@ -16,7 +16,7 @@
         <h2 class="text-white mb-0">
           {{ officer.firstName }} {% if officer.middleIn %}{{ officer.middleIn }}. {% endif %}{{ officer.lastName }}
         </h2>
-        <p class="text-white-50 mb-0">Badge #{{ officer.badge }} &mdash; Unit {{ officer.unit }}</p>
+        <p class="text-white-50 mb-0">{% trans "Badge #" %}{{ officer.badge }} &mdash; {% trans "Unit" %} {{ officer.unit }}</p>
       </div>
     </div>
   </div>
@@ -51,20 +51,20 @@
           <div class="profile-stats">
             <div class="profile-stat">
               <span class="profile-stat-value">{{ avgRating }}</span>
-              <span class="profile-stat-label">Avg Rating<br><small>out of 10</small></span>
+              <span class="profile-stat-label">{% trans "Avg Rating" %}<br><small>{% trans "out of 10" %}</small></span>
             </div>
             <div class="profile-stat">
               <span class="profile-stat-value">{{ reviews|length }}</span>
-              <span class="profile-stat-label">Community<br>Reviews</span>
+              <span class="profile-stat-label">{% trans "Community" %}<br>{% trans "Reviews" %}</span>
             </div>
           </div>
 
           <dl class="profile-dl">
-            <dt>Badge Number</dt>
+            <dt>{% trans "Badge Number" %}</dt>
             <dd>{{ officer.badge }}</dd>
-            <dt>CPD Unit</dt>
+            <dt>{% trans "CPD Unit" %}</dt>
             <dd>{{ officer.unit }}</dd>
-            <dt>Rank</dt>
+            <dt>{% trans "Rank" %}</dt>
             <dd>{{ officer.rank }}</dd>
           </dl>
         </div>
@@ -77,16 +77,14 @@
       <!-- Review form -->
       <div class="review-form-card mb-4">
         <div class="review-form-header">
-          <h5 class="mb-0">Submit a Community Review</h5>
+          <h5 class="mb-0">{% trans "Submit a Community Review" %}</h5>
           <p class="mb-0 mt-1" style="font-size:0.82rem; opacity:0.8;">
-            Reviews are anonymous. Please describe your direct experience factually and respectfully.
+            {% trans "Reviews are anonymous. Please describe your direct experience factually and respectfully." %}
           </p>
         </div>
         <div class="review-guidelines">
-          <strong>Community Guidelines</strong> &mdash;
-          Reviews must describe a firsthand interaction. Be factual, specific, and professional.
-          Personal attacks, profanity, and unverifiable claims are rejected automatically.
-          This platform exists to collect clear, transparent, and responsible public data.
+          <strong>{% trans "Community Guidelines" %}</strong> &mdash;
+          {% trans "Reviews must describe a firsthand interaction. Be factual, specific, and professional. Personal attacks, profanity, and unverifiable claims are rejected automatically. This platform exists to collect clear, transparent, and responsible public data." %}
         </div>
         <div class="review-form-body">
           <form action="/postreview/" method="POST">
@@ -94,25 +92,25 @@
             <input type="hidden" name="cop" value="{{ officer.id }}">
 
             <div class="form-group">
-              <label class="review-label" for="review-title">Title</label>
+              <label class="review-label" for="review-title">{% trans "Title" %}</label>
               <input type="text" id="review-title" name="title"
                      class="form-control review-input"
-                     placeholder="e.g. Traffic stop on Ashland Ave, July 2024"
+                     placeholder="{% trans 'e.g. Traffic stop on Ashland Ave, July 2024' %}"
                      maxlength="255" required>
             </div>
 
             <div class="form-group">
-              <label class="review-label" for="review-message">Your Account</label>
+              <label class="review-label" for="review-message">{% trans "Your Account" %}</label>
               <textarea id="review-message" name="message"
                         class="form-control review-input"
                         rows="5"
-                        placeholder="Describe the interaction: when, where, what happened, and how the officer conducted themselves."
+                        placeholder="{% trans 'Describe the interaction: when, where, what happened, and how the officer conducted themselves.' %}"
                         required></textarea>
             </div>
 
             <div class="form-group">
-              <label class="review-label">Officer Rating</label>
-              <p class="review-hint">1 = very poor conduct &nbsp;|&nbsp; 10 = exemplary conduct</p>
+              <label class="review-label">{% trans "Officer Rating" %}</label>
+              <p class="review-hint">{% trans "1 = very poor conduct" %} &nbsp;|&nbsp; {% trans "10 = exemplary conduct" %}</p>
               <div class="star-rating-row">
                 <label class="rating-tile"><input type="radio" name="rating" value="1"><span>1</span></label>
                 <label class="rating-tile"><input type="radio" name="rating" value="2"><span>2</span></label>
@@ -127,9 +125,9 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-cpd-blue btn-block">Submit Review</button>
+            <button type="submit" class="btn btn-cpd-blue btn-block">{% trans "Submit Review" %}</button>
             <p class="review-submit-note">
-              By submitting, you confirm this account is truthful to the best of your knowledge.
+              {% trans "By submitting, you confirm this account is truthful to the best of your knowledge." %}
             </p>
           </form>
         </div>
@@ -138,7 +136,7 @@
       <!-- Reviews -->
       {% if reviews %}
         <h5 class="mb-3" style="color:var(--cpd-navy); font-weight:700;">
-          Community Reviews ({{ reviews|length }})
+          {% blocktrans with count=reviews|length %}Community Reviews ({{ count }}){% endblocktrans %}
         </h5>
         {% for review in reviews %}
         <div class="review-card mb-3">
@@ -168,7 +166,7 @@
         {% endfor %}
       {% else %}
         <div class="text-center py-4 text-muted">
-          <p>No reviews yet. Be the first to submit one above.</p>
+          <p>{% trans "No reviews yet. Be the first to submit one above." %}</p>
         </div>
       {% endif %}
 
