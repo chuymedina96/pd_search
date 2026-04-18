@@ -8,13 +8,15 @@
 *.pyc
 __pycache__/
 local_settings.py
-settings.py
 db.sqlite3
 db.sqlite3-journal
-media
-migrations
+/media
+staticfiles/
 pd_env
 keys.json
+
+### Environment / secrets — never commit the real .env ###
+.env
 
 
 # If your build process includes running collectstatic, then you probably don't need or want to include staticfiles/

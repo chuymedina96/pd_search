@@ -1,199 +1,218 @@
-{% extends 'search/donate_template.html' %}
+{% extends 'search/base.html' %}
 {% load static %}
 {% block content %}
-<head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-167439088-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'UA-167439088-1');
+<div class="results-hero">
+  <div class="container py-4">
+    <h2 class="text-white mb-1">Support SearchCPD</h2>
+    <p class="text-white-50 mb-0">A community-funded, open-source civic accountability project</p>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+
+      <div class="donate-card">
+        <div class="donate-card-header">
+          <img src="{% static 'search/media/cpdp.png' %}" alt="SearchCPD" class="donate-logo">
+          <div>
+            <h4 class="mb-0">Help Fund This Project Directly</h4>
+            <p class="mb-0 mt-1" style="font-size:0.88rem; opacity:0.85;">
+              Keep the servers running and this platform free, independent, and growing.
+            </p>
+          </div>
+        </div>
+
+        <div class="donate-card-body">
+          <script src="https://js.stripe.com/v3/"></script>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <!-- Frequency toggle -->
+          <div class="donate-toggle" id="freq-toggle">
+            <div class="donate-toggle-btn active" data-freq="once">One-time</div>
+            <div class="donate-toggle-btn monthly" data-freq="monthly">Monthly</div>
+          </div>
+
+          <form id="payment-form" method="post">
+            {% csrf_token %}
+            <input type="hidden" id="freq-input" name="frequency" value="once">
+
+            <div class="form-group">
+              <label class="donate-label">Choose an amount</label>
+              <div class="donate-amounts">
+                <label class="donate-amount-option">
+                  <input type="radio" name="amount" value="5">
+                  <span>$5</span>
+                  <small class="freq-label">one-time</small>
+                </label>
+                <label class="donate-amount-option">
+                  <input type="radio" name="amount" value="10">
+                  <span>$10</span>
+                  <small class="freq-label">one-time</small>
+                </label>
+                <label class="donate-amount-option">
+                  <input type="radio" name="amount" value="25" checked>
+                  <span>$25</span>
+                  <small class="freq-label">one-time</small>
+                </label>
+                <label class="donate-amount-option">
+                  <input type="radio" name="amount" value="50">
+                  <span>$50</span>
+                  <small class="freq-label">one-time</small>
+                </label>
+                <label class="donate-amount-option">
+                  <input type="radio" name="amount" value="100">
+                  <span>$100</span>
+                  <small class="freq-label">one-time</small>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label class="donate-label" for="donate-email">Email</label>
+                <input type="email" id="donate-email" name="email"
+                       class="form-control donate-input" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group col-md-6">
+                <label class="donate-label" for="donate-nickname">
+                  Nickname <span class="text-muted" style="font-weight:400;">(optional)</span>
+                </label>
+                <input type="text" id="donate-nickname" name="nickname"
+                       class="form-control donate-input" placeholder="Anonymous">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="donate-label">Card details</label>
+              <div id="card-element" class="donate-stripe-element"></div>
+              <div id="card-errors" class="donate-card-errors" role="alert"></div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-cpd-red btn-block donate-submit">
+              Donate Now
+            </button>
+
+            <p class="donate-secure-note">
+              &#128274; Payments processed securely by Stripe. We never store your card details.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <p class="text-center text-muted mt-4" style="font-size:0.82rem;">
+        SearchCPD is a nonpartisan, community-funded project.
+        <a href="https://github.com/YOUR_ORG/YOUR_REPO" target="_blank" rel="noopener">Contribute on GitHub</a>.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var stripe   = Stripe('{{ stripe_public_key }}');
+  var elements = stripe.elements();
+  var card     = elements.create('card', {
+    style: {
+      base: {
+        color: '#0D1B2A',
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '15px',
+        '::placeholder': { color: '#aab7c4' }
+      },
+      invalid: { color: '#C8102E', iconColor: '#C8102E' }
+    }
+  });
+  card.mount('#card-element');
+  card.addEventListener('change', function (e) {
+    document.getElementById('card-errors').textContent = e.error ? e.error.message : '';
+  });
+
+  /* ── Frequency toggle ── */
+  var freq = 'once';
+  var freqLabels = document.querySelectorAll('.freq-label');
+  var submitBtn  = document.getElementById('submit-btn');
+
+  document.querySelectorAll('.donate-toggle-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.donate-toggle-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      this.classList.add('active');
+      freq = this.dataset.freq;
+      document.getElementById('freq-input').value = freq;
+
+      var isMonthly = freq === 'monthly';
+      freqLabels.forEach(function (lbl) {
+        lbl.textContent = isMonthly ? '/mo' : 'one-time';
+      });
+      submitBtn.textContent = isMonthly ? 'Start Monthly Donation' : 'Donate Now';
+    });
+  });
+
+  /* ── Amount tile highlight ── */
+  document.querySelectorAll('.donate-amount-option input').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      document.querySelectorAll('.donate-amount-option').forEach(function (el) {
+        el.classList.remove('selected');
+      });
+      this.closest('.donate-amount-option').classList.add('selected');
+    });
+    if (radio.checked) radio.closest('.donate-amount-option').classList.add('selected');
+  });
+
+  /* ── Form submission ── */
+  document.getElementById('payment-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Processing…';
+
+    if (freq === 'monthly') {
+      /* Subscriptions need a PaymentMethod, not a token */
+      stripe.createPaymentMethod({ type: 'card', card: card }).then(function (result) {
+        if (result.error) {
+          document.getElementById('card-errors').textContent = result.error.message;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Start Monthly Donation';
+          return;
+        }
+        var form  = document.getElementById('payment-form');
+        var input = document.createElement('input');
+        input.setAttribute('type', 'hidden');
+        input.setAttribute('name', 'paymentMethodId');
+        input.setAttribute('value', result.paymentMethod.id);
+        form.action = "{% url 'subscribe' %}";
+        form.appendChild(input);
+        form.submit();
+      });
+    } else {
+      stripe.createToken(card).then(function (result) {
+        if (result.error) {
+          document.getElementById('card-errors').textContent = result.error.message;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Donate Now';
+          return;
+        }
+        var form  = document.getElementById('payment-form');
+        var input = document.createElement('input');
+        input.setAttribute('type', 'hidden');
+        input.setAttribute('name', 'stripeToken');
+        input.setAttribute('value', result.token.id);
+        form.action = "{% url 'charge' %}";
+        form.appendChild(input);
+        form.submit();
+      });
+    }
+  });
+})();
 </script>
 
-
-</head>
-<header>
-   <style type="text/css">
-		/**
-		 * The CSS shown here will not be introduced in the Quickstart guide, but shows
-		 * how you can use CSS to style your Element's container.
-		 */
-		.StripeElement {
-		  box-sizing: border-box;
-
-		  height: 40px;
-
-		  padding: 10px 12px;
-
-		  border: 1px solid transparent;
-		  border-radius: 4px;
-		  background-color: white;
-
-		  box-shadow: 0 1px 3px 0 #e6ebf1;
-		  -webkit-transition: box-shadow 150ms ease;
-		  transition: box-shadow 150ms ease;
-		}
-
-		.StripeElement--focus {
-		  box-shadow: 0 1px 3px 0 #cfd7df;
-		}
-
-		.StripeElement--invalid {
-		  border-color: #fa755a;
-		}
-
-		.StripeElement--webkit-autofill {
-		  background-color: #fefde5 !important;
-		}
-		.back-button{
-			padding: 20px;
-			background-color: red;
-			color: #fff;
-			font-size: 18px;
-			border: none;
-		}
-		.back-button:hover{
-			cursor: pointer;
-		}
-	</style>
-	<script src="https://js.stripe.com/v3/"></script>
-
-	<div id="container">
-		<div class="column-6">
-			<a href="{%url 'root'%}"><button class="back-button">< Back to home page</button></a>
-			<div id="left-wrapper">
-				<img id="profile-pic" src="{% static 'search/media/searchcpd_pic.jpg' %}">
-				<div id="left-wrapper-header">
-					<h3>Help fund the cause?</h3>
-					<h5>One Time Donation</h5>
-				</div>
-				<div style="clear:left"></div>
-				<hr>
-				<!-- Add form here -->
-				<form action="{% url 'charge' %}" method="post" id="payment-form">
-					{% csrf_token %}
-					<div class="form-field-12">
-						<label for="amount">Choose Amount:</label>
-						<br>
-						<br>
-						<select required name="amount" id="amount">
-						  <option selected value="5">$5 --- Let me help with server costs</option>
-						  <option value="10">$10 --- You helped me, so I am going to help you</option>
-						  <option value="25">$25 --- I love your app!</option>
-                          <option value="50">$50 --- Let me help you with server storage!</option>
-                          <option value="100">$100 --- I want to see this grow!</option>
-						</select>
-					</div>
-
-					<div class="form-field-6">
-						<input required type="text" name="email" placeholder="email...">
-					</div>
-
-					<div class="form-field-6">
-						<input required type="text" name="nickname" placeholder="Nickname...">
-					</div>
-
-				  <div class="form-row">
-				    <label for="card-element">
-				      Credit or debit card
-				    </label>
-				    <div id="card-element">
-				      <!-- A Stripe Element will be inserted here. -->
-				    </div>
-
-				    <!-- Used to display form errors. -->
-				    <div id="card-errors" role="alert"></div>
-				  </div>
-				  
-				  <div style="clear:left"></div>
-				  <hr>
-
-				 	<input class="myButton" style="background-color:#10a195" type="submit" value="Submit Payment" name="">
-
-				</form>
-
-			
-			</div>
-		</div>
-
-		
-	</div>
-
-	<script>
-		// Create a Stripe client.
-		var stripe = Stripe('pk_live_Oq5fAGTmI9ZNofC9u99jTuM200CHU9AjaD');
-
-		// Create an instance of Elements.
-		var elements = stripe.elements();
-
-		// Custom styling can be passed to options when creating an Element.
-		// (Note that this demo uses a wider set of styles than the guide below.)
-		var style = {
-		  base: {
-		    color: '#32325d',
-		    fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
-		    fontSmoothing: 'antialiased',
-		    fontSize: '16px',
-		    '::placeholder': {
-		      color: '#aab7c4'
-		    }
-			
-		  },
-		  invalid: {
-		    color: '#fa755a',
-		    iconColor: '#fa755a'
-		  }
-		};
-
-		// Create an instance of the card Element.
-		var card = elements.create('card', {style: style});
-
-		// Add an instance of the card Element into the `card-element` <div>.
-		card.mount('#card-element');
-
-		// Handle real-time validation errors from the card Element.
-		card.addEventListener('change', function(event) {
-		  var displayError = document.getElementById('card-errors');
-		  if (event.error) {
-		    displayError.textContent = event.error.message;
-		  } else {
-		    displayError.textContent = '';
-		  }
-		});
-
-		// Handle form submission.
-		var form = document.getElementById('payment-form');
-		form.addEventListener('submit', function(event) {
-		  event.preventDefault();
-
-		  stripe.createToken(card).then(function(result) {
-		    if (result.error) {
-		      // Inform the user if there was an error.
-		      var errorElement = document.getElementById('card-errors');
-		      errorElement.textContent = result.error.message;
-		    } else {
-		      // Send the token to your server.
-		      stripeTokenHandler(result.token);
-		    }
-		  });
-		});
-
-		// Submit the form with the token ID.
-		function stripeTokenHandler(token) {
-		  // Insert the token ID into the form so it gets submitted to the server
-		  var form = document.getElementById('payment-form');
-		  var hiddenInput = document.createElement('input');
-		  hiddenInput.setAttribute('type', 'hidden');
-		  hiddenInput.setAttribute('name', 'stripeToken');
-		  hiddenInput.setAttribute('value', token.id);
-		  form.appendChild(hiddenInput);
-
-		  // Submit the form
-		  form.submit();
-		}
-	</script>
-</header>
+{% include './components/modals.html' %}
 {% endblock content %}
-

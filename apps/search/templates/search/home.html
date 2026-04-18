@@ -1,94 +1,79 @@
 {% extends 'search/base.html' %}
 {% load static %}
 {% block content %}
-<head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-167439088-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'UA-167439088-1');
-</script>
+{% if messages %}
+<div class="container pt-3">
+  {% for message in messages %}
+  <div class="alert alert-danger alert-dismissible" role="alert">
+    {{ message }}
+    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
 
-</head>
-<header>
-   <div class="overlay"></div>
-   <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
-      <source src="{% static 'search/media/black.mp4' %}" type="video/mp4">
-   </video>
-   <div class="container h-100">
-      {% if messages %}
-         {% for message in messages %}
-               <div class="alert alert-danger alert-dismissible animated bounce" role="alert">
-                  {{message}}
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                           <span aria-hidden="true">&times;</span>
-                  </button>
-               </div>
-         {% endfor %}
-      {% endif %}
-      <div class="d-flex h-100 text-center align-items-center">
-         <div class="w-100 text-white engine-pos">
-            <h1 class="text-center">SearchCPD</h1>
-            <h4 class="title">
-               <p href="" class="typewrite" data-period="3000"
-                  data-type='[ "Hold Police Officers Accountable", "Search for any CPD officer by badge number", "Post true anonymous complaints", "Algorithmically address police brutality", "Create preventative measures", "Let us create a better Chicago" ]'>
-               </p>
-               <span class="wrap"></span>
-            </h4>
-            <div class="container">
-               <section class="search-sec">
-                  <form action="searchresult" method="POST" novalidate="novalidate">
-                     {% csrf_token %}
-                     <div class="row">
-                        <div class="col-lg-12">
-                           <div class="row">
-                              <div class="col-lg-9 col-md-9 col-sm-12 p-0">
-                                 <input type="text" class="form-control search-slt" name ="q" placeholder="Enter CPD Officer Badge Number">
-                              </div>
-                              <div class="col-lg-3 col-md-3 col-sm-12 p-0">
-                                 <button type="submit" class="btn btn-danger wrn-btn">Search</button>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </form>
-               </section>
-            </div>
-         </div>
+<!-- Hero -->
+<section class="home-hero">
+  <div class="home-hero-inner container">
+    <p class="home-eyebrow">Chicago Civic Accountability Platform</p>
+    <h1 class="home-headline">Search Chicago<br>Police Records</h1>
+    <p class="home-sub">
+      Look up any CPD officer by badge number or name. Review complaint histories,
+      community ratings, and disciplinary data — free and open to the public.
+    </p>
+
+    <form action="searchresult" method="POST" class="home-search-form" novalidate>
+      {% csrf_token %}
+      <input type="text" name="q"
+             class="form-control home-search-input"
+             placeholder="Badge number or officer name…"
+             autocomplete="off">
+      <button type="submit" class="btn home-search-btn">Search</button>
+    </form>
+
+    <p class="home-hint">
+      Try <em>"Johnson"</em>, <em>"John Smith"</em>, or a badge number like <em>"12345"</em>
+    </p>
+  </div>
+</section>
+
+<!-- Feature strips -->
+<section class="home-features">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-4 home-feature">
+        <div class="home-feature-icon home-feature-icon--blue">&#9741;</div>
+        <h5>Public Records</h5>
+        <p>Search the full CPD roster by name or badge. Every officer's unit, rank, and complaint history — in seconds.</p>
       </div>
-   </div>
-</header>
-{% include './components/modals.html'%}
-<script>
-setTimeout(function () {
-   $('#exampleModalCenter').modal('show');
-}, 10000);
-</script>
 
+      <div class="col-md-4 home-feature home-feature--center">
+        <div class="home-feature-icon home-feature-icon--red">&#128172;</div>
+        <h5>Anonymous Reviews</h5>
+        <p>Residents can submit complaints and ratings without revealing their identity. Your voice matters.</p>
+      </div>
 
-{% comment %} <table class="table table-hover table-dark">
-   <tr>
-      <th>ID</th>
-      <th>Name</th>
-      <th>Badge</th>
-      <th>Unit</th>
-      <th>Rank</th>
-      <th>View Officer Record</th>
+      <div class="col-md-4 home-feature">
+        <div class="home-feature-icon home-feature-icon--blue">&#128200;</div>
+        <h5>Accountability Data</h5>
+        <p>Algorithmic scoring surfaces officers with patterns of misconduct before incidents escalate.</p>
+      </div>
 
-   </tr>
-   {% for officer in officers %}
-      <tr class="Success">
-            <td>{{officer.id}}</td>
-            <td>{{officer.firstName}} {{officer.lastName}}</td>
-            <td>{{officer.badge}}</td>
-            <td>{{officer.unit}}</td>
-            <td>{{officer.rank}}</td>
-            <td><a href="/officers/{{officer.id}}">View</a></td>
-      </tr>
-   {% endfor %}
-</table> {% endcomment %}
+    </div>
+  </div>
+</section>
+
+<!-- Bottom CTA band -->
+<section class="home-cta-band">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap">
+    <p class="mb-0">
+      SearchCPD is a free, nonpartisan, community-funded project.
+    </p>
+    <a href="{% url 'donate' %}" class="btn btn-cpd-red mt-2 mt-md-0">Support the Project</a>
+  </div>
+</section>
+
+{% include './components/modals.html' %}
 {% endblock content %}
-

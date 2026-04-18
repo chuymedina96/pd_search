@@ -1,166 +1,206 @@
-{% extends 'search/base.html'%}
+{% extends 'search/base.html' %}
 {% load static %}
 {% block content %}
-<head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-167439088-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'UA-167439088-1');
-</script>
-
-</head>
-<header>
-   <div class="overlay"></div>
-   <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
-      <source src="{% static 'search/media/black.mp4' %}" type="video/mp4">
-   </video>
-   <div class="container h-100">
-        {% if messages %}
-            {% for message in messages %}
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{message}}
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-            {% endfor %}
-        {% endif %}
-        <div class="d-flex h-100 text-center align-items-center animated fadeInUp">
-            <div class="w-100 text-white engine-pos position-view">
-                <h1 class="text-center top-margin">Officer: <span class="value-box">{{officer.firstName}} {{officer.middleIn}} {{officer.lastName}}</span></h1>
-                <div class="container">
-                    <!-- Officer Profile Section -->
-                    <section class="search-sec">
-                        <img src="{% static 'search/media/placeholder.jpg' %}">
-                        <h3 class="top-margin"><span class="value-box">Avg Rating: {{avgRating}} out of 10</span></h3>
-                        <h3 class="top-margin"><span class="value-box">Name: {{officer.firstName}} {{officer.lastName}}</span></h3>
-                        <h3 class="top-margin"><span class="value-box">Rank: {{officer.rank}}</span></h3>
-                        <h3 class="top-margin"><span class="value-box">Badge#: {{officer.badge}}</span></h3>
-                        <h3 class="top-margin"><span class="value-box">CPD Unit: {{officer.unit}}</span></h3>
-                    </section>
-                </div>
-            </div>
-        </div>
-   </div>
-</header>
-
-<div class="container">
-    <div class="card gedf-card">
-        <div class="card-header">
-            <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
-                <li class="nav-item">
-                    <a class="nav-link active" id="posts-tab" data-toggle="tab" href="#posts" role="tab" aria-controls="posts" aria-selected="true">Make
-                        a publication
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <div class="card-body">
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="posts" role="tabpanel" aria-labelledby="posts-tab">
-                    <div class="form-group">
-                        <form action ="/postreview/" method="POST" enctype="multipart/form-data" id="post-message">
-                            {% csrf_token %}
-                            <h5>Title of your review</h5>
-                             <input type="text" class="form-control search-slt" name ="title" placeholder="Title your post"><br>
-                            <label class="sr-only" for="message">post</label>
-                            <input type="hidden" name="cop" value="{{officer.id}}" />
-                            <textarea class="form-control" name="message" id="message" rows="3" placeholder="How did your interaction with this officer go?"></textarea><br>
-                            <h5>Please rate this officer's overall behavior during your encounter.(1 being worse. 10 being best)</h5>
-                            <select class="form-control" id="select" name="rating">
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                                <option value="6">6</option>
-                                <option value="7">7</option>
-                                <option value="8">8</option>
-                                <option value="9">9</option>
-                                <option value="10">10</option>
-                            </select><br>
-                            <p>Optional:</p>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                  <span class="input-group-text" id="inputGroupFileAddon01">Upload</span>
-                                </div>
-                                <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="customFile" name="photo">
-                                    <label class="custom-file-label" for="customFile">Upload a Photo</label>
-                                </div>
-                            </div>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                  <span class="input-group-text" id="inputGroupFileAddon01">Upload</span>
-                                </div>
-                                <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="customFile" name="video">
-                                    <label class="custom-file-label" for="customFile">Upload a Video</label>
-                                </div>
-                            </div>
-                            <div class="btn-group">
-                                <button type="submit" class="btn btn-danger">share</button>
-                            </div>
-                        </form><br>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- Officer profile hero -->
+<div class="results-hero">
+  <div class="container py-4">
+    <div class="d-flex align-items-center">
+      <div class="officer-avatar-sm mr-3">
+        <img src="{% static 'search/media/placeholder.jpg' %}" alt="Officer photo">
+      </div>
+      <div>
+        <p class="text-white-50 mb-0" style="font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase;">
+          {{ officer.rank }}
+        </p>
+        <h2 class="text-white mb-0">
+          {{ officer.firstName }} {% if officer.middleIn %}{{ officer.middleIn }}. {% endif %}{{ officer.lastName }}
+        </h2>
+        <p class="text-white-50 mb-0">Badge #{{ officer.badge }} &mdash; Unit {{ officer.unit }}</p>
+      </div>
     </div>
-    {% for review in reviews %}
-        <div class="card gedf-card">
-            {% comment %} <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="ml-2">
-                            <div class="h5 m-0">@LeeCross</div>
-                            <div class="h7 text-muted">Miracles Lee Cross</div>
-                        </div>
-                    </div>
-                </div>
-            </div> {% endcomment %}
-            <div class="card-body" id="card-body">
-                <div class="container">
-                    <div class="text-muted h7 mb-2"> <i class="fa fa-clock-o"></i>{{review.created_at}} | Post ID: {{review.id}}</div>
-                    <h5 class="card-title">{{review.title}}</h5>
-                    <p class="card-text">Rating: {{review.rating}}</p>
-                    <p class="card-text">{{review.text}}</p>
-                    <br>
-                    <div class="row">
-                        {% if review.videofile %}
-                            <div class="col-md-6">
-                                <video class="embed-responsive" width='400' controls>
-                                    <source class="embed-responsive-item" src="{{ review.videofile }}" type='video/mp4'>
-                                    Your browser does not support the video tag.
-                                </video>
-                                <br><br>
-                            </div>
-                        {% endif %}
-
-                        {% if review.image %}
-                            <div class="col-md-6">
-                                <img src="{{ review.image.url }}"></img>
-                            </div>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            <!-- <div class="card-footer">
-                <a href="#" class="card-link"><i class="fa fa-gittip"></i> Like</a>
-                <a href="#" class="card-link"><i class="fa fa-comment"></i> Comment</a>
-            </div> -->
-        </div>
-    {% endfor %}
+  </div>
 </div>
-{% include './components/modals.html'%}
+
+{% if messages %}
+<div class="container pt-3">
+  {% for message in messages %}
+  <div class="alert alert-success alert-dismissible" role="alert">
+    {{ message }}
+    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="container py-4">
+  <div class="row">
+
+    <!-- Left: profile card + stats -->
+    <div class="col-lg-4 mb-4">
+      <div class="profile-card">
+        <div class="profile-card-photo">
+          <img src="{% static 'search/media/placeholder.jpg' %}" alt="Officer photo">
+        </div>
+        <div class="profile-card-body">
+          <h5 class="profile-name">
+            {{ officer.firstName }} {{ officer.lastName }}
+          </h5>
+          <p class="profile-rank">{{ officer.rank }}</p>
+
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="profile-stat-value">{{ avgRating }}</span>
+              <span class="profile-stat-label">Avg Rating<br><small>out of 10</small></span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-value">{{ reviews|length }}</span>
+              <span class="profile-stat-label">Community<br>Reviews</span>
+            </div>
+          </div>
+
+          <dl class="profile-dl">
+            <dt>Badge Number</dt>
+            <dd>{{ officer.badge }}</dd>
+            <dt>CPD Unit</dt>
+            <dd>{{ officer.unit }}</dd>
+            <dt>Rank</dt>
+            <dd>{{ officer.rank }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: review form + reviews -->
+    <div class="col-lg-8">
+
+      <!-- Review form -->
+      <div class="review-form-card mb-4">
+        <div class="review-form-header">
+          <h5 class="mb-0">Submit a Community Review</h5>
+          <p class="mb-0 mt-1" style="font-size:0.82rem; opacity:0.8;">
+            Reviews are anonymous. Please describe your direct experience factually and respectfully.
+          </p>
+        </div>
+        <div class="review-guidelines">
+          <strong>Community Guidelines</strong> &mdash;
+          Reviews must describe a firsthand interaction. Be factual, specific, and professional.
+          Personal attacks, profanity, and unverifiable claims are rejected automatically.
+          This platform exists to collect clear, transparent, and responsible public data.
+        </div>
+        <div class="review-form-body">
+          <form action="/postreview/" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="cop" value="{{ officer.id }}">
+
+            <div class="form-group">
+              <label class="review-label" for="review-title">Title</label>
+              <input type="text" id="review-title" name="title"
+                     class="form-control review-input"
+                     placeholder="e.g. Traffic stop on Ashland Ave, July 2024"
+                     maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+              <label class="review-label" for="review-message">Your Account</label>
+              <textarea id="review-message" name="message"
+                        class="form-control review-input"
+                        rows="5"
+                        placeholder="Describe the interaction: when, where, what happened, and how the officer conducted themselves."
+                        required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="review-label">Officer Rating</label>
+              <p class="review-hint">1 = very poor conduct &nbsp;|&nbsp; 10 = exemplary conduct</p>
+              <div class="star-rating-row">
+                <label class="rating-tile"><input type="radio" name="rating" value="1"><span>1</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="2"><span>2</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="3"><span>3</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="4"><span>4</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="5" checked><span>5</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="6"><span>6</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="7"><span>7</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="8"><span>8</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="9"><span>9</span></label>
+                <label class="rating-tile"><input type="radio" name="rating" value="10"><span>10</span></label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-cpd-blue btn-block">Submit Review</button>
+            <p class="review-submit-note">
+              By submitting, you confirm this account is truthful to the best of your knowledge.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      {% if reviews %}
+        <h5 class="mb-3" style="color:var(--cpd-navy); font-weight:700;">
+          Community Reviews ({{ reviews|length }})
+        </h5>
+        {% for review in reviews %}
+        <div class="review-card mb-3">
+          <div class="review-card-meta">
+            <span class="review-rating-badge">{{ review.rating }}/10</span>
+            <span class="review-date text-muted">{{ review.created_at|date:"M d, Y" }}</span>
+          </div>
+          <h6 class="review-title">{{ review.title }}</h6>
+          <p class="review-text">{{ review.text }}</p>
+          {% if review.videofile or review.image %}
+          <div class="row mt-2">
+            {% if review.videofile %}
+            <div class="col-md-6">
+              <video class="review-media w-100" controls>
+                <source src="{{ review.videofile }}" type="video/mp4">
+              </video>
+            </div>
+            {% endif %}
+            {% if review.image %}
+            <div class="col-md-6">
+              <img src="{{ review.image.url }}" class="review-media w-100" alt="Review photo">
+            </div>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="text-center py-4 text-muted">
+          <p>No reviews yet. Be the first to submit one above.</p>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+
 <script>
-setTimeout(function () {
-   $('#exampleModalCenter2').modal('show');
-}, 3000);
+/* File upload zone label updates */
+function wireUpload(inputId, nameId, zoneId) {
+  var input = document.getElementById(inputId);
+  var zone  = document.getElementById(zoneId);
+  if (!input) return;
+  input.addEventListener('change', function () {
+    var name = this.files[0] ? this.files[0].name : null;
+    document.getElementById(nameId).textContent = name || 'No file chosen';
+    zone.classList.toggle('upload-zone--selected', !!name);
+  });
+  zone.addEventListener('click', function () { input.click(); });
+}
+wireUpload('photo-input', 'photo-name', 'photo-zone');
+wireUpload('video-input', 'video-name', 'video-zone');
+
+/* Rating tile highlight */
+document.querySelectorAll('.rating-tile input').forEach(function(radio) {
+  radio.addEventListener('change', function() {
+    document.querySelectorAll('.rating-tile').forEach(function(t) { t.classList.remove('selected'); });
+    this.closest('.rating-tile').classList.add('selected');
+  });
+  if (radio.checked) radio.closest('.rating-tile').classList.add('selected');
+});
 </script>
 
-{% endblock content%}
+{% include './components/modals.html' %}
+{% endblock content %}

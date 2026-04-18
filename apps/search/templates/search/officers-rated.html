@@ -1,61 +1,133 @@
 {% extends 'search/base.html' %}
 {% load static %}
 {% block content %}
-<head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-167439088-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'UA-167439088-1');
-</script>
-
-</head>
-<header>
-   <div class="overlay"></div>
-   <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
-      <source src="{% static 'search/media/black.mp4' %}" type="video/mp4">
-   </video>
-   <div class="container h-100">
-      <div class="d-flex h-100 text-center align-items-center">
-         <div class="w-100 text-white engine-pos">
-            <h1 class="text-center">View Rated Officers so far below</h1>
-            <a href="#card-body"><button class="btn btn-danger">View rated</button></a>
-         </div>
+<div class="results-hero">
+  <div class="container py-4">
+    <div class="d-flex align-items-start justify-content-between flex-wrap">
+      <div>
+        <h2 class="text-white mb-1">Community-Rated Officers</h2>
+        <p class="text-white-50 mb-0">
+          {% if total %}
+            {{ total }} officer{% if total != 1 %}s{% endif %} rated by the community &mdash; ordered by most reviewed
+          {% else %}
+            No officers have been rated yet. Be the first to submit a review.
+          {% endif %}
+        </p>
       </div>
-   </div>
-</header>
-<div class="container">
-   {% for review in reviews %}
-      {% if review.officer %}
-         <div class="card gedf-card">
-            <div class="card-body" id="card-body">
-               <div class="container">
-                  <h5 class="card-title">Name: {{review.officer.firstName}} {{review.officer.lastName}}</h5>
-                  <h5 class="card-title">Officer ID: {{review.officer.id}}</h5>
-                  <h5 class="card-title">Badge Number: {{review.officer.badge}}</h5>
-                  <h5 class="card-title">CPD unit: {{review.officer.unit}}</h5>
-                  <a href="/officers/{{review.officer.id}}"><button class="btn btn-danger">View</button></a>
-                  {% comment %} <p class="card-text">Rating: {{review.rating}}</p> {% endcomment %}
-                  <br>
-               </div>
-            </div>
-         </div>
-      {% endif %}
-   {% endfor %}
+      <a href="https://github.com/YOUR_ORG/YOUR_REPO"
+         target="_blank" rel="noopener"
+         class="btn btn-contribute mt-2 mt-md-0">
+        &#9903; Contribute on GitHub
+      </a>
+    </div>
+  </div>
 </div>
-<script>
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
 
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
-    });
-});
-</script>
+<div class="container py-4">
+
+  {% if page_obj.object_list %}
+  <div class="table-responsive">
+    <table class="table table-hover results-table">
+      <thead>
+        <tr>
+          <th>Badge #</th>
+          <th>Name</th>
+          <th>Rank</th>
+          <th>Unit</th>
+          <th class="text-center">Avg Rating</th>
+          <th class="text-center">Reviews</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for officer in page_obj %}
+        <tr>
+          <td>{{ officer.badge }}</td>
+          <td>
+            {{ officer.firstName }}
+            {% if officer.middleIn %}{{ officer.middleIn }}.{% endif %}
+            {{ officer.lastName }}
+          </td>
+          <td>{{ officer.rank }}</td>
+          <td>{{ officer.unit }}</td>
+          <td class="text-center">
+            {% if officer.avg_rating %}
+              <span class="badge-rating">{{ officer.avg_rating|floatformat:1 }} / 10</span>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td class="text-center">{{ officer.review_count }}</td>
+          <td>
+            <a href="/officers/{{ officer.id }}/" class="btn btn-sm btn-cpd-blue">View Record</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav aria-label="Results pagination" class="mt-3">
+    <ul class="pagination justify-content-center">
+
+      {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page=1">&laquo; First</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">&laquo; First</span></li>
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+          <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+        {% elif num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+          <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+      <li class="page-item disabled"><span class="page-link">Last &raquo;</span></li>
+      {% endif %}
+
+    </ul>
+    <p class="text-center text-muted" style="font-size:0.82rem;">
+      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      &mdash; {{ total }} total officer{% if total != 1 %}s{% endif %}
+    </p>
+  </nav>
+  {% endif %}
+
+  {% else %}
+  <!-- Empty state -->
+  <div class="rated-empty text-center py-5">
+    <div class="rated-empty-icon">&#128100;</div>
+    <h4 class="mt-3 mb-2">No Rated Officers Yet</h4>
+    <p class="text-muted mb-4">
+      Community reviews haven't been submitted yet. Search for an officer and leave the first rating.
+    </p>
+    <a href="{% url 'root' %}" class="btn btn-cpd-blue mr-2">Search Officers</a>
+    <a href="https://github.com/YOUR_ORG/YOUR_REPO" target="_blank" rel="noopener"
+       class="btn btn-outline-secondary">&#9903; Contribute on GitHub</a>
+  </div>
+  {% endif %}
+
+</div>
+
+{% include './components/modals.html' %}
 {% endblock content %}
-

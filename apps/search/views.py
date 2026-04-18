@@ -1,25 +1,45 @@
-from django.shortcuts import render, redirect
-from django.http import HttpResponse
+from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponse, JsonResponse
 import csv
 from django.contrib import messages
 from .models import *
 from django.core.files.storage import FileSystemStorage
 import os
 from django.urls import reverse
-from django.http import JsonResponse
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count
 
 import stripe
-stripe.api_key = "sk_live_FPcSyaHcJM1AGXMwhdBMxp4Z00pOv59ozv"
+from django.conf import settings as django_settings
+from better_profanity import profanity
+stripe.api_key = django_settings.STRIPE_SECRET_KEY
+profanity.load_censor_words()
+
+_MONTHLY_PRICE_CACHE = {}
+
+def _get_monthly_price_id(amount_dollars):
+    key = str(amount_dollars)
+    if key in _MONTHLY_PRICE_CACHE:
+        return _MONTHLY_PRICE_CACHE[key]
+    lookup_key = f"searchcpd_monthly_{key}"
+    prices = stripe.Price.list(lookup_keys=[lookup_key], limit=1)
+    if prices.data:
+        _MONTHLY_PRICE_CACHE[key] = prices.data[0].id
+        return prices.data[0].id
+    price = stripe.Price.create(
+        unit_amount=int(amount_dollars) * 100,
+        currency="usd",
+        recurring={"interval": "month"},
+        product_data={"name": f"SearchCPD Monthly Support — ${amount_dollars}/mo"},
+        lookup_key=lookup_key,
+    )
+    _MONTHLY_PRICE_CACHE[key] = price.id
+    return price.id
 
 
 # Create your views here.
 def home(request):
-
-    context={
-        "officers": Officer.objects.all(),
-        "title": "Home"
-    }
-    return render(request, "search/home.html", context)
+    return render(request, "search/home.html", {"title": "Home"})
 
 
 def about(request):
@@ -27,60 +47,92 @@ def about(request):
 
 
 def rated(request):
+    officers_qs = (
+        Officer.objects
+        .filter(reviews__isnull=False)
+        .annotate(avg_rating=Avg('reviews__rating'), review_count=Count('reviews'))
+        .distinct()
+        .order_by('-review_count', 'lastName')
+    )
 
-    # rated_officers  = []
+    paginator = Paginator(officers_qs, 25)
+    page_obj  = paginator.get_page(request.GET.get('page'))
 
-    # officer=[]
-
-    # for review in Review.objects.all():
-    #     if review.officer == True:
-    #         rated_officers.append(review.officer.id)
-
-    # for officer in rated_officers:
-    #     if officer
-        
-
-    # reviews     = Review.objects.all()
-
-    context={
-        'officers': Officer.objects.all(),
-        'reviews': Review.objects.all(),
-        'title': "Officers Rated"
-        
-
+    context = {
+        'page_obj':    page_obj,
+        'total':       paginator.count,
+        'title':       'Officers Rated',
     }
     return render(request, "search/officers-rated.html", context)
 
 
 def donations_page(request):
-    return render(request, "search/donate.html", {"title": "Donate!"}) 
+    return render(request, "search/donate.html", {
+        "title": "Donate!",
+        "stripe_public_key": django_settings.STRIPE_PUBLIC_KEY,
+    }) 
 
 
 def charge(request):
+    if request.method != 'POST':
+        return redirect(reverse('donate'))
 
-	if request.method == 'POST':
-		print('Data:', request.POST)
+    amount = request.POST.get('amount', '25')
+    try:
+        customer = stripe.Customer.create(
+            email=request.POST.get('email', ''),
+            name=request.POST.get('nickname', 'Supporter'),
+            source=request.POST['stripeToken'],
+        )
+        stripe.Charge.create(
+            customer=customer.id,
+            amount=int(amount) * 100,
+            currency='usd',
+            description=f"SearchCPD one-time donation — ${amount}",
+        )
+    except stripe.error.StripeError as e:
+        messages.error(request, getattr(e, 'user_message', str(e)))
+        return redirect(reverse('donate'))
 
-		amount = int(request.POST['amount'])
+    return redirect(reverse('success', args=[amount]))
 
-		customer = stripe.Customer.create(
-			email=request.POST['email'],
-			name=request.POST['nickname'],
-			source=request.POST['stripeToken']
-			)
+def subscribe(request):
+    if request.method != 'POST':
+        return redirect(reverse('donate'))
 
-		charge = stripe.Charge.create(
-			customer=customer,
-			amount=amount*100,
-			currency='usd',
-			description="Donation"
-			)
+    amount           = request.POST.get('amount', '25')
+    email            = request.POST.get('email', '')
+    nickname         = request.POST.get('nickname', 'Supporter')
+    payment_method   = request.POST.get('paymentMethodId', '')
 
-	return redirect(reverse('success', args=[amount]))
+    try:
+        price_id = _get_monthly_price_id(amount)
+        customer = stripe.Customer.create(
+            email=email,
+            name=nickname,
+            payment_method=payment_method,
+            invoice_settings={'default_payment_method': payment_method},
+        )
+        subscription = stripe.Subscription.create(
+            customer=customer.id,
+            items=[{'price': price_id}],
+            expand=['latest_invoice.payment_intent'],
+        )
+        pi = subscription.latest_invoice.payment_intent
+        if pi and pi.status == 'requires_action':
+            return JsonResponse({
+                'requires_action': True,
+                'client_secret': pi.client_secret,
+                'amount': amount,
+            })
+        return redirect(reverse('success', args=[f'{amount}-monthly']))
+    except stripe.error.StripeError as e:
+        messages.error(request, getattr(e, 'user_message', str(e)))
+        return redirect(reverse('donate'))
+
 
 def successMsg(request, args):
-	amount = args
-	return render(request, 'search/success.html', {'amount':amount})
+    return render(request, 'search/success.html', {'amount': args})
 
 
 def populate(request):
@@ -94,107 +146,82 @@ def populate(request):
 
 def searchresult(request):
 
-    q = request.POST['q']
+    q = request.POST.get('q', '').strip()
 
-    if Officer.objects.filter(badge=q).exists():
-        officer = Officer.objects.get(badge=q)
-        officer_id = officer.id
-        return redirect(f"/officers/{officer_id}")
-
-    else:
-        messages.error(request, "I'm afraid there isn't a badge number like that in the database!")
+    if not q:
+        messages.error(request, "Please enter a badge number or officer name.")
         return redirect("/")
+
+    # Try exact badge match first — get() hits once; MultipleObjectsReturned falls through to name search
+    try:
+        officer = Officer.objects.get(badge=q)
+        return redirect(f"/officers/{officer.id}/")
+    except (Officer.DoesNotExist, Officer.MultipleObjectsReturned):
+        pass
+
+    # Fall back to name search (last name or full name)
+    parts = q.split()
+    if len(parts) >= 2:
+        name_qs = Officer.objects.filter(
+            firstName__icontains=parts[0], lastName__icontains=parts[1]
+        ) | Officer.objects.filter(
+            firstName__icontains=parts[1], lastName__icontains=parts[0]
+        )
+    else:
+        name_qs = Officer.objects.filter(lastName__icontains=q) | Officer.objects.filter(firstName__icontains=q)
+
+    name_qs = name_qs.distinct()
+    total = name_qs.count()
+
+    if total == 1:
+        return redirect(f"/officers/{name_qs.first().id}/")
+    elif total > 1:
+        return render(request, "search/search_results.html", {
+            "officers": name_qs[:100],
+            "total": total,
+            "capped": total > 100,
+            "query": q,
+            "title": f'Results for "{q}"',
+        })
+
+    messages.error(request, f'No officer found matching "{q}". Try a badge number or last name.')
+    return redirect("/")
 
 
 def viewOfficer(request, officer_id):
-
-    officer = Officer.objects.get(id=officer_id)
-
+    officer = get_object_or_404(Officer, id=officer_id)
     reviews = officer.reviews.all().order_by('-created_at')
+    avg     = reviews.aggregate(avg=Avg('rating'))['avg']
 
-    review_set = reviews[:5]
-
-    if Review.objects.filter(officer=officer_id).exists():
-
-        officerReview = Review.objects.filter(officer=officer_id)
-
-        reviewList=[]
-
-        for review in officerReview:
-            reviewList.append(review.rating)
-
-        def average(list):
-            avg = list[0]
-            sum =0
-            for i in range(0, len(list),1):
-                sum = sum + list[i]
-                avg = sum / len(list)
-            return round(avg)
-
-        avgRating = average(reviewList)
-
-    else:
-        avgRating = "N/A"
-
-
-    context={
-        'officer': officer,
-        'reviews': reviews,
-        'avgRating': avgRating
-        # 'rating' : ratings
+    context = {
+        'officer':   officer,
+        'reviews':   reviews,
+        'avgRating': round(avg) if avg is not None else "N/A",
     }
-
-    return render (request, "search/view.html", context)
+    return render(request, "search/view.html", context)
 
 
 def postreview(request):
-    title               = request.POST['title']
-    message             = request.POST['message']
-    rating              = request.POST['rating']
-    officer_id          = request.POST['cop']
+    officer_id = request.POST['cop']
+    title      = request.POST.get('title', '').strip()
+    text       = request.POST.get('message', '').strip()
 
-
-    if("photo" in request.FILES) and ("video" in request.FILES):
-        photo   = request.FILES['photo']
-        video   = request.FILES['video']
-        fs                  = FileSystemStorage()
-        filename            = fs.save(video.name, video)
-        uploaded_file_url   = fs.url(filename)
-
-        userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
-        userMessage.save()
-        messages.success(request, "Thank you for your review. Your review has been saved in the database")
-
+    if profanity.contains_profanity(title) or profanity.contains_profanity(text):
+        messages.error(request, "Your review contains language that doesn't meet our community guidelines. Please revise and resubmit.")
         return redirect(f"/officers/{officer_id}")
 
-    elif("photo" in request.FILES) and ("video" not in request.FILES):
-        photo   = request.FILES['photo']
-
-        userMessage = Review.objects.create(title=title, text=message, rating=rating, image=photo, officer=Officer.objects.get(id=officer_id))
-        userMessage.save()
-        messages.success(request, "Thank you for your review. Your review has been saved in the database")
-
+    if not title or not text:
+        messages.error(request, "Please include both a title and a description for your review.")
         return redirect(f"/officers/{officer_id}")
 
-    elif("photo" not in request.FILES) and ("video" in request.FILES):
-        video   = request.FILES['video']
-        fs                  = FileSystemStorage()
-        filename            = fs.save(video.name, video)
-        uploaded_file_url   = fs.url(filename)
-
-        userMessage = Review.objects.create(title=title, text=message, rating=rating, videofile=uploaded_file_url, officer=Officer.objects.get(id=officer_id))
-        userMessage.save()
-        messages.success(request, "Thank you for your review. Your review has been saved in the database")
-
-        return redirect(f"/officers/{officer_id}")
-
-    elif("photo" not in request.FILES) and ("video" not in request.FILES):
-
-        userMessage = Review.objects.create(title=title, text=message, rating=rating, officer=Officer.objects.get(id=officer_id))
-        userMessage.save()
-        messages.success(request, "Thank you for your review. Your review has been saved in the database")
-
-        return redirect(f"/officers/{officer_id}")
+    Review.objects.create(
+        title=title,
+        text=text,
+        rating=request.POST.get('rating', 5),
+        officer=get_object_or_404(Officer, id=officer_id),
+    )
+    messages.success(request, "Thank you. Your review has been submitted.")
+    return redirect(f"/officers/{officer_id}")
 
 
 def display_cops(request):

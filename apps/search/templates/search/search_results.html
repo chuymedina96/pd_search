@@ -1,0 +1,68 @@
+{% extends 'search/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="results-hero">
+  <div class="container py-4">
+    <h2 class="text-white mb-1">Search Results</h2>
+    <p class="text-white-50 mb-3">
+      {% if capped %}
+        Showing 100 of {{ total }} officers matching <strong>"{{ query }}"</strong> &mdash; try a more specific name to narrow results.
+      {% else %}
+        {{ total }} officer{% if total != 1 %}s{% endif %} found for <strong>"{{ query }}"</strong>
+      {% endif %}
+    </p>
+    <form action="/searchresult" method="POST" class="d-flex" style="max-width:540px">
+      {% csrf_token %}
+      <input type="text" class="form-control search-slt" name="q"
+             placeholder="Search badge # or officer name" value="{{ query }}">
+      <button type="submit" class="btn btn-cpd-red wrn-btn ml-1" style="width:120px">Search</button>
+    </form>
+  </div>
+</div>
+
+<div class="container py-4">
+  {% if capped %}
+  <div class="alert alert-warning" role="alert">
+    <strong>Too many results.</strong> Try adding a first name or full name to narrow it down — e.g. <em>"John Smith"</em>.
+  </div>
+  {% endif %}
+
+  <div class="table-responsive">
+    <table class="table table-hover results-table">
+      <thead>
+        <tr>
+          <th>Badge #</th>
+          <th>Name</th>
+          <th>Rank</th>
+          <th>Unit</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for officer in officers %}
+        <tr>
+          <td>{{ officer.badge }}</td>
+          <td>
+            {{ officer.firstName }}
+            {% if officer.middleIn %}{{ officer.middleIn }}.{% endif %}
+            {{ officer.lastName }}
+          </td>
+          <td>{{ officer.rank }}</td>
+          <td>{{ officer.unit }}</td>
+          <td>
+            <a href="/officers/{{ officer.id }}/" class="btn btn-sm btn-cpd-blue">View Record</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-muted" style="font-size:0.82rem;">
+    Search by last name, first name, full name, or badge number.
+  </p>
+</div>
+
+{% include './components/modals.html' %}
+{% endblock content %}

@@ -11,5 +11,6 @@ urlpatterns = [
     path('rated', views.rated, name="rated"),
     path('donate', views.donations_page, name="donate"),
     path('charge/', views.charge, name="charge"),
+    path('subscribe/', views.subscribe, name="subscribe"),
     path('success/<str:args>/', views.successMsg, name="success"),
 ]
