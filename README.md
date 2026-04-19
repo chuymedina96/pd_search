@@ -34,8 +34,8 @@ A free, open-source civic accountability platform that gives Chicago residents t
 ### 1. Clone and enter the repo
 
 ```bash
-git clone https://github.com/YOUR_ORG/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/chuymedina96/pd_search
+cd pd_search
 ```
 
 ### 2. Create and activate a virtual environment
@@ -179,7 +179,7 @@ design, data pipeline improvements, documentation, and accessibility fixes.
 
 ### What to work on
 
-Check the [Issues](https://github.com/YOUR_ORG/YOUR_REPO/issues) tab.
+Check the [Issues](https://github.com/chuymedina96/pd_search/issues) tab.
 Issues labeled `good first issue` are a good starting point.
 
 Particularly useful contributions:
