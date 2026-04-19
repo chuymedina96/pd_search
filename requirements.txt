@@ -1,6 +1,6 @@
 better-profanity==0.7.0
 dj-database-url==2.3.0
-Django==4.2.20
+Django==4.2.30
 django-extensions==3.2.3
 gunicorn==21.2.0
 pillow==11.1.0
