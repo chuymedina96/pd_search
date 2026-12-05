@@ -1,280 +1,97 @@
 # SearchCPD
 
-A free, open-source civic accountability platform that gives Chicago residents transparent access to Chicago Police Department officer records — including roster data, community ratings, and aggregate review scores.
+A civic transparency tool for Chicago. SearchCPD makes the Chicago Police Department's public roster searchable
+by name or badge number, and gives residents a structured place to share feedback about their interactions with
+officers. It's available in English and Spanish.
 
----
+**Live:** https://searchcpd.onrender.com (free Render instance; the first load can take ~30 s to wake up)
 
-## Table of Contents
+![SearchCPD home page](docs/screenshot.png)
 
-- [Tech Stack](#tech-stack)
-- [Local Setup](#local-setup)
-- [Management Commands](#management-commands)
-- [Deploying to Heroku](#deploying-to-heroku)
-- [Going Live Checklist](#going-live-checklist)
-- [Contributing](#contributing)
-- [Pull Request Process](#pull-request-process)
+## Why it exists
 
----
+Officer roster information is public record, but it's published as spreadsheets released through Freedom of
+Information Act (FOIA) requests, which most people never see. SearchCPD puts that same public data behind a
+simple search box, so a resident can look up an officer the way they'd look up a business. Its goal is
+transparency and constructive community feedback; it isn't a replacement for official complaint channels such as
+the Civilian Office of Police Accountability (COPA).
 
-## Tech Stack
+## Features
+
+- **Search** by badge number (exact match goes straight to the officer's page) or by name (first, last, or both in
+  either order).
+- **Officer pages** show the roster record (name, badge, unit, rank) and any community reviews.
+- **Community reviews** with a rating, a short write-up, and an optional photo or video. Submissions are anonymous
+  and run through a profanity filter.
+- **Community-rated list** sorted by number of reviews, with average ratings computed in the database.
+- **English / Spanish** throughout, using Django's built-in translation framework.
+- **Donations** through Stripe (one-time or monthly) to cover hosting.
+
+## How it's built
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.12, Django 3 |
-| Database | SQLite (local) / PostgreSQL (production) |
+| Backend | Python 3.12, Django 4.2 |
+| Database | SQLite locally, PostgreSQL in production (configured by `DATABASE_URL`) |
+| Frontend | Django templates, Bootstrap, vanilla JavaScript |
+| Translations | Django i18n (`locale/es`) |
+| Payments | Stripe |
 | Static files | WhiteNoise |
-| Payments | Stripe (one-time + subscriptions) |
-| Frontend | Bootstrap 4, vanilla JS |
-| Deployment | Heroku (Gunicorn) |
+| Hosting | Render (Gunicorn) |
 
----
+```
+apps/search/
+  models.py                 Officer, Review, Comment
+  views.py                  search, officer pages, reviews, rated list, donations
+  templates/search/         page templates
+  management/commands/      seed_reviews (development only), clear_reviews
+  cpd.csv                   the public CPD roster (FOIA) used to load officers
+pd_searchv3/settings.py     environment-based settings (secrets come from .env)
+locale/es/                  Spanish translations
+```
 
-## Local Setup
+A few details worth noting:
 
-### 1. Clone and enter the repo
+- **Search order.** A badge number is tried first as an exact lookup; if it doesn't match exactly one officer, the
+  query falls back to a case-insensitive name search across first and last names.
+- **Ratings are computed by the database** with `annotate(Avg, Count)`, so the rated list is one query rather than
+  one per officer.
+- **Reviews can't orphan records.** Reviews and comments use `on_delete=PROTECT`, so an officer with feedback can't
+  be deleted by accident.
+- **Secrets stay out of the code.** Django's secret key, debug mode, allowed hosts, Stripe keys and the database
+  URL all come from environment variables.
+
+## Run it locally
 
 ```bash
 git clone https://github.com/chuymedina96/pd_search
 cd pd_search
-```
-
-### 2. Create and activate a virtual environment
-
-```bash
-python3 -m venv pd_env
-source pd_env/bin/activate      # Windows: pd_env\Scripts\activate
-```
-
-### 3. Install dependencies
-
-```bash
+python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-```
-
-### 4. Configure environment variables
-
-```bash
-cp .env.example .env
-```
-
-Open `.env` and fill in:
-
-| Variable | Description |
-|---|---|
-| `DJANGO_SECRET_KEY` | Any long random string — generate one at [djecrety.ir](https://djecrety.ir) |
-| `DEBUG` | `True` locally, `False` in production |
-| `ALLOWED_HOSTS` | `localhost,127.0.0.1` locally |
-| `STRIPE_SECRET_KEY` | From your Stripe dashboard (`sk_live_...` or `sk_test_...`) |
-| `STRIPE_PUBLIC_KEY` | From your Stripe dashboard (`pk_live_...` or `pk_test_...`) |
-| `DATABASE_URL` | Leave unset locally to use SQLite |
-
-### 5. Run migrations
-
-```bash
+cp .env.example .env              # set DJANGO_SECRET_KEY and DEBUG=True; leave DATABASE_URL unset for SQLite
 python manage.py migrate
+python manage.py runserver        # http://127.0.0.1:8000
 ```
 
-### 6. Start the dev server
+`python manage.py seed_reviews` creates sample reviews for local development. Sample data must never be loaded
+into production; `python manage.py clear_reviews --confirm` removes it.
 
-```bash
-python manage.py runserver
-```
+## Deployment
 
-Visit `http://127.0.0.1:8000`.
+Render runs `gunicorn pd_searchv3.wsgi` (see `Procfile`) with these environment variables: `DJANGO_SECRET_KEY`,
+`DEBUG=False`, `ALLOWED_HOSTS`, `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_PUBLIC_KEY`. After a deploy that adds
+migrations, run `python manage.py migrate`.
 
----
+## Data and responsible use
 
-## Management Commands
-
-### Seed reviews (development / staging only)
-
-Creates rating-consistent sample reviews across a random subset of officers.
-Review text matches the rating — low scores include accounts of concerning interactions,
-high scores reflect professional conduct.
-
-```bash
-python manage.py seed_reviews              # 250 reviews (default)
-python manage.py seed_reviews --count 500  # custom count
-python manage.py seed_reviews --clear      # wipe existing reviews first, then seed
-```
-
-### Clear reviews (pre-production)
-
-Deletes all reviews without touching officer records. Run this before going live
-to remove any seed data.
-
-```bash
-python manage.py clear_reviews --confirm
-```
-
-The `--confirm` flag is required to prevent accidental runs.
-
----
-
-## Deploying to Heroku
-
-### First-time setup
-
-```bash
-# Install the Heroku CLI, then:
-heroku login
-heroku create your-app-name
-heroku addons:create heroku-postgresql:mini
-```
-
-### Set environment variables
-
-```bash
-heroku config:set DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')"
-heroku config:set DEBUG=False
-heroku config:set ALLOWED_HOSTS="your-app-name.herokuapp.com"
-heroku config:set STRIPE_SECRET_KEY="sk_live_..."
-heroku config:set STRIPE_PUBLIC_KEY="pk_live_..."
-```
-
-Heroku sets `DATABASE_URL` automatically when you add Postgres — no action needed.
-
-### Deploy
-
-```bash
-git push heroku main
-```
-
-Heroku runs `collectstatic` automatically during the build via the Django buildpack.
-Static assets (CSS, JS, images) are served by WhiteNoise — no S3 or CDN required.
-
-### Post-deploy
-
-```bash
-heroku run python manage.py migrate        # apply any new migrations
-heroku run python manage.py clear_reviews --confirm   # if you seeded locally and want a clean slate
-```
-
-### Subsequent deploys
-
-```bash
-git push heroku main
-heroku run python manage.py migrate        # only if migrations changed
-```
-
----
-
-## Going Live Checklist
-
-Before pushing a production-bound commit:
-
-- [ ] `DEBUG=False` is set in Heroku config
-- [ ] `ALLOWED_HOSTS` includes your real domain
-- [ ] Stripe keys are live keys (`sk_live_...`, `pk_live_...`), not test keys
-- [ ] `python manage.py clear_reviews --confirm` has been run on the production database
-- [ ] `python manage.py migrate` has been run after deploy
-- [ ] You've tested the search, officer profile, and donate flows end-to-end
-
----
+- Officer data comes only from the City's public roster released through FOIA. No private or personal
+  information beyond that public record is collected or shown.
+- Reviews are opinions from members of the public. They aren't verified and shouldn't be read as findings of
+  fact.
+- Content that is abusive, threatening, or shares private information isn't allowed and can be removed.
 
 ## Contributing
 
-SearchCPD is a community project. Contributions of all kinds are welcome — code,
-design, data pipeline improvements, documentation, and accessibility fixes.
-
-### What to work on
-
-Check the [Issues](https://github.com/chuymedina96/pd_search/issues) tab.
-Issues labeled `good first issue` are a good starting point.
-
-Particularly useful contributions:
-- Frontend / UI improvements
-- Test coverage
-- Accessibility (a11y)
-- Updated CPD roster data pipeline
-- Adapting the platform for other cities
-
-### Code guidelines
-
-- No hardcoded secrets — everything sensitive goes in `.env`
-- Keep views thin; logic belongs in helpers or the model layer
-- Run `python manage.py check` before opening a PR
-- Match the existing style in `views.py` and templates
-
----
-
-## Pull Request Process
-
-### Branch off `main`
-
-```bash
-git checkout main
-git pull origin main
-git checkout -b your-branch-name
-```
-
-Use short, descriptive branch names:
-
-```
-feature/search-autocomplete
-fix/rated-page-pagination
-chore/update-dependencies
-docs/contributing-guide
-```
-
-### Keep commits focused
-
-Each commit should represent one logical change. Write commit messages in the
-imperative mood:
-
-```
-Add profanity filter to review submission
-Fix avg rating displaying out of 5 instead of 10
-Update seed command with rating-consistent review text
-```
-
-### Open a pull request
-
-Push your branch and open a PR against `main`:
-
-```bash
-git push origin your-branch-name
-```
-
-In your PR description include:
-- **What** changed
-- **Why** — the motivation or issue it addresses
-- **How to test** — steps to verify it works locally
-
-### Review and merge
-
-A maintainer will review your PR. Once approved it will be merged into `main`.
-
-**Merges into `main` trigger a production deploy on Heroku** (once CI/CD is configured).
-Keep this in mind — PRs should be production-ready before merge.
-
-### After merge
-
-Delete your branch:
-
-```bash
-git branch -d your-branch-name
-git push origin --delete your-branch-name
-```
-
----
-
-## Renaming `master` to `main`
-
-If your local repo still uses `master`:
-
-```bash
-git branch -m master main
-git push origin main
-git push origin --delete master
-heroku git:remote -a your-app-name   # re-point Heroku remote if needed
-```
-
-Update the Heroku deploy target in your dashboard under **Deploy → Deployment method**
-to track `main` instead of `master`.
-
----
-
-## License
-
-MIT. See `LICENSE` for details.
+Issues and pull requests are welcome, especially for accessibility, test coverage, and keeping the roster data up
+to date. Please branch off the default branch, keep changes focused, and describe how to test them in the pull
+request.
